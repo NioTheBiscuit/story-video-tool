@@ -268,6 +268,48 @@ footer b{color:var(--muted)}
   box-shadow:0 16px 38px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.25);
   backdrop-filter:blur(16px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+/* ---------- preview redesign + audio ---------- */
+@media(min-width:700px){#panel-preview{max-height:calc(100vh - 28px);overflow-y:auto;scrollbar-width:thin}}
+.stage{padding:16px}
+.stage .frame{max-width:min(320px,100%)}
+.stage.wide .frame{max-width:100%}
+.timeline{margin-top:16px}
+.scrub-wrap{position:relative;padding:10px 0 4px}
+.scrub-wrap input[type=range]{width:100%;min-height:36px;accent-color:var(--peach);cursor:pointer;margin:0}
+.scene-markers{position:absolute;left:0;right:0;top:50%;height:0;pointer-events:none}
+.scene-markers i{position:absolute;top:-5px;width:3px;height:10px;border-radius:2px;background:rgba(255,255,255,.75);transform:translateX(-50%);box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.timeline-times{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;font-size:13px;color:var(--faint);font-weight:650}
+.timeline-times b{color:var(--ink);font-size:14px}
+.transport-pill{display:flex;align-items:center;gap:12px;margin-top:10px;padding:8px 14px 8px 8px;border-radius:999px;
+  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+  border:1px solid var(--edge-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 20px rgba(0,0,0,.25);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.transport-pill .play-btn{width:52px;height:52px}
+.restart-btn{width:44px;height:44px;flex:0 0 auto;border-radius:50%;border:1px solid var(--edge-soft);
+  background:rgba(255,255,255,.07);display:grid;place-items:center;color:var(--ink)}
+.restart-btn svg{width:20px;height:20px}
+.transport-pill .now-scene{margin:0;flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.control-group{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:20px;
+  background:rgba(6,12,22,.35);border:1px solid var(--edge-soft)}
+.control-group .lbl{font-size:13px;font-weight:650;color:var(--muted)}
+.audio-box{margin-top:16px;padding:16px;border-radius:20px;background:rgba(6,12,22,.35);border:1px solid var(--edge-soft)}
+.audio-box h3{margin:0;font-size:16px;display:flex;align-items:center;gap:9px}
+.audio-box .hint{margin:7px 0 12px}
+.audio-info{display:none;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding:11px 13px;border-radius:16px;
+  background:rgba(127,214,164,.10);border:1px solid rgba(127,214,164,.35);font-size:13.5px}
+.audio-info.show{display:flex}
+.audio-info .meta{flex:1;min-width:140px;overflow-wrap:anywhere}
+.audio-info .meta b{display:block;font-size:14px}
+.audio-info .meta span{color:var(--muted);font-variant-numeric:tabular-nums}
+.vol-row{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.vol-row label{font-size:13px;font-weight:650;color:var(--muted)}
+.vol-row input[type=range]{flex:1;min-width:110px;min-height:44px;accent-color:var(--sky)}
+.vol-val{font-variant-numeric:tabular-nums;font-weight:700;min-width:44px;text-align:right}
+.audio-toggles{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:4px}
+#record-playback{display:none;width:100%;margin-top:12px}
+#record-playback.show{display:block}
+.btn.recording{background:linear-gradient(160deg,#ffb3ab,#d9534a);color:#3d0a06;border-color:rgba(255,255,255,.4)}
+.audio-status{font-size:13px;color:var(--muted);margin:10px 2px 0;line-height:1.55}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -311,23 +353,41 @@ footer b{color:var(--muted)}
       <div class="panel-head">
         <h2 id="h-preview"><span class="step">&#9654;</span> Preview</h2>
         <div class="spacer"></div>
+        <span class="badge" id="audio-badge">No audio</span>
+      </div>
+      <div class="stage" id="stage">
+        <div class="frame"><canvas id="preview" width="540" height="960" aria-label="Video preview canvas"></canvas></div>
+      </div>
+
+      <div class="timeline">
+        <div class="scrub-wrap">
+          <input type="range" id="scrub" min="0" max="60" step="0.1" value="0" aria-label="Timeline scrubber">
+          <div class="scene-markers" id="scene-markers" aria-hidden="true"></div>
+        </div>
+        <div class="timeline-times"><span><b id="time-now">0:00</b> current</span><span>total <b id="time-total">0:00</b></span></div>
+      </div>
+
+      <div class="transport-pill">
+        <button class="play-btn" id="btn-play" type="button" aria-label="Play preview">
+          <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </button>
+        <button class="restart-btn" id="btn-restart" type="button" aria-label="Restart preview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        </button>
+        <p class="now-scene" id="now-scene">Generate scenes to start the preview.</p>
+      </div>
+
+      <div class="control-group">
+        <span class="lbl">Ratio</span>
         <div class="capsule" role="group" aria-label="Aspect ratio">
           <button type="button" data-ratio="9:16" aria-pressed="true">9:16</button>
           <button type="button" data-ratio="16:9" aria-pressed="false">16:9</button>
           <button type="button" data-ratio="1:1" aria-pressed="false">1:1</button>
         </div>
+        <label class="switch"><input type="checkbox" id="toggle-subtitles" checked><span class="track"></span>Subtitles</label>
+        <label class="switch"><input type="checkbox" id="toggle-motion" checked><span class="track"></span>Motion</label>
       </div>
-      <div class="stage" id="stage">
-        <div class="frame"><canvas id="preview" width="540" height="960" aria-label="Video preview canvas"></canvas></div>
-      </div>
-      <div class="transport">
-        <button class="play-btn" id="btn-play" type="button" aria-label="Play preview">
-          <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-        </button>
-        <div class="time-read"><span id="time-now">0:00</span> <span>/</span> <span id="time-total">0:00</span></div>
-        <div class="progress" aria-hidden="true"><i id="play-progress"></i></div>
-      </div>
-      <p class="now-scene" id="now-scene">Generate scenes to start the preview.</p>
+
       <div class="preset-row">
         <span class="lbl">Total length</span>
         <div class="capsule" role="group" aria-label="Total duration preset">
@@ -336,16 +396,48 @@ footer b{color:var(--muted)}
           <button type="button" data-preset="120" aria-pressed="false">120s</button>
           <button type="button" data-preset="180" aria-pressed="false">180s</button>
         </div>
-        <label class="switch"><input type="checkbox" id="toggle-subtitles" checked><span class="track"></span>Subtitles</label>
       </div>
       <div class="alert" id="under60-alert" role="alert">
         <b>This video is under 1 minute.</b> Export and prompt copying stay locked until the total reaches 60 seconds.
         <br><button class="btn small warm" id="btn-scale60" type="button">Scale scenes to 60s</button>
       </div>
+
+      <!-- Audio -->
+      <div class="audio-box" id="audio-box">
+        <h3><span class="step">&#9835;</span> Audio</h3>
+        <p class="hint">Add music or voiceover. It plays in sync with the preview and is mixed into the exported video in the same file. Audio is kept in memory only — re-add it after reloading the page.</p>
+        <div class="btn-row">
+          <label class="btn small file-btn" for="audio-file">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            Upload audio
+          </label>
+          <input class="hidden" type="file" id="audio-file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac,.webm">
+          <button class="btn small ghost" id="btn-record" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+            <span id="record-label">Record voice</span>
+          </button>
+        </div>
+        <p class="audio-status" id="audio-status">No audio added — export will be silent. Upload MP3, WAV, M4A or OGG, or record your voice.</p>
+        <div class="audio-info" id="audio-info">
+          <div class="meta"><b id="audio-name">Audio</b><span id="audio-meta"></span></div>
+          <button class="btn small ghost" id="btn-audio-remove" type="button">Remove</button>
+        </div>
+        <audio id="record-playback" controls preload="metadata"></audio>
+        <div class="vol-row">
+          <label for="audio-volume">Volume</label>
+          <input type="range" id="audio-volume" min="0" max="100" step="1" value="80" aria-label="Audio volume">
+          <span class="vol-val" id="volume-val">80%</span>
+        </div>
+        <div class="audio-toggles">
+          <label class="switch"><input type="checkbox" id="toggle-mute"><span class="track"></span>Mute</label>
+          <label class="switch"><input type="checkbox" id="toggle-loop" checked><span class="track"></span>Loop if shorter</label>
+        </div>
+      </div>
+
       <div class="export-box">
         <button class="btn warm" id="btn-export" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>
-          Export Video (.webm)
+          <span id="export-label">Export Video (no audio)</span>
         </button>
         <div class="export-progress" id="export-progress">
           <div class="progress"><i id="export-bar"></i></div>
@@ -490,7 +582,7 @@ var FIELDS = [
 /* ============================== state ============================== */
 var state = {
   title:"", skillText:"", skill:{}, story:"", scenes:[],
-  ratio:"9:16", subtitles:true, preset:60,
+  ratio:"9:16", subtitles:true, motion:true, preset:60,
   playing:false, playhead:0, lastTick:0, exporting:false, exportCancel:false
 };
 var uid = 1;
@@ -729,7 +821,17 @@ function updateTotals(){
   ["btn-export","btn-copy-main","btn-copy-all","btn-download-prompts"].forEach(function(id){
     $(id).disabled=under||!n||state.exporting;
   });
-  $("export-note").textContent = "Real-time recording — a "+(total?fmt(total):"1:00")+" video takes about "+(total?fmt(total):"1:00")+" to export. Keep this tab visible.";
+  var scrub=$("scrub"); if(scrub){scrub.max=total||60; if(!scrubbing) scrub.value=Math.min(state.playhead,total||0);}
+  var mk=$("scene-markers");
+  if(mk&&total>0){var acc=0;mk.innerHTML=state.scenes.slice(0,-1).map(function(sc){acc+=sc.duration;
+    return '<i style="left:'+(acc/total*100)+'%"></i>';}).join("");}
+  else if(mk) mk.innerHTML="";
+  var hasAudio=!!audio.buffer;
+  $("export-label").textContent=hasAudio?"Export Video with Audio (.webm)":"Export Video (no audio)";
+  $("audio-badge").textContent=hasAudio?("Audio · "+fmt(audio.duration)):"No audio";
+  $("export-note").textContent = "Real-time recording — a "+(total?fmt(total):"1:00")+" video takes about "+(total?fmt(total):"1:00")+" to export. "
+    +(hasAudio?"Audio is mixed into the same WebM file (looped/trimmed to length, faded out at the end).":"No audio added, so the export will be silent.")
+    +" Keep this tab visible.";
   document.querySelectorAll("[data-preset]").forEach(function(b){
     b.setAttribute("aria-pressed", String(+b.dataset.preset===state.preset && Math.abs(total-state.preset)<0.6));
   });
@@ -916,7 +1018,7 @@ function drawFrame(){
   var love=/wish|heart|love|dream|hope|magic|sparkle|gold|sunrise/.test(text);
 
   /* zoom + pan */
-  var zoom=1+0.09*p, panX=(idx%2?1:-1)*(p-0.5)*W*0.035, panY=(0.5-p)*H*0.018;
+  var zoom=state.motion?1+0.09*p:1, panX=state.motion?(idx%2?1:-1)*(p-0.5)*W*0.035:0, panY=state.motion?(0.5-p)*H*0.018:0;
   ctx.translate(W/2+panX,H/2+panY);ctx.scale(zoom,zoom);ctx.translate(-W/2,-H/2);
   if(night){ctx.fillStyle="rgba(29,36,51,.16)";ctx.fillRect(-W*0.1,-H*0.1,W*1.2,H*1.2);}
 
@@ -1070,7 +1172,7 @@ function drawFrame(){
 
   /* transport readouts + active card */
   $("time-now").textContent=fmt(state.playhead);
-  $("play-progress").style.width=(total?clamp(state.playhead/total*100,0,100):0)+"%";
+  if(!scrubbing) $("scrub").value=state.playhead;
   var label="Scene "+(idx+1)+" of "+state.scenes.length;
   if($("now-scene").dataset.label!==label){
     $("now-scene").dataset.label=label;
@@ -1096,11 +1198,167 @@ function setPlaying(on){
   if(on&&!state.scenes.length){toast("Generate scenes first, then press play.");return;}
   if(on&&state.playhead>=totalDuration()-0.01) state.playhead=0;
   state.playing=on; state.lastTick=0;
+  if(on) startPreviewAudio(); else stopPreviewAudio();
   $("play-icon").innerHTML=on?'<path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/>':'<path d="M8 5.5v13l11-6.5z"/>';
   $("btn-play").setAttribute("aria-label",on?"Pause preview":"Play preview");
 }
 $("btn-play").addEventListener("click",function(){setPlaying(!state.playing);});
+$("btn-restart").addEventListener("click",function(){
+  state.playhead=0; $("now-scene").dataset.label="";
+  if(state.scenes.length) setPlaying(true); else drawFrame();
+});
+var scrubbing=false;
+$("scrub").addEventListener("pointerdown",function(){scrubbing=true;});
+window.addEventListener("pointerup",function(){scrubbing=false;});
+$("scrub").addEventListener("input",function(e){
+  state.playhead=clamp(parseFloat(e.target.value)||0,0,totalDuration()||0);
+  $("now-scene").dataset.label="";
+  if(state.playing) startPreviewAudio();
+  drawFrame();
+});
 $("toggle-subtitles").addEventListener("change",function(e){state.subtitles=e.target.checked;saveDraft();});
+$("toggle-motion").addEventListener("change",function(e){state.motion=e.target.checked;saveDraft();});
+
+
+/* ============================== audio ============================== */
+/* One audio track (uploaded file OR recorded voice), memory only.
+   Preview: WebAudio BufferSource synced to state.playhead.
+   Export: same buffer -> gain -> MediaStreamDestination, combined with
+   the canvas video track into ONE MediaRecorder / WebM file. */
+var audio={buffer:null,name:"",duration:0,source:"",volume:0.8,muted:false,loop:true,
+           ctx:null,previewSource:null,previewGain:null,recordedUrl:""};
+function audioContext(){
+  if(!audio.ctx){
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC) return null;
+    audio.ctx=new AC();
+  }
+  if(audio.ctx.state==="suspended") audio.ctx.resume();
+  return audio.ctx;
+}
+function effectiveVolume(){return audio.muted?0:audio.volume;}
+function stopPreviewAudio(){
+  if(audio.previewSource){try{audio.previewSource.stop();}catch(e){} audio.previewSource=null;}
+  audio.previewGain=null;
+}
+function startPreviewAudio(){
+  stopPreviewAudio();
+  if(state.exporting||!audio.buffer) return;
+  var ctxA=audioContext(); if(!ctxA) return;
+  var total=totalDuration(), dur=audio.duration;
+  if(!audio.loop&&state.playhead>=dur) return;
+  var src=ctxA.createBufferSource(); src.buffer=audio.buffer; src.loop=audio.loop;
+  var gain=ctxA.createGain(); gain.gain.value=effectiveVolume();
+  /* fade out over the last second of the video */
+  var remaining=Math.max(0,total-state.playhead), now=ctxA.currentTime;
+  if(remaining>1){
+    gain.gain.setValueAtTime(effectiveVolume(),now+remaining-1);
+    gain.gain.linearRampToValueAtTime(0.0001,now+remaining);
+  }
+  src.connect(gain); gain.connect(ctxA.destination);
+  var offset=audio.loop?(state.playhead%dur):state.playhead;
+  try{src.start(0,offset);}catch(e){return;}
+  audio.previewSource=src; audio.previewGain=gain;
+}
+function refreshAudioUI(){
+  var has=!!audio.buffer;
+  $("audio-info").classList.toggle("show",has);
+  if(has){
+    $("audio-name").textContent=audio.name;
+    $("audio-meta").textContent=(audio.source==="record"?"Recorded voice":"Uploaded audio")
+      +" · "+fmt(audio.duration)+" · "
+      +(audio.loop?"loops if shorter than the video":"plays once")
+      +", trimmed/faded at the video end";
+    $("audio-status").textContent="Audio ready — press Play to hear it in sync, or export to mix it into the video file.";
+  }else{
+    $("audio-status").textContent="No audio added — export will be silent. Upload MP3, WAV, M4A or OGG, or record your voice.";
+  }
+  var pb=$("record-playback");
+  if(audio.recordedUrl){pb.src=audio.recordedUrl;pb.classList.add("show");}
+  else{pb.removeAttribute("src");pb.classList.remove("show");}
+  updateTotals();
+}
+function setAudioBuffer(buffer,name,source){
+  stopPreviewAudio();
+  audio.buffer=buffer; audio.name=name; audio.duration=buffer.duration; audio.source=source;
+  refreshAudioUI();
+  if(state.playing&&!state.exporting) startPreviewAudio();
+  toast("Audio added: "+name+" ("+fmt(buffer.duration)+"). It will be included in the export.");
+}
+function decodeAudio(arrayBuffer,name,source){
+  var ctxA=audioContext();
+  if(!ctxA){toast("Audio is not supported in this browser.");return;}
+  ctxA.decodeAudioData(arrayBuffer,function(buffer){setAudioBuffer(buffer,name,source);},
+    function(){toast("Could not read that audio file. Try MP3, WAV, M4A or OGG.");});
+}
+$("audio-file").addEventListener("change",function(e){
+  var file=e.target.files[0]; e.target.value=""; if(!file) return;
+  if(audio.recordedUrl){URL.revokeObjectURL(audio.recordedUrl);audio.recordedUrl="";}
+  $("audio-status").textContent="Loading "+file.name+"…";
+  file.arrayBuffer().then(function(ab){decodeAudio(ab,file.name,"upload");},
+    function(){toast("Could not read that audio file.");refreshAudioUI();});
+});
+$("btn-audio-remove").addEventListener("click",function(){
+  stopPreviewAudio();
+  audio.buffer=null;audio.name="";audio.duration=0;audio.source="";
+  if(audio.recordedUrl){URL.revokeObjectURL(audio.recordedUrl);audio.recordedUrl="";}
+  refreshAudioUI(); toast("Audio removed — export will be silent.");
+});
+$("audio-volume").addEventListener("input",function(e){
+  audio.volume=clamp((parseFloat(e.target.value)||0)/100,0,1);
+  $("volume-val").textContent=Math.round(audio.volume*100)+"%";
+  if(audio.previewGain&&audio.ctx)
+    audio.previewGain.gain.setTargetAtTime(effectiveVolume(),audio.ctx.currentTime,0.03);
+  saveDraft();
+});
+$("toggle-mute").addEventListener("change",function(e){
+  audio.muted=e.target.checked;
+  if(audio.previewGain&&audio.ctx)
+    audio.previewGain.gain.setTargetAtTime(effectiveVolume(),audio.ctx.currentTime,0.03);
+  saveDraft();
+});
+$("toggle-loop").addEventListener("change",function(e){
+  audio.loop=e.target.checked; refreshAudioUI();
+  if(state.playing&&!state.exporting) startPreviewAudio();
+  saveDraft();
+});
+/* microphone recording */
+var micRecorder=null, micChunks=[], micStream=null, micStartedAt=0, micTimer=null;
+function stopMicTracks(){if(micStream){micStream.getTracks().forEach(function(t){t.stop();});micStream=null;}}
+$("btn-record").addEventListener("click",function(){
+  if(micRecorder&&micRecorder.state==="recording"){micRecorder.stop();return;}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined"){
+    toast("Voice recording is not supported in this browser. Upload an audio file instead.");return;
+  }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    micStream=stream; micChunks=[];
+    try{micRecorder=new MediaRecorder(stream);}
+    catch(e){stopMicTracks();toast("Voice recording is not supported in this browser.");return;}
+    micRecorder.ondataavailable=function(ev){if(ev.data&&ev.data.size)micChunks.push(ev.data);};
+    micRecorder.onstop=function(){
+      clearInterval(micTimer); stopMicTracks();
+      $("btn-record").classList.remove("recording");
+      $("record-label").textContent="Record voice";
+      var blob=new Blob(micChunks,{type:micRecorder.mimeType||"audio/webm"});
+      micRecorder=null;
+      if(!blob.size){toast("Recording was empty — try again.");return;}
+      if(audio.recordedUrl) URL.revokeObjectURL(audio.recordedUrl);
+      audio.recordedUrl=URL.createObjectURL(blob);
+      $("audio-status").textContent="Processing your recording…";
+      blob.arrayBuffer().then(function(ab){decodeAudio(ab,"My voice recording","record");});
+    };
+    micRecorder.start(250); micStartedAt=Date.now();
+    $("btn-record").classList.add("recording");
+    $("record-label").textContent="Stop recording · 0:00";
+    $("audio-status").textContent="Recording… speak now, then press Stop. Your voice becomes the audio track.";
+    micTimer=setInterval(function(){
+      $("record-label").textContent="Stop recording · "+fmt((Date.now()-micStartedAt)/1000);
+    },500);
+  },function(){
+    toast("Microphone permission was denied. Allow microphone access, or upload an audio file instead.");
+    $("audio-status").textContent="Microphone permission denied — allow it in your browser settings, or upload an audio file.";
+  });
+});
 
 /* ============================== export ============================== */
 $("btn-export").addEventListener("click",function(){
@@ -1109,35 +1367,64 @@ $("btn-export").addEventListener("click",function(){
   if(!canvas.captureStream||typeof MediaRecorder==="undefined"){
     toast("Video export is not supported in this browser. Try Chrome or Edge.");return;
   }
-  var mimes=["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm",""];
+  var hasAudio=!!audio.buffer;
+  var mimes=hasAudio
+    ? ["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm;codecs=vp9","video/webm",""]
+    : ["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm",""];
   var mime=mimes.filter(function(m){return !m||MediaRecorder.isTypeSupported(m);})[0];
-  var stream=canvas.captureStream(30);
+
+  /* combine canvas video track + WebAudio track into one stream/file */
+  var videoStream=canvas.captureStream(30);
+  var tracks=videoStream.getVideoTracks().slice();
+  var exportSource=null;
+  if(hasAudio){
+    var ctxA=audioContext();
+    if(!ctxA){toast("Audio export is not supported in this browser.");return;}
+    var dest=ctxA.createMediaStreamDestination();
+    exportSource=ctxA.createBufferSource();
+    exportSource.buffer=audio.buffer; exportSource.loop=audio.loop;
+    var gain=ctxA.createGain();
+    var now=ctxA.currentTime;
+    gain.gain.setValueAtTime(effectiveVolume(),now);
+    if(total>1){ /* fade out the last second; longer audio is trimmed at stop */
+      gain.gain.setValueAtTime(effectiveVolume(),now+total-1);
+      gain.gain.linearRampToValueAtTime(0.0001,now+total);
+    }
+    exportSource.connect(gain); gain.connect(dest);
+    tracks=tracks.concat(dest.stream.getAudioTracks());
+  }
+  var stream=new MediaStream(tracks);
+  window.__lastExportTracks=stream.getTracks().map(function(t){return t.kind;});
   var rec;
-  try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:undefined);}
+  try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000,audioBitsPerSecond:160000}:undefined);}
   catch(e){toast("Could not start recording in this browser.");return;}
   var chunks=[];
   rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
   state.exporting=true;state.exportCancel=false;
+  stopPreviewAudio();
   $("export-progress").classList.add("show");
   $("btn-export").disabled=true;
   state.playhead=0;setPlaying(true);
+  if(exportSource){try{exportSource.start(0,0);}catch(e){}}
   var startedAt=performance.now();
+  function stopExportSource(){if(exportSource){try{exportSource.stop();}catch(e){}exportSource=null;}}
   rec.onstop=function(){
+    stopExportSource();
     state.exporting=false;setPlaying(false);
     $("export-progress").classList.remove("show");
     updateTotals();
     if(state.exportCancel){toast("Export cancelled.");return;}
     var blob=new Blob(chunks,{type:"video/webm"});
     download(safeName(state.title)+".webm",blob);
-    toast("Video exported — "+(blob.size/1048576).toFixed(1)+" MB WebM downloaded.");
+    toast("Video exported"+(hasAudio?" with audio":" (silent)")+" — "+(blob.size/1048576).toFixed(1)+" MB WebM downloaded.");
   };
   rec.start(250);
   (function watch(){
     if(!state.exporting) return;
     var pct=clamp(state.playhead/total*100,0,100);
     $("export-bar").style.width=pct+"%";
-    $("export-status").textContent="Recording in real time… "+fmt(state.playhead)+" / "+fmt(total)
-      +" ("+Math.round(pct)+"%) — keep this tab visible.";
+    $("export-status").textContent="Recording"+(hasAudio?" video + audio":" video (no audio)")+" in real time… "
+      +fmt(state.playhead)+" / "+fmt(total)+" ("+Math.round(pct)+"%) — keep this tab visible.";
     if(state.exportCancel){try{rec.stop();}catch(e){}return;}
     if(state.playhead>=total-0.02||performance.now()-startedAt>(total+3)*1000){
       setTimeout(function(){try{rec.stop();}catch(e){}},350);return;
@@ -1153,7 +1440,8 @@ function lsGet(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.p
 function lsSet(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch(e){}}
 function snapshot(){
   return {version:1,title:state.title,skillText:state.skillText,story:$("story-text").value,
-    scenes:state.scenes,ratio:state.ratio,subtitles:state.subtitles,preset:state.preset};
+    scenes:state.scenes,ratio:state.ratio,subtitles:state.subtitles,motion:state.motion,preset:state.preset,
+    audioSettings:{volume:audio.volume,muted:audio.muted,loop:audio.loop}};
 }
 function restore(data){
   if(!data||typeof data!=="object") return false;
@@ -1166,6 +1454,18 @@ function restore(data){
   state.preset=[60,90,120,180].indexOf(data.preset)>-1?data.preset:60;
   state.subtitles=data.subtitles!==false;
   $("toggle-subtitles").checked=state.subtitles;
+  state.motion=data.motion!==false;
+  $("toggle-motion").checked=state.motion;
+  if(data.audioSettings){
+    audio.volume=clamp(parseFloat(data.audioSettings.volume),0,1);
+    if(isNaN(audio.volume)) audio.volume=0.8;
+    audio.muted=!!data.audioSettings.muted;
+    audio.loop=data.audioSettings.loop!==false;
+    $("audio-volume").value=Math.round(audio.volume*100);
+    $("volume-val").textContent=Math.round(audio.volume*100)+"%";
+    $("toggle-mute").checked=audio.muted;
+    $("toggle-loop").checked=audio.loop;
+  }
   state.playhead=0;setPlaying(false);
   applySkill(false);
   setRatio(SIZES[data.ratio]?data.ratio:"9:16",true);
@@ -1290,7 +1590,8 @@ $("btn-download-prompts").addEventListener("click",function(){
              scenes:[],ratio:"9:16",subtitles:true,preset:60});
     generateScenes(true);
   }
-  renderProjects();
+  renderProjects(); refreshAudioUI();
+  window.StoryVideoTool={state:state,audio:audio,totalDuration:totalDuration};
   requestAnimationFrame(tick);
 })();
 </script>

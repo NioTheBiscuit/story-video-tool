@@ -6,7 +6,8 @@ Turn a **Skill File** + **Story Line** into a video.
 - Add a title and storyline, then generate editable scenes
 - Minimum video length: **60 seconds** (presets: 60 / 90 / 120 / 180s)
 - Animated preview in 9:16, 16:9, or 1:1 with subtitles
-- Export a real **WebM** video file from your browser
+- Add audio: upload music/voiceover (MP3/WAV/M4A/OGG) or record your voice
+- Export a real **WebM** video file **with audio included** from your browser
 - Generate Flow / Veo prompts: one main prompt plus per-scene prompts
 - Liquid Glass UI, English only, fully responsive (mobile, tablet, desktop)
 
