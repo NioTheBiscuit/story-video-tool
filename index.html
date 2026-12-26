@@ -18,7 +18,7 @@
   --shadow:0 18px 44px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(255,255,255,.05);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-bottom:100px}
 body{
   margin:0; color:var(--ink); position:relative;
   font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Myanmar","Pyidaungsu","Myanmar Text",sans-serif;
@@ -501,7 +501,7 @@ canvas#preview{border-radius:10px}
 .style-box{margin:0 0 10px}
 .style-box .lbl{display:block;font-size:12.5px;font-weight:650;color:var(--muted);margin-bottom:6px}
 .style-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;padding:2px}
-@media(max-width:699px){.style-grid{grid-template-columns:repeat(4,1fr);gap:6px;max-height:336px;overflow-y:auto;scrollbar-width:thin}}
+@media(max-width:699px){.style-grid{grid-template-columns:repeat(4,1fr);gap:6px}}
 .style-hint{color:var(--muted);font-size:13px;margin:8px 2px 12px;line-height:1.5}
 .style-grid button{min-height:36px;padding:6px 6px;border-radius:10px;font-size:12.5px;font-weight:600;
   border:1px solid var(--edge-soft);background:rgba(20,38,48,.45);color:var(--muted);
@@ -530,6 +530,44 @@ body::before,body::after{display:none!important}
 #panel-preview .panel-head{flex-wrap:nowrap}
 #res-badge{display:none}
 #btn-clear-preview{margin-left:auto}
+/* ---------- Generate Video: big, unmissable, always reachable ---------- */
+.generate-video-btn{width:100%;min-height:58px;margin-top:14px;border-radius:14px;
+  font-size:17px;font-weight:750;letter-spacing:.01em;gap:10px;
+  background:linear-gradient(160deg,#FFA25E,#FD802E);border:1px solid rgba(255,255,255,.45);
+  color:#233D4C;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 24px rgba(253,128,46,.35)}
+.generate-video-btn:hover{background:linear-gradient(160deg,#FFB57E,#FF9448)}
+.generate-video-btn svg{width:22px;height:22px}
+.generate-video-btn[disabled]{opacity:.55;cursor:wait}
+.generate-video-hint{color:var(--muted);font-size:12.5px;line-height:1.55;margin:8px 2px 0;text-align:center}
+#sticky-generate{position:fixed;left:0;right:0;bottom:0;z-index:60;
+  padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:linear-gradient(180deg,rgba(35,61,76,0),rgba(27,48,60,.92) 34%,rgba(27,48,60,.97));
+  pointer-events:none}
+#sticky-generate .bar{pointer-events:auto;max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px;
+  padding:8px 8px 8px 16px;border-radius:18px;background:rgba(44,75,93,.92);
+  border:1px solid rgba(255,255,255,.22);box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#sticky-generate .meta{flex:1;min-width:0}
+#sticky-generate .meta b{display:block;font-size:13.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sticky-generate .meta span{display:block;font-size:12px;color:var(--muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#btn-generate-video-sticky{min-height:52px;padding:10px 22px;border-radius:13px;font-size:16px;font-weight:750;flex:0 0 auto;
+  background:linear-gradient(160deg,#FFA25E,#FD802E);border:1px solid rgba(255,255,255,.45);color:#233D4C;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 20px rgba(253,128,46,.4)}
+#btn-generate-video-sticky svg{width:20px;height:20px}
+#btn-generate-video-sticky[disabled]{opacity:.55;cursor:wait}
+body{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#toast{bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(max-width:560px){#sticky-generate .meta b{font-size:12.5px}#btn-generate-video-sticky{padding:10px 16px;font-size:15px}}
+@media(min-width:700px){#sticky-generate{display:none}body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}}
+@media(max-width:699px){
+  #sticky-generate{padding:6px 10px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #sticky-generate .bar{padding:6px 6px 6px 14px;border-radius:16px}
+  #sticky-generate .meta b{display:none}
+  #sticky-generate .meta span{font-size:12.5px;font-weight:650;color:var(--ink)}
+  #btn-generate-video-sticky{min-height:50px}
+  body{padding-bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .style-grid{padding-bottom:10px}.style-grid button,.panel button{scroll-margin-bottom:100px}
+}
 </style>
 </head>
 <body>
@@ -575,7 +613,7 @@ body::before,body::after{display:none!important}
       <div class="panel-head">
         <h2 id="h-preview"><span class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span> <span data-i18n="preview">Preview</span></h2>
         <div class="spacer"></div>
-        <span class="badge" id="res-badge">4K 2160×3840 · 60fps</span>
+        <span class="badge" id="res-badge">1080×1920 · 60fps</span>
         <span class="badge" id="audio-badge">No audio</span>
         <button class="btn small ghost danger-ghost clear-btn" id="btn-clear-preview" type="button" disabled data-i18n-aria="clearPreviewAria" aria-label="Clear preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m3 0-1 13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1L6 7"/><path d="M10 11v6M14 11v6"/></svg><span data-i18n="clearBtn">Clear</span></button>
       </div>
@@ -681,7 +719,7 @@ body::before,body::after{display:none!important}
           <button class="btn small primary" id="btn-ai-generate" type="button" data-i18n="generateVoice">Generate Voice</button>
           <button class="btn small ghost" id="btn-voice-stop" type="button" data-i18n="stop">Stop</button>
         </div>
-        <p class="audio-status" id="voice-status" aria-live="polite">English Male \u00b7 Viral Narrator</p>
+        <p class="audio-status" id="voice-status" aria-live="polite">English Male · Viral Narrator · Natural neural voice</p>
       </div>
 
       <!-- API (optional) -->
@@ -778,15 +816,15 @@ body::before,body::after{display:none!important}
           <span class="lbl" data-i18n="quality">Quality</span>
           <div class="capsule wrap" role="group" data-i18n-aria="qualityAria" aria-label="Export quality">
             <button type="button" data-quality="high" aria-pressed="false">HD 1080p 30fps</button>
-            <button type="button" data-quality="ultra" aria-pressed="false">HD 1080p 60fps</button>
+            <button type="button" data-quality="ultra" aria-pressed="true">HD 1080p 60fps · Sharpest</button>
             <button type="button" data-quality="qhd" aria-pressed="false">QHD 1440p 60fps</button>
-            <button type="button" data-quality="max" aria-pressed="true">4K 2160p 60fps · Best</button>
+            <button type="button" data-quality="max" aria-pressed="false">4K 2160p 60fps</button>
           </div>
           <p class="export-note" id="quality-note"></p>
         </div>
         <button class="btn warm" id="btn-export" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>
-          <span id="export-label">Export Video (no audio)</span>
+          <span id="export-label">Generate Video</span>
         </button>
         <div class="export-progress" id="export-progress">
           <div class="progress"><i id="export-bar"></i></div>
@@ -865,6 +903,11 @@ body::before,body::after{display:none!important}
         <label class="switch"><input type="checkbox" class="toggle-auto-edit" checked><span class="track"></span><span data-i18n="autoEdit">Auto Edit</span></label>
       </div>
       <p class="audio-status" id="auto-edit-status" aria-live="polite" data-i18n="autoEditHint">Scenes, visuals and timing update automatically as you add the story.</p>
+      <button class="btn generate-video-btn" id="btn-generate-video" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+        <span data-i18n="generateVideo">Generate Video</span>
+      </button>
+      <p class="generate-video-hint" id="generate-video-status" aria-live="polite" data-i18n="generateVideoHint">One tap: scenes + English Male voice + HD video download.</p>
     </section>
 
     <!-- 3 · Scenes -->
@@ -907,6 +950,15 @@ body::before,body::after{display:none!important}
       <div id="project-list"></div>
       <p class="empty-note" id="projects-empty" data-i18n="noProjects">No saved projects.</p>
     </section>
+  </div>
+</div>
+<div id="sticky-generate">
+  <div class="bar">
+    <div class="meta"><b id="sticky-title">Story Video Tool</b><span id="sticky-status">English Male · 1080p60</span></div>
+    <button class="btn" id="btn-generate-video-sticky" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+      <span data-i18n="generateVideo">Generate Video</span>
+    </button>
   </div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -963,7 +1015,7 @@ var FIELDS = [
 /* ============================== state ============================== */
 var state = {
   title:"", skillText:"", skill:{}, story:"", scenes:[],
-  ratio:"9:16", subtitles:true, motion:true, preset:60, quality:"max",
+  ratio:"9:16", subtitles:true, motion:true, preset:60, quality:"ultra",
   watermark:{text:"",position:"bottom-right",size:20,opacity:0.85},
   voice:{language:"en",gender:"male"}, style:"stick",
   playing:false, playhead:0, lastTick:0, exporting:false, exportCancel:false, autoEdit:true
@@ -994,12 +1046,12 @@ blankSub:"Add a story, then tap Generate.",bottomLeft:"Bottom left",bottomRight:
 canvasAria:"Video preview",center:"Center",clearKey:"Clear Key",clearPreview:"Clear",
 clearPreviewAria:"Clear preview",clearBtn:"Clear",cloneTitle:"AI Voice Clone",cloneNote:"Clone only your own voice, or a voice you have permission to use. Sample: 10-30 seconds of clear speech, no music.",cloneNoKey:"An ElevenLabs API key is required to clone a voice and to generate narration with it. Your key and voice ID stay in this browser only.",elevenKey:"ElevenLabs API key",cloneName:"Voice name",cloneNamePh:"e.g. My Voice",cloneUpload:"Upload sample",cloneRecord:"Record sample",cloneStopRecord:"Stop · {t}",cloneCreate:"Clone Voice",cloneUse:"Use cloned voice",cloneRemove:"Remove saved voice",cloneNoSample:"No sample yet.",cloneSampleReady:"Sample ready · {t}",cloneSampleShort:"Sample is too short. Record 10-30 seconds.",cloneSampleLong:"Sample is too long. Use 10-30 seconds.",cloneNeedKey:"Add your ElevenLabs API key first.",cloneNeedSample:"Upload or record a 10-30 second sample first.",cloneCreating:"Cloning voice...",cloneReady:"Cloned voice ready · {name}",cloneSaved:"Saved cloned voice · {name}",cloneRemoved:"Saved cloned voice removed.",cloneFailed:"Voice clone failed: {error}",cloneUseOn:"Cloned voice will be used for narration.",voiceEngineClone:"Cloned voice",clearSkillAria:"Clear skill file",clearStoryAria:"Clear story",clearScenesAria:"Clear scenes",clearAudioAria:"Clear audio",clearVoiceAria:"Clear voice",clearApiAria:"Clear API key",clearWatermarkAria:"Clear watermark",clearExportAria:"Clear export settings",clearProjectsAria:"Clear project name",skillCleared:"Skill cleared.",storyCleared:"Story cleared.",scenesCleared:"Scenes cleared.",voiceCleared:"Voice cleared.",exportCleared:"Export settings reset.",exportTitle:"Export",projectsCleared:"Project name cleared.",generatingVoiceLabel:"Generating {label} voice...",voiceEngineEdge:"Natural neural voice",voiceEngineGoogle:"Natural Google voice",voiceEngineOpenai:"Natural OpenAI voice",voiceMaleBlocked:"Natural {label} male voice ({name}) is blocked in this browser, so no female voice was used. Add an OpenAI key in API (Optional), use a cloned voice, or generate in desktop Edge.",voiceReadyEngine:"Voice ready · {t} · {engine}",voiceFailedDetail:"{label} voice failed: {error}. Natural neural voice needs desktop Edge or an OpenAI key in API (Optional). Preview Voice may still work with your device voice.",current:"current",decodeFail:"Could not read the generated voice.",delete:"Delete",
 deleteScene:"Delete scene {n}",duration:"Duration",english:"English",exportCancelled:"Export cancelled.",
-exportJson:"Export JSON",exportNoAudio:"Export Video",exportNoteAudio:"{total} · Keep this tab open while exporting.",exportNoteSilent:"{total} · Keep this tab open while exporting.",
-exportPreparing:"Preparing voice…",exportStartFail:"Export could not start.",exportUnsupported:"Export is not supported. Use Chrome or Edge.",exportWithAudio:"Export Video",
+exportJson:"Export JSON",exportNoAudio:"Generate Video",exportNoteAudio:"{total} · Keep this tab open while exporting.",exportNoteSilent:"{total} · Keep this tab open while exporting.",
+exportPreparing:"Preparing voice…",exportStartFail:"Export could not start.",exportUnsupported:"Export is not supported. Use Chrome or Edge.",exportWithAudio:"Generate Video",
 exported:"Exported · {q}{audio} · {mb} MB",fCamera:"Camera",fCharacter:"Character",fColors:"Colors",
 fNegative:"Avoid",fRatio:"Ratio",fStyle:"Style",fSubtitle:"Subtitles",
 fVoice:"Voice",female:"Female",fileFail:"Could not read this file.",generateFailed:"Voice failed. Try again.",
-generateFailedToast:"Voice generation failed. Try again.",generateFirst:"Add a story, then tap Generate.",generateScenes:"Generate",generateVoice:"Generate Voice",
+generateFailedToast:"Voice generation failed. Try again.",generateFirst:"Add a story, then tap Generate.",generateScenes:"Generate Scenes",generateVideo:"Generate Video",generateVideoHint:"One tap: scenes + English Male voice + HD video download.",generatingVideo:"Generating video...",videoStepScenes:"Building scenes...",videoStepVoice:"Generating English Male voice...",videoStepRender:"Rendering video...",videoDone:"Video ready - check your downloads.",generateVoice:"Generate Voice",
 generatedVoice:"Voice",generating:"Generating…",generatingVoice:"Generating voice…",importJson:"Import JSON",
 imported:"Imported “{name}”.",invalidKey:"Invalid API key.",jsonDownloaded:"JSON downloaded.",jsonFail:"Could not read this JSON file.",
 keyCleared:"API key cleared.",language:"Language",length:"Length",lengthAria:"Video length",
@@ -1018,7 +1070,7 @@ playingPreview:"Preview · {label}",playsOnce:"plays once",position:"Position",p
 preview:"Preview",previewCleared:"Preview cleared.",previewFromScene:"Play from this scene",previewUnsupported:"Voice preview is not supported on this device.",
 previewVoice:"Preview Voice",processing:"Processing…",projectDeleted:"Deleted “{name}”.",projectLoaded:"Opened “{name}”.",
 projectMeta:"{n} scenes · {date}",projectName:"Project name",projectPh:"Project name",projectSaved:"Saved “{name}”.",
-projects:"Projects",quality:"Quality",qualityAria:"Export quality",qualityToast:"{q} · {w}×{h}",qualityNote:"{w}×{h} · {fps}fps · up to ~{mb} MB/min · Preview stays HD for smooth editing; export renders every frame at full size.",renderingStatus:"Rendering {q}{audio} · {pct}% · frame {f}/{frames}",
+projects:"Projects",quality:"Quality",qualityAria:"Export quality",qualityToast:"{q} · {w}×{h}",qualityNote:"{w}×{h} · {fps}fps · up to ~{mb} MB/min · HD 1080p60 is the artwork native resolution, so it is the sharpest picture. QHD/4K upscale the artwork and make much bigger files.",renderingStatus:"Rendering {q}{audio} · {pct}% · frame {f}/{frames}",
 rateLimit:"OpenAI limit reached or no credit.",ratio:"Ratio",ratioAria:"Aspect ratio",ratioToast:"Ratio {r}",
 recordUnsupported:"Recording is not supported. Upload audio instead.",recordVoice:"Record",recordedVoice:"Recorded",recordingEmpty:"Recording was empty.",
 recordingNow:"Recording…",recordingStatus:"Exporting {q}{audio} · {now} / {total} ({pct}%)",remove:"Remove",restartAria:"Restart",
@@ -1055,7 +1107,7 @@ exportPreparing:"အသံ ပြင်နေသည်…",exportStartFail:"Vide
 exported:"ထုတ်ပြီးပါပြီ · {q}{audio} · {mb} MB",fCamera:"Camera",fCharacter:"ဇာတ်ကောင်",fColors:"အရောင်",
 fNegative:"ရှောင်ရန်",fRatio:"အချိုး",fStyle:"Style",fSubtitle:"စာတန်းထိုး",
 fVoice:"အသံ",female:"အမျိုးသမီး",fileFail:"ဖိုင် ဖတ်၍ မရပါ။",generateFailed:"အသံ ထုတ်၍ မရပါ။ ထပ်ကြိုးစားပါ။",
-generateFailedToast:"အသံထုတ် မအောင်မြင်ပါ။ ထပ်ကြိုးစားပါ။",generateFirst:"ဇာတ်လမ်း ထည့်ပြီး ထုတ်ရန် နှိပ်ပါ။",generateScenes:"ထုတ်ရန်",generateVoice:"အသံထုတ်ရန်",
+generateFailedToast:"အသံထုတ် မအောင်မြင်ပါ။ ထပ်ကြိုးစားပါ။",generateFirst:"ဇာတ်လမ်း ထည့်ပြီး ထုတ်ရန် နှိပ်ပါ။",generateScenes:"Scene ထုတ်ရန်",generateVideo:"Video ထုတ်ရန်",generateVideoHint:"တစ်ချက်နှိပ်ရုံ: scene + English Male အသံ + HD video download။",generatingVideo:"Video ထုတ်နေသည်...",videoStepScenes:"Scene များ တည်ဆောက်နေသည်...",videoStepVoice:"English Male အသံ ထုတ်နေသည်...",videoStepRender:"Video render လုပ်နေသည်...",videoDone:"Video အဆင်သင့်ပါ - download ကို စစ်ပါ။",generateVoice:"အသံထုတ်ရန်",
 generatedVoice:"ပြောသံ",generating:"ထုတ်နေသည်…",generatingVoice:"အသံ ထုတ်နေသည်…",importJson:"JSON သွင်းရန်",
 imported:"“{name}” သွင်းပြီးပါပြီ။",invalidKey:"API key မှားနေပါသည်။",jsonDownloaded:"JSON ထုတ်ပြီးပါပြီ။",jsonFail:"JSON ဖိုင် ဖတ်၍ မရပါ။",
 keyCleared:"API key ဖျက်ပြီးပါပြီ။",language:"ဘာသာစကား",length:"ကြာချိန်",lengthAria:"Video ကြာချိန်",
@@ -1682,10 +1734,14 @@ function updateTotals(){
     return '<i style="left:'+(acc/total*100)+'%"></i>';}).join("");}
   else if(mk) mk.innerHTML="";
   var hasAudio=!!audio.buffer;
-  var q=QUALITY[state.quality]||QUALITY.max;
+  var q=QUALITY[state.quality]||QUALITY.ultra;
   $("export-label").textContent=(hasAudio?t("exportWithAudio"):t("exportNoAudio"))+" · "+q.label+" (."+exportExt()+")";
   $("audio-badge").textContent=hasAudio?t("audioBadge",{t:fmt(audio.duration)}):t("noAudio");
   $("export-note").textContent=t(hasAudio?"exportNoteAudio":"exportNoteSilent",{total:total?fmt(total):"1:00"});
+  if($("sticky-title"))$("sticky-title").textContent=state.title||t("appTitle");
+  if($("sticky-status")&&!state.exporting&&!voiceBusy)
+    $("sticky-status").textContent=(state.voice.language==="en"&&state.voice.gender==="male"?"English Male":voiceLabel())
+      +" \u00b7 "+q.file+(n?" \u00b7 "+fmt(total):"");
   document.querySelectorAll("[data-preset]").forEach(function(b){
     b.setAttribute("aria-pressed", String(+b.dataset.preset===state.preset && Math.abs(total-state.preset)<0.6));
   });
@@ -1718,17 +1774,32 @@ var QUALITY={
 };
 var AUDIO_BITRATE=320000;
 var SIZES=QUALITY.high.sizes;
-function exportSize(){return (QUALITY[state.quality]||QUALITY.max).sizes[state.ratio];}
+function exportSize(){return (QUALITY[state.quality]||QUALITY.ultra).sizes[state.ratio];}
 function applyCanvasSize(){
-  /* Full export size only while exporting; HD preview otherwise. */
-  var s=state.exporting?exportSize():SIZES[state.ratio];
+  /* Full export size while exporting. Preview: HD native, raised to the
+     device pixel ratio of the on-screen frame so it stays pin-sharp on
+     high-density phone screens (capped so playback stays smooth). */
+  var s;
+  if(state.exporting){s=exportSize();}
+  else{
+    var base=SIZES[state.ratio];
+    var dpr=window.devicePixelRatio||1;
+    var cssW=canvas.clientWidth||300;
+    var scale=clamp(cssW*dpr/base[0],1,1.5);
+    s=[Math.round(base[0]*scale/2)*2,Math.round(base[1]*scale/2)*2];
+  }
   if(canvas.width!==s[0]||canvas.height!==s[1]){canvas.width=s[0];canvas.height=s[1];}
   ctx.imageSmoothingEnabled=true;
   try{ctx.imageSmoothingQuality="high";}catch(e){}
 }
+var previewResizeTimer=null;
+window.addEventListener("resize",function(){
+  clearTimeout(previewResizeTimer);
+  previewResizeTimer=setTimeout(function(){if(!state.exporting){applyCanvasSize();drawFrame();}},180);
+});
 function setQuality(q,quiet){
   if(state.exporting)return;
-  if(!QUALITY[q]) q="max";
+  if(!QUALITY[q]) q="ultra";
   state.quality=q; applyCanvasSize();
   document.querySelectorAll("[data-quality]").forEach(function(b){
     b.setAttribute("aria-pressed",String(b.dataset.quality===q));});
@@ -1797,7 +1868,7 @@ function plateForScene(sc,idx){
   return ["rain","golden","night","home"][idx%4];
 }
 var PLATE_FILTERS={
-  stick:"saturate(1.06) contrast(1.04)",
+  stick:"saturate(1.08) contrast(1.07) brightness(1.01)",
   lowpoly:"saturate(1.28) contrast(1.14) brightness(1.02)",
   toon:"saturate(1.38) contrast(1.09)",
   battle:"saturate(0.86) contrast(1.2) brightness(0.94)",
@@ -1806,7 +1877,7 @@ var PLATE_FILTERS={
   map:"saturate(0.92) contrast(1.06) brightness(0.86)",
   space:"saturate(1.12) contrast(1.1) brightness(0.78) hue-rotate(16deg)",
   sketch:"grayscale(0.88) contrast(1.12) brightness(1.14) sepia(0.28)",
-  editorial:"saturate(0.94) contrast(1.06)",
+  editorial:"saturate(0.98) contrast(1.08)",
   papercut:"saturate(1.32) contrast(1.16)",
   clay:"saturate(1.26) brightness(1.06) contrast(1.02)",
   watercolor:"saturate(1.16) brightness(1.09) contrast(0.92)",
@@ -1846,7 +1917,7 @@ function processedPlate(style,key,img){
   if(!(style in PROCESSED_STYLES))return null;
   var ck=style+"|"+key;
   if(processedCache[ck])return processedCache[ck];
-  var W2=408,H2=720,cv=document.createElement("canvas");
+  var W2=img.naturalWidth||1088,H2=img.naturalHeight||1920,cv=document.createElement("canvas");
   cv.width=W2;cv.height=H2;
   var g2=cv.getContext("2d",{willReadFrequently:true});
   g2.drawImage(img,0,0,W2,H2);
@@ -1904,7 +1975,7 @@ function processedPlate(style,key,img){
   }
   g2.putImageData(data,0,0);
   processedCache[ck]=cv;processedOrder.push(ck);
-  if(processedOrder.length>14){
+  if(processedOrder.length>8){
     var old=processedOrder.shift();delete processedCache[old];
   }
   return cv;
@@ -1976,8 +2047,8 @@ function drawPlateScene(W,H,pal,info,idx,p,tm){
   /* camera: three framings cycle per scene so consecutive scenes that
      share a plate still cut like different shots */
   var variant=idx%3;
-  var zoomFrom=[1.03,1.2,1.36][variant],zoomTo=[1.15,1.34,1.24][variant];
-  var zoom=state.motion?zoomFrom+(zoomTo-zoomFrom)*ep:1.1;
+  var zoomFrom=[1.0,1.09,1.03][variant],zoomTo=[1.07,1.01,1.11][variant];
+  var zoom=state.motion?zoomFrom+(zoomTo-zoomFrom)*ep:1.04;
   var focus=PLATES[key].focus;
   var focusY=vw>vh?focus[1]-0.15:focus[1];
   if(vw>vh)zoom*=0.92;
@@ -1985,8 +2056,8 @@ function drawPlateScene(W,H,pal,info,idx,p,tm){
   var iw=srcImg.naturalWidth||srcImg.width,ih=srcImg.naturalHeight||srcImg.height;
   var scale=Math.max(vw/iw,vh/ih)*zoom;
   var dw=iw*scale,dh=ih*scale;
-  var drift=(idx%2?1:-1)*(0.5-ep)*vw*0.035;
-  var rise=(variant===2?(ep-0.5):(0.5-ep))*vh*0.02;
+  var drift=(idx%2?1:-1)*(0.5-ep)*vw*0.018;
+  var rise=(variant===2?(ep-0.5):(0.5-ep))*vh*0.011;
   var dx=vx+vw*0.5-focus[0]*dw+drift;
   var dy=vy+vh*[0.52,0.58,0.5][variant]-focusY*dh+rise;
   dx=dw>vw?clamp(dx,vx+vw-dw,vx):vx+(vw-dw)/2;
@@ -2006,8 +2077,8 @@ function drawPlateScene(W,H,pal,info,idx,p,tm){
   }else{
     g.drawImage(srcImg,dx,dy,dw,dh);
     if(style==="glow"){
-      g.globalCompositeOperation="lighter";g.globalAlpha=0.32;
-      try{g.filter="blur("+Math.min(26,14*u)+"px) brightness(1.25) saturate(1.3)";}catch(e){}
+      g.globalCompositeOperation="lighter";g.globalAlpha=0.16;
+      try{g.filter="blur("+Math.min(14,8*u)+"px) brightness(1.18) saturate(1.2)";}catch(e){}
       g.drawImage(srcImg,dx,dy,dw,dh);
       g.globalAlpha=1;g.globalCompositeOperation="source-over";
     }
@@ -2173,11 +2244,11 @@ function drawPlateScene(W,H,pal,info,idx,p,tm){
   /* living overlays */
   if(raining){
     g.lineCap="round";
-    for(var ri=0;ri<130;ri++){
+    for(var ri=0;ri<88;ri++){
       var depth=ri%3,len=(15+depth*10)*u;
       var rx=vx+(seeded(idx*13+ri*3)*vw+(state.motion?tm*(55+depth*50)*u:0))%(vw+50*u)-25*u;
       var ry=vy+(seeded(idx*17+ri*5)*vh+(state.motion?tm*(420+depth*190)*u:0))%(vh*0.99);
-      g.strokeStyle="rgba(215,232,240,"+(0.15+depth*0.13)+")";
+      g.strokeStyle="rgba(215,232,240,"+(0.10+depth*0.09)+")";
       g.lineWidth=(1+depth*0.7)*u;
       g.beginPath();g.moveTo(rx,ry);g.lineTo(rx-len*0.22,ry+len);g.stroke();
     }
@@ -2434,7 +2505,7 @@ function drawFrame(){
 /* ================= cinematic renderer (default style) =================
    Editorial illustration: layered depth, atmospheric perspective,
    soft light, proportioned characters, smooth gimbal camera. */
-function cineEase(t){t=clamp(t,0,1);return t*t*(3-2*t);}
+function cineEase(t){t=clamp(t,0,1);return t*t*t*(t*(t*6-15)+10);}
 function cineRidge(g,W,baseY,amp,seed,scroll,color){
   g.fillStyle=color;g.beginPath();g.moveTo(-40,baseY+amp*2.2);
   var pts=[];
@@ -3239,19 +3310,19 @@ function drawCinematic(W,H,pal,info,idx,p,tm){
 function drawOverlays(W,H,pal,info,idx,p,total){
   var sc=info.scene;
   /* gentle crossfade between scenes */
-  var fade=Math.min(idx>0?info.local/0.8:1,idx<state.scenes.length-1?(sc.duration-info.local)/0.7:1);
-  if(fade<1){ctx.fillStyle="#0A141B";ctx.globalAlpha=(1-clamp(fade,0,1))*0.85;
+  var fade=Math.min(idx>0?info.local/0.55:1,idx<state.scenes.length-1?(sc.duration-info.local)/0.5:1);
+  if(fade<1){ctx.fillStyle="#0A141B";ctx.globalAlpha=(1-clamp(fade,0,1))*0.32;
     ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;}
 
   var ou=Math.min(W,H)/540;
   /* vignette — draws the eye to the subject, hides edge falloff */
   var vg=ctx.createRadialGradient(W/2,H*0.46,Math.min(W,H)*0.42,W/2,H*0.5,Math.max(W,H)*0.78);
-  vg.addColorStop(0,"rgba(5,12,16,0)");vg.addColorStop(1,"rgba(5,12,16,.38)");
+  vg.addColorStop(0,"rgba(5,12,16,0)");vg.addColorStop(1,"rgba(5,12,16,.24)");
   ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
   /* fine film grain, deterministic per frame so export matches preview */
   var frame=Math.floor(state.playhead*12);
-  ctx.fillStyle="rgba(255,255,255,.05)";
-  for(var gi=0;gi<130;gi++){
+  ctx.fillStyle="rgba(255,255,255,.022)";
+  for(var gi=0;gi<56;gi++){
     var gx=seeded(frame*131+gi*17)*W,gy=seeded(frame*197+gi*29)*H;
     ctx.fillRect(gx,gy,Math.max(1,1.1*ou),Math.max(1,1.1*ou));
   }
@@ -3346,7 +3417,7 @@ function drawOverlays(W,H,pal,info,idx,p,total){
       ctx.save();
       if(isCurrent){
         ctx.translate(lx+ww/2,baseY-fontPx*0.36);
-        ctx.scale(1.13,1.13);
+        ctx.scale(1.06,1.06);
         ctx.translate(-(lx+ww/2),-(baseY-fontPx*0.36));
         ctx.font="900 "+fontPx+"px system-ui, \"Noto Sans Myanmar\", sans-serif";
       }
@@ -4989,7 +5060,7 @@ function buildStyleThumbs(){
 function tick(ts){
   if(state.playing){
     if(!state.lastTick) state.lastTick=ts;
-    var dt=(ts-state.lastTick)/1000; state.lastTick=ts;
+    var dt=Math.min(0.05,(ts-state.lastTick)/1000); state.lastTick=ts;
     state.playhead+=dt;
     var total=totalDuration();
     if(state.playhead>=total){
@@ -5517,7 +5588,7 @@ function previewVoiceText(sel){
   sel=sel||voiceSelection();
   return sel.language==="my"
     ? "မင်္ဂလာပါ။ ဒါက သင့်ဇာတ်လမ်းအတွက် အသံပါ။"
-    : "Hello. This is the voice for your story.";
+    : "This is the voice for your story. Let's begin.";
 }
 function stopDeviceVoice(pausePreview){
   if("speechSynthesis" in window)window.speechSynthesis.cancel();
@@ -5545,9 +5616,9 @@ function speakPreview(retry,sel){
   var u=new SpeechSynthesisUtterance(previewVoiceText(sel));
   u.voice=picked.voice;
   u.lang=sel.language==="my"?"my-MM":"en-US";
-  u.rate=sel.language==="my"?1.04:1.14;
+  u.rate=sel.language==="my"?1.02:1.05;
   /* Only when the device has no voice of the selected gender at all. */
-  u.pitch=picked.genderMatched?1:(sel.gender==="male"?0.82:1.12);
+  u.pitch=picked.genderMatched?1:(sel.gender==="male"?0.92:1.06);
   window.speechSynthesis.speak(u);
   setVoiceStatus(t("playingPreview",{label:voiceLabel(sel)})
     +" · "+picked.voice.name);
@@ -5565,7 +5636,7 @@ $("btn-voice-preview").addEventListener("click",function(){
   setVoiceStatus(t("generatingVoice"));
   var synth=synthBufferWithEngine(previewVoiceText(sel),sel);
   var timedOut=new Promise(function(resolve,reject){
-    setTimeout(function(){reject(new Error("preview timeout"));},7000);
+    setTimeout(function(){reject(new Error("preview timeout"));},20000);
   });
   Promise.race([synth,timedOut]).then(function(result){
     if(myId!==previewGenId)return;
@@ -6020,19 +6091,52 @@ function gecToken(){
   var shaHex=digest.map(function(b){return ("0"+b.toString(16)).slice(-2);}).join("").toUpperCase();
   return hexLE(cs[0])+hexLE(cs[1])+"-"+shaHex;
 }
+var edgeStrategy=0; /* remembered for the session once one route works */
+function gecSimpleToken(){
+  if(!(window.crypto&&crypto.subtle&&crypto.subtle.digest))return Promise.resolve("");
+  var ticks=Date.now()/1000+11644473600;
+  ticks-=ticks%300; ticks*=1e7;
+  var str=Math.round(ticks)+"6A5AA1D4EAFF4E9FB37E23D68491D6F4";
+  return crypto.subtle.digest("SHA-256",new TextEncoder().encode(str)).then(function(buf){
+    return Array.prototype.map.call(new Uint8Array(buf),function(b){
+      return ("0"+b.toString(16)).slice(-2);}).join("").toUpperCase();
+  }).catch(function(){return "";});
+}
 function edgeSynth(text,sel){
   sel=sel||voiceSelection();
+  return gecSimpleToken().then(function(simple){
+    var routes=[
+      {gec:gecToken(),ver:"2-143.0.3650.75"},
+      {gec:simple,ver:"1-143.0.3650.75"},
+      {gec:simple,ver:"2-143.0.3650.75"}
+    ].filter(function(r){return !!r.gec;});
+    var order=routes.map(function(_,i){return i;});
+    if(edgeStrategy>0&&edgeStrategy<routes.length){
+      order=[edgeStrategy].concat(order.filter(function(i){return i!==edgeStrategy;}));
+    }
+    function attempt(k){
+      var idx=order[k];
+      return edgeAttempt(text,sel,routes[idx].gec,routes[idx].ver).then(function(buf){
+        edgeStrategy=idx;return buf;
+      }).catch(function(err){
+        if(k+1<order.length)return attempt(k+1);
+        throw err;
+      });
+    }
+    return attempt(0);
+  });
+}
+function edgeAttempt(text,sel,gec,ver){
   return new Promise(function(resolve,reject){
-      var gec=gecToken();
       var conn=uuidHex();
       var url="wss://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1"
         +"?TrustedClientToken=6A5AA1D4EAFF4E9FB37E23D68491D6F4&ConnectionId="+conn
-        +"&Sec-MS-GEC="+gec+"&Sec-MS-GEC-Version=2-143.0.3650.75";
+        +"&Sec-MS-GEC="+gec+"&Sec-MS-GEC-Version="+ver;
       var ws;
       try{ws=new WebSocket(url);}catch(e){reject(e);return;}
       ws.binaryType="arraybuffer";
       var chunks=[],done=false;
-      var timer=setTimeout(function(){fail(new Error("timeout"));},/Edg\//.test(navigator.userAgent||"")?30000:9000);
+      var timer=setTimeout(function(){fail(new Error("timeout"));},/Edg\//.test(navigator.userAgent||"")?30000:8000);
       function fail(e){if(done)return;done=true;clearTimeout(timer);
         try{ws.close();}catch(x){} reject(e);}
       ws.onopen=function(){
@@ -6040,22 +6144,21 @@ function edgeSynth(text,sel){
         ws.send("X-Timestamp:"+ts+"\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n"
           +JSON.stringify({context:{synthesis:{audio:{metadataoptions:
             {sentenceBoundaryEnabled:"false",wordBoundaryEnabled:"false"},
-            outputFormat:"audio-24khz-48kbitrate-mono-mp3"}}}}));
+            outputFormat:"audio-24khz-96kbitrate-mono-mp3"}}}}));
         var lang=sel.language==="my"?"my-MM":"en-US";
         /* Viral narrator preset: fast, confident, sentence-level energy
            variation with emphasis on numbers and tight pauses. */
+        /* Viral narrator, kept natural: confident pace, no pitch tricks,
+           no forced emphasis - Andrew's own delivery does the work. */
         var viral=sel.language!=="my";
-        var baseRate=viral?12:4;
+        var baseRate=viral?5:2;
         var sentences=String(text).match(/[^.!?\u104B]+[.!?\u104B]*/g)||[text];
         var spoken=sentences.map(function(sent,si){
           var body=escXml(sent.trim())
-            .replace(/(\d[\d,.]*%?)/g,"<emphasis level='strong'>$1</emphasis>")
-            .replace(/([,;:])\s+/g,"$1<break time='90ms'/> ")
-            .replace(/\.\.\./g,"<break time='340ms'/>");
-          var r=baseRate+(si%3===1?4:si%3===2?-2:0)+(sel.rate||0);
-          var pitch=viral?(si%3===1?"+3Hz":"+1Hz"):"+0Hz";
-          return "<prosody pitch='"+pitch+"' rate='+"+r+"%' volume='+6%'>"
-            +body+"</prosody><break time='"+(viral?200:300)+"ms'/>";
+            .replace(/\.\.\./g,"<break time='300ms'/>");
+          var r=baseRate+(sel.rate||0);
+          return "<prosody pitch='+0Hz' rate='"+(r>=0?"+":"")+r+"%' volume='+0%'>"
+            +body+"</prosody><break time='"+(viral?170:260)+"ms'/>";
         }).join(" ");
         var ssml="<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='"+lang+"'>"
           +"<voice name='"+selectedEdgeVoice(sel)+"'>"+spoken+"</voice></speak>";
@@ -6307,7 +6410,7 @@ function generateVoiceAuto(){
     if(err&&err.code==="male-blocked"){
       setVoiceStatus(t("voiceMaleBlocked",{
         label:t(sel.language==="my"?"myanmar":"english"),
-        name:sel.language==="my"?"Thiha":"Christopher"}));
+        name:sel.language==="my"?"Thiha":"Andrew"}));
     }else{
       var msg=(err&&err.message)?err.message:"network";
       setVoiceStatus(t("voiceFailedDetail",{label:voiceLabel(sel),error:msg}));
@@ -6352,7 +6455,7 @@ function exportExt(){
    otherwise it honestly shows the realtime WebM fallback. */
 function refreshExportExt(){
   if(!canFrameExport(!!audio.buffer)){frameExportOk=false;return;}
-  var q=QUALITY[state.quality]||QUALITY.max,size=exportSize();
+  var q=QUALITY[state.quality]||QUALITY.ultra,size=exportSize();
   var key=[state.quality,state.ratio,!!audio.buffer].join("|");
   if(key===frameExportKey)return;
   frameExportKey=key;
@@ -6364,15 +6467,28 @@ function refreshExportExt(){
   }).catch(function(){frameExportOk=false;updateTotals();});
 }
 function sleepMs(ms){return new Promise(function(r){setTimeout(r,ms);});}
+function setGenerateStatus(msg){
+  if($("generate-video-status"))$("generate-video-status").textContent=msg;
+  if($("sticky-status"))$("sticky-status").textContent=msg;
+}
+function setGenerateBusy(busy){
+  ["btn-generate-video","btn-generate-video-sticky"].forEach(function(id){
+    var b=$(id);if(!b)return;b.disabled=busy;
+    var lbl=b.querySelector("span");
+    if(lbl)lbl.textContent=busy?t("generatingVideo"):t("generateVideo");
+  });
+}
 function exportProgress(q,hasAudio,pct,statusText){
   $("export-bar").style.width=clamp(pct,0,100)+"%";
   $("export-status").textContent=statusText;
+  setGenerateStatus(statusText);
 }
 function beginExportUI(){
   state.exporting=true;state.exportCancel=false;
   stopPreviewAudio();stopPreviewVoice();
   $("export-progress").classList.add("show");
   $("btn-export").disabled=true;
+  setGenerateBusy(true);setGenerateStatus(t("videoStepRender"));
   applyCanvasSize(); /* switch canvas to full export size */
   refreshClearButtons();
 }
@@ -6381,6 +6497,7 @@ function endExportUI(){
   setPlaying(false);
   applyCanvasSize(); /* back to HD preview size */
   $("export-progress").classList.remove("show");
+  setGenerateBusy(false);
   updateTotals();refreshClearButtons();drawFrame();
 }
 async function pickVideoConfig(q,size){
@@ -6575,7 +6692,7 @@ async function startExport(){
   var total=totalDuration();
   if(!state.scenes.length||total<60||state.exporting) return;
   var hasAudio=!!audio.buffer;
-  var q=QUALITY[state.quality]||QUALITY.max;
+  var q=QUALITY[state.quality]||QUALITY.ultra;
   beginExportUI();
   try{
     await platesReady;
@@ -6616,6 +6733,47 @@ $("btn-export").addEventListener("click",function(){
 });
 $("btn-export-cancel").addEventListener("click",function(){state.exportCancel=true;});
 
+/* ============================== Generate Video ==============================
+   The main action, always visible (after Story + sticky bottom bar).
+   One tap runs the whole pipeline: build scenes from the story if needed,
+   generate the selected natural voice (English Male Viral Narrator by
+   default), then render and download the video at native HD quality. */
+var generateVideoBusy=false;
+async function generateVideo(){
+  if(state.exporting||generateVideoBusy)return;
+  var story=$("story-text").value.trim();
+  if(!story&&!state.scenes.length){
+    toast(t("addStoryFirst"));
+    $("panel-story").scrollIntoView({behavior:"smooth",block:"start"});
+    setTimeout(function(){$("story-text").focus();},450);
+    return;
+  }
+  generateVideoBusy=true;setGenerateBusy(true);
+  try{
+    if(story&&(!state.scenes.length||story!==lastAutoStory)){
+      setGenerateStatus(t("videoStepScenes"));
+      generateScenes(true,true);
+    }
+    if(!state.scenes.length)return;
+    if(totalDuration()<60){scaleTo(60);renderScenes();updateTotals();}
+    if((!audio.buffer||generatedVoiceStale())&&!hasUserAudio()){
+      setGenerateStatus(t("videoStepVoice"));
+      setVoiceStatus(t("generatingVoiceLabel",{label:voiceLabel()}));
+      await generateVoiceAuto();
+      /* If the natural voice was blocked, the status already explains it
+         clearly; still deliver the video rather than nothing. */
+    }
+    if(totalDuration()<60){scaleTo(60);renderScenes();updateTotals();}
+    setGenerateStatus(t("videoStepRender"));
+    await startExport();
+    if(!state.exportCancel)setGenerateStatus(t("videoDone"));
+  }finally{
+    generateVideoBusy=false;setGenerateBusy(false);updateTotals();
+  }
+}
+$("btn-generate-video").addEventListener("click",generateVideo);
+$("btn-generate-video-sticky").addEventListener("click",generateVideo);
+
 /* ============================== projects ============================== */
 var LS_PROJECTS="storyVideoTool.projects.v1", LS_DRAFT="storyVideoTool.draft.v1";
 function lsGet(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback;}catch(e){return fallback;}}
@@ -6623,7 +6781,7 @@ function lsSet(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch
 function snapshot(){
   return {version:1,title:state.title,skillText:state.skillText,story:$("story-text").value,
     scenes:state.scenes,ratio:state.ratio,subtitles:state.subtitles,motion:state.motion,preset:state.preset,autoEdit:state.autoEdit,
-    quality:state.quality, qualityV:2, style:state.style,
+    quality:state.quality, qualityV:3, style:state.style,
     watermark:{text:state.watermark.text,position:state.watermark.position,
       size:state.watermark.size,opacity:state.watermark.opacity,
       logoDataUrl:(watermarkDataUrl&&watermarkDataUrl.length<900000)?watermarkDataUrl:"",
@@ -6660,7 +6818,7 @@ function restore(data){
   }
   /* Drafts saved before 4K existed upgrade to Best once; a quality the
      user picks afterwards is saved with qualityV:2 and kept as chosen. */
-  state.quality=(QUALITY[data.quality]&&data.qualityV===2)?data.quality:"max";
+  state.quality=(QUALITY[data.quality]&&data.qualityV===3)?data.quality:"ultra";
   if(data.watermark){
     state.watermark={
       text:String(data.watermark.text||""),
@@ -6839,7 +6997,7 @@ function refreshClearButtons(){
   set("btn-clear-watermark",!!((typeof watermarkReady!=="undefined"&&watermarkReady)
     ||state.watermark.text.trim()||state.watermark.position!=="bottom-right"
     ||state.watermark.size!==20||Math.abs(state.watermark.opacity-0.85)>0.001));
-  set("btn-clear-export",state.exporting||state.quality!=="max"
+  set("btn-clear-export",state.exporting||state.quality!=="ultra"
     ||$("export-progress").classList.contains("show"));
   set("btn-clear-projects",!!$("project-name").value.trim());
 }
@@ -6875,7 +7033,7 @@ $("btn-clear-export").addEventListener("click",function(){
   if(state.exporting)state.exportCancel=true;
   $("export-progress").classList.remove("show");
   $("export-bar").style.width="0%";$("export-status").textContent="";
-  setQuality("max",true);updateTotals();refreshClearButtons();
+  setQuality("ultra",true);updateTotals();refreshClearButtons();
   toast(t("exportCleared"));
 });
 $("btn-clear-projects").addEventListener("click",function(){
@@ -6901,7 +7059,7 @@ $("toggle-loop").addEventListener("change",refreshClearButtons);
   window.StoryVideoTool={state:state,audio:audio,totalDuration:totalDuration,QUALITY:QUALITY,generateVoiceAuto:generateVoiceAuto,autoEditScenes:autoEditScenes,autoEditFromStory:autoEditFromStory,autoEditForAudio:autoEditForAudio,setAudioBuffer:setAudioBuffer,synthText:synthBuffer,
     EDGE_VOICES:EDGE_VOICES,OPENAI_VOICES:OPENAI_VOICES,selectedEdgeVoice:selectedEdgeVoice,
     voiceSelection:voiceSelection,generatedVoiceStale:generatedVoiceStale,
-    pickDeviceVoice:pickDeviceVoice,startExport:startExport,exportExt:exportExt};
+    pickDeviceVoice:pickDeviceVoice,startExport:startExport,exportExt:exportExt,generateVideo:generateVideo,drawFrame:drawFrame};
   requestAnimationFrame(tick);
 })();
 </script>
