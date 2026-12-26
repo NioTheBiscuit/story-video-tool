@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>Story Video Tool</title>
-<meta name="description" content="Turn a Skill File and a Story Line into an animated HD video with voice. Everything runs in your browser.">
+<meta name="description" content="Turn a Skill File and a Story Line into an animated 4K video with voice. Everything runs in your browser.">
 <style>
 :root{
   --bg:#233D4C; --bg2:#2C4B5D; --ink:#F4F8FB; --muted:#C4D8E0; --faint:#9FB9C4;
@@ -568,7 +568,7 @@ body::before,body::after{display:none!important}
       <div class="panel-head">
         <h2 id="h-preview"><span class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span> <span data-i18n="preview">Preview</span></h2>
         <div class="spacer"></div>
-        <span class="badge" id="res-badge">HD 1080×1920</span>
+        <span class="badge" id="res-badge">4K 2160×3840 · 60fps</span>
         <span class="badge" id="audio-badge">No audio</span>
         <button class="btn small ghost danger-ghost clear-btn" id="btn-clear-preview" type="button" disabled data-i18n-aria="clearPreviewAria" aria-label="Clear preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m3 0-1 13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1L6 7"/><path d="M10 11v6M14 11v6"/></svg><span data-i18n="clearBtn">Clear</span></button>
       </div>
@@ -672,15 +672,15 @@ body::before,body::after{display:none!important}
         <div class="voice-row">
           <span class="lbl" id="voice-lang-lbl" data-i18n="language">Language</span>
           <div class="capsule voice-capsule" role="group" aria-labelledby="voice-lang-lbl">
-            <button type="button" data-voice-lang="my" aria-pressed="true" data-i18n="myanmar">Myanmar</button>
-            <button type="button" data-voice-lang="en" aria-pressed="false" data-i18n="english">English</button>
+            <button type="button" data-voice-lang="my" aria-pressed="false" data-i18n="myanmar">Myanmar</button>
+            <button type="button" data-voice-lang="en" aria-pressed="true" data-i18n="english">English</button>
           </div>
         </div>
         <div class="voice-row">
           <span class="lbl" id="voice-gender-lbl" data-i18n="voice">Voice</span>
           <div class="capsule voice-capsule" role="group" aria-labelledby="voice-gender-lbl">
-            <button type="button" data-voice-gender="male" aria-pressed="false" data-i18n="male">Male</button>
-            <button type="button" data-voice-gender="female" aria-pressed="true" data-i18n="female">Female</button>
+            <button type="button" data-voice-gender="male" aria-pressed="true" data-i18n="male">Male</button>
+            <button type="button" data-voice-gender="female" aria-pressed="false" data-i18n="female">Female</button>
           </div>
         </div>
         <div class="btn-row voice-actions">
@@ -688,7 +688,7 @@ body::before,body::after{display:none!important}
           <button class="btn small primary" id="btn-ai-generate" type="button" data-i18n="generateVoice">Generate Voice</button>
           <button class="btn small ghost" id="btn-voice-stop" type="button" data-i18n="stop">Stop</button>
         </div>
-        <p class="audio-status" id="voice-status" aria-live="polite">Myanmar Female</p>
+        <p class="audio-status" id="voice-status" aria-live="polite">English Male</p>
       </div>
 
       <!-- API (optional) -->
@@ -784,8 +784,10 @@ body::before,body::after{display:none!important}
         <div class="quality-row">
           <span class="lbl" data-i18n="quality">Quality</span>
           <div class="capsule wrap" role="group" data-i18n-aria="qualityAria" aria-label="Export quality">
-            <button type="button" data-quality="high" aria-pressed="true">HD 1080p 30fps</button>
+            <button type="button" data-quality="high" aria-pressed="false">HD 1080p 30fps</button>
             <button type="button" data-quality="ultra" aria-pressed="false">HD 1080p 60fps</button>
+            <button type="button" data-quality="qhd" aria-pressed="false">QHD 1440p 60fps</button>
+            <button type="button" data-quality="max" aria-pressed="true">4K 2160p 60fps · Best</button>
           </div>
           <p class="export-note" id="quality-note"></p>
         </div>
@@ -873,6 +875,12 @@ body::before,body::after{display:none!important}
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 
+<!-- mp4-muxer 5.2.2 (MIT, (c) 2023 Vanilagy) inlined so frame-accurate
+     WebCodecs MP4 export works in this single file with no CDN dependency. -->
+<script>
+"use strict";var Mp4Muxer=(()=>{var e=Object.defineProperty,t=Object.getOwnPropertyDescriptor,i=Object.getOwnPropertyNames,s=Object.prototype.hasOwnProperty,a=(e,t,i)=>{if(!t.has(e))throw TypeError("Cannot "+i)},r=(e,t,i)=>(a(e,t,"read from private field"),i?i.call(e):t.get(e)),n=(e,t,i)=>{if(t.has(e))throw TypeError("Cannot add the same private member more than once");t instanceof WeakSet?t.add(e):t.set(e,i)},o=(e,t,i,s)=>(a(e,t,"write to private field"),s?s.call(e,i):t.set(e,i),i),h=(e,t,i)=>(a(e,t,"access private method"),i),l={};((t,i)=>{for(var s in i)e(t,s,{get:i[s],enumerable:!0})})(l,{ArrayBufferTarget:()=>Me,FileSystemWritableFileStreamTarget:()=>Oe,Muxer:()=>Rt,StreamTarget:()=>We});var d,f,u,m,p,c,w,g,b=new Uint8Array(8),y=new DataView(b.buffer),k=e=>[(e%256+256)%256],T=e=>(y.setUint16(0,e,!1),[b[0],b[1]]),C=e=>(y.setUint32(0,e,!1),[b[1],b[2],b[3]]),v=e=>(y.setUint32(0,e,!1),[b[0],b[1],b[2],b[3]]),S=e=>(y.setUint32(0,Math.floor(e/2**32),!1),y.setUint32(4,e,!1),[b[0],b[1],b[2],b[3],b[4],b[5],b[6],b[7]]),x=e=>(y.setInt16(0,256*e,!1),[b[0],b[1]]),z=e=>(y.setInt32(0,65536*e,!1),[b[0],b[1],b[2],b[3]]),E=e=>(y.setInt32(0,2**30*e,!1),[b[0],b[1],b[2],b[3]]),A=(e,t=!1)=>{let i=Array(e.length).fill(null).map(((t,i)=>e.charCodeAt(i)));return t&&i.push(0),i},M=e=>e&&e[e.length-1],W=e=>{let t;for(let i of e)(!t||i.presentationTimestamp>t.presentationTimestamp)&&(t=i);return t},O=(e,t,i=!0)=>{let s=e*t;return i?Math.round(s):s},B=e=>{let t=e*(Math.PI/180),i=Math.cos(t),s=Math.sin(t);return[i,s,0,-s,i,0,0,0,1]},U=B(0),D=e=>[z(e[0]),z(e[1]),E(e[2]),z(e[3]),z(e[4]),E(e[5]),z(e[6]),z(e[7]),E(e[8])],j=e=>e?"object"!=typeof e?e:Array.isArray(e)?e.map(j):Object.fromEntries(Object.entries(e).map((([e,t])=>[e,j(t)]))):e,R=e=>e>=0&&e<2**32,I=(e,t,i)=>({type:e,contents:t&&new Uint8Array(t.flat(10)),children:i}),N=(e,t,i,s,a)=>I(e,[k(t),C(i),s??[]],a),V=e=>({type:"mdat",largeSize:e}),F=(e,t,i=!1)=>I("moov",null,[L(t,e),...e.map((e=>$(e,t))),i?me(e):null]),L=(e,t)=>{let i=O(Math.max(0,...t.filter((e=>e.samples.length>0)).map((e=>{const t=W(e.samples);return t.presentationTimestamp+t.duration}))),Bt),s=Math.max(...t.map((e=>e.id)))+1,a=!R(e)||!R(i),r=a?S:v;return N("mvhd",+a,0,[r(e),r(e),v(Bt),r(i),z(1),x(1),Array(10).fill(0),D(U),Array(24).fill(0),v(s)])},$=(e,t)=>I("trak",null,[P(e,t),H(e,t)]),P=(e,t)=>{let i,s=W(e.samples),a=O(s?s.presentationTimestamp+s.duration:0,Bt),r=!R(t)||!R(a),n=r?S:v;return i="video"===e.info.type?"number"==typeof e.info.rotation?B(e.info.rotation):e.info.rotation:U,N("tkhd",+r,3,[n(t),n(t),v(e.id),v(0),n(a),Array(8).fill(0),T(0),T(0),x("audio"===e.info.type?1:0),T(0),D(i),z("video"===e.info.type?e.info.width:0),z("video"===e.info.type?e.info.height:0)])},H=(e,t)=>I("mdia",null,[_(e,t),q("video"===e.info.type?"vide":"soun"),G(e)]),_=(e,t)=>{let i=W(e.samples),s=O(i?i.presentationTimestamp+i.duration:0,e.timescale),a=!R(t)||!R(s),r=a?S:v;return N("mdhd",+a,0,[r(t),r(t),v(e.timescale),r(s),T(21956),T(0)])},q=e=>N("hdlr",0,0,[A("mhlr"),A(e),v(0),v(0),v(0),A("mp4-muxer-hdlr",!0)]),G=e=>I("minf",null,["video"===e.info.type?J():K(),Q(),Z(e)]),J=()=>N("vmhd",0,1,[T(0),T(0),T(0),T(0)]),K=()=>N("smhd",0,0,[T(0),T(0)]),Q=()=>I("dinf",null,[X()]),X=()=>N("dref",0,0,[v(1)],[Y()]),Y=()=>N("url ",0,1),Z=e=>{const t=e.compositionTimeOffsetTable.length>1||e.compositionTimeOffsetTable.some((e=>0!==e.sampleCompositionTimeOffset));return I("stbl",null,[ee(e),oe(e),he(e),le(e),de(e),fe(e),t?ue(e):null])},ee=e=>N("stsd",0,0,[v(1)],["video"===e.info.type?te(Se[e.info.codec],e):ne(ze[e.info.codec],e)]),te=(e,t)=>{return I(e,[Array(6).fill(0),T(1),T(0),T(0),Array(12).fill(0),T(t.info.width),T(t.info.height),v(4718592),v(4718592),v(0),T(1),Array(32).fill(0),T(24),(i=65535,y.setInt16(0,i,!1),[b[0],b[1]])],[xe[t.info.codec](t),t.info.decoderConfig.colorSpace?re(t):null]);var i},ie={bt709:1,bt470bg:5,smpte170m:6},se={bt709:1,smpte170m:6,"iec61966-2-1":13},ae={rgb:0,bt709:1,bt470bg:5,smpte170m:6},re=e=>I("colr",[A("nclx"),T(ie[e.info.decoderConfig.colorSpace.primaries]),T(se[e.info.decoderConfig.colorSpace.transfer]),T(ae[e.info.decoderConfig.colorSpace.matrix]),k((e.info.decoderConfig.colorSpace.fullRange?1:0)<<7)]),ne=(e,t)=>I(e,[Array(6).fill(0),T(1),T(0),T(0),v(0),T(t.info.numberOfChannels),T(16),T(0),T(0),z(t.info.sampleRate)],[Ee[t.info.codec](t)]),oe=e=>N("stts",0,0,[v(e.timeToSampleTable.length),e.timeToSampleTable.map((e=>[v(e.sampleCount),v(e.sampleDelta)]))]),he=e=>{if(e.samples.every((e=>"key"===e.type)))return null;let t=[...e.samples.entries()].filter((([,e])=>"key"===e.type));return N("stss",0,0,[v(t.length),t.map((([e])=>v(e+1)))])},le=e=>N("stsc",0,0,[v(e.compactlyCodedChunkTable.length),e.compactlyCodedChunkTable.map((e=>[v(e.firstChunk),v(e.samplesPerChunk),v(1)]))]),de=e=>N("stsz",0,0,[v(0),v(e.samples.length),e.samples.map((e=>v(e.size)))]),fe=e=>e.finalizedChunks.length>0&&M(e.finalizedChunks).offset>=2**32?N("co64",0,0,[v(e.finalizedChunks.length),e.finalizedChunks.map((e=>S(e.offset)))]):N("stco",0,0,[v(e.finalizedChunks.length),e.finalizedChunks.map((e=>v(e.offset)))]),ue=e=>N("ctts",0,0,[v(e.compositionTimeOffsetTable.length),e.compositionTimeOffsetTable.map((e=>[v(e.sampleCount),v(e.sampleCompositionTimeOffset)]))]),me=e=>I("mvex",null,e.map(pe)),pe=e=>N("trex",0,0,[v(e.id),v(1),v(0),v(0),v(0)]),ce=(e,t)=>I("moof",null,[we(e),...t.map(be)]),we=e=>N("mfhd",0,0,[v(e)]),ge=e=>{let t=0,i=0,s="delta"===e.type;return i|=+s,t|=s?1:2,t<<24|i<<16},be=e=>I("traf",null,[ye(e),ke(e),Te(e)]),ye=e=>{let t=0;t|=8,t|=16,t|=32,t|=131072;let i=e.currentChunk.samples[1]??e.currentChunk.samples[0],s={duration:i.timescaleUnitsToNextSample,size:i.size,flags:ge(i)};return N("tfhd",0,131128,[v(e.id),v(s.duration),v(s.size),v(s.flags)])},ke=e=>N("tfdt",1,0,[S(O(e.currentChunk.startTimestamp,e.timescale))]),Te=e=>{let t=e.currentChunk.samples.map((e=>e.timescaleUnitsToNextSample)),i=e.currentChunk.samples.map((e=>e.size)),s=e.currentChunk.samples.map(ge),a=e.currentChunk.samples.map((t=>O(t.presentationTimestamp-t.decodeTimestamp,e.timescale))),r=new Set(t),n=new Set(i),o=new Set(s),h=new Set(a),l=2===o.size&&s[0]!==s[1],d=r.size>1,f=n.size>1,u=!l&&o.size>1,m=h.size>1||[...h].some((e=>0!==e)),p=0;return p|=1,p|=4*+l,p|=256*+d,p|=512*+f,p|=1024*+u,p|=2048*+m,N("trun",1,p,[v(e.currentChunk.samples.length),v(e.currentChunk.offset-e.currentChunk.moofOffset||0),l?v(s[0]):[],e.currentChunk.samples.map(((e,r)=>{return[d?v(t[r]):[],f?v(i[r]):[],u?v(s[r]):[],m?(n=a[r],y.setInt32(0,n,!1),[b[0],b[1],b[2],b[3]]):[]];var n}))])},Ce=(e,t)=>N("tfra",1,0,[v(e.id),v(63),v(e.finalizedChunks.length),e.finalizedChunks.map((i=>[S(O(i.startTimestamp,e.timescale)),S(i.moofOffset),v(t+1),v(1),v(1)]))]),ve=()=>N("mfro",0,0,[v(0)]),Se={avc:"avc1",hevc:"hvc1",vp9:"vp09",av1:"av01"},xe={avc:e=>e.info.decoderConfig&&I("avcC",[...new Uint8Array(e.info.decoderConfig.description)]),hevc:e=>e.info.decoderConfig&&I("hvcC",[...new Uint8Array(e.info.decoderConfig.description)]),vp9:e=>{if(!e.info.decoderConfig)return null;let t=e.info.decoderConfig;if(!t.colorSpace)throw new Error("'colorSpace' is required in the decoder config for VP9.");let i=t.codec.split("."),s=Number(i[1]),a=Number(i[2]),r=0+(Number(i[3])<<4)+Number(t.colorSpace.fullRange);return N("vpcC",1,0,[k(s),k(a),k(r),k(2),k(2),k(2),T(0)])},av1:()=>I("av1C",[129,0,0,0])},ze={aac:"mp4a",opus:"Opus"},Ee={aac:e=>{let t=new Uint8Array(e.info.decoderConfig.description);return N("esds",0,0,[v(58753152),k(32+t.byteLength),T(1),k(0),v(75530368),k(18+t.byteLength),k(64),k(21),C(0),v(130071),v(130071),v(92307584),k(t.byteLength),...t,v(109084800),k(1),k(2)])},opus:e=>{let t=3840,i=0;const s=e.info.decoderConfig?.description;if(s){if(s.byteLength<18)throw new TypeError("Invalid decoder description provided for Opus; must be at least 18 bytes long.");const e=ArrayBuffer.isView(s)?new DataView(s.buffer,s.byteOffset,s.byteLength):new DataView(s);t=e.getUint16(10,!0),i=e.getInt16(14,!0)}return I("dOps",[k(0),k(e.info.numberOfChannels),T(t),v(e.info.sampleRate),x(i),k(0)])}},Ae=(Symbol("isTarget"),class{}),Me=class extends Ae{constructor(){super(...arguments),this.buffer=null}},We=class extends Ae{constructor(e){if(super(),this.options=e,"object"!=typeof e)throw new TypeError("StreamTarget requires an options object to be passed to its constructor.");if(e.onData){if("function"!=typeof e.onData)throw new TypeError("options.onData, when provided, must be a function.");if(e.onData.length<2)throw new TypeError("options.onData, when provided, must be a function that takes in at least two arguments (data and position). Ignoring the position argument, which specifies the byte offset at which the data is to be written, can lead to broken outputs.")}if(void 0!==e.chunked&&"boolean"!=typeof e.chunked)throw new TypeError("options.chunked, when provided, must be a boolean.");if(void 0!==e.chunkSize&&(!Number.isInteger(e.chunkSize)||e.chunkSize<1024))throw new TypeError("options.chunkSize, when provided, must be an integer and not smaller than 1024.")}},Oe=class extends Ae{constructor(e,t){if(super(),this.stream=e,this.options=t,!(e instanceof FileSystemWritableFileStream))throw new TypeError("FileSystemWritableFileStreamTarget requires a FileSystemWritableFileStream instance.");if(void 0!==t&&"object"!=typeof t)throw new TypeError("FileSystemWritableFileStreamTarget's options, when provided, must be an object.");if(t&&void 0!==t.chunkSize&&(!Number.isInteger(t.chunkSize)||t.chunkSize<=0))throw new TypeError("options.chunkSize, when provided, must be a positive integer")}},Be=class{constructor(){this.pos=0,n(this,d,new Uint8Array(8)),n(this,f,new DataView(r(this,d).buffer)),this.offsets=new WeakMap}seek(e){this.pos=e}writeU32(e){r(this,f).setUint32(0,e,!1),this.write(r(this,d).subarray(0,4))}writeU64(e){r(this,f).setUint32(0,Math.floor(e/2**32),!1),r(this,f).setUint32(4,e,!1),this.write(r(this,d).subarray(0,8))}writeAscii(e){for(let t=0;t<e.length;t++)r(this,f).setUint8(t%8,e.charCodeAt(t)),t%8==7&&this.write(r(this,d));e.length%8!=0&&this.write(r(this,d).subarray(0,e.length%8))}writeBox(e){if(this.offsets.set(e,this.pos),e.contents&&!e.children)this.writeBoxHeader(e,e.size??e.contents.byteLength+8),this.write(e.contents);else{let t=this.pos;if(this.writeBoxHeader(e,0),e.contents&&this.write(e.contents),e.children)for(let t of e.children)t&&this.writeBox(t);let i=this.pos,s=e.size??i-t;this.seek(t),this.writeBoxHeader(e,s),this.seek(i)}}writeBoxHeader(e,t){this.writeU32(e.largeSize?1:t),this.writeAscii(e.type),e.largeSize&&this.writeU64(t)}measureBoxHeader(e){return 8+(e.largeSize?8:0)}patchBox(e){let t=this.pos;this.seek(this.offsets.get(e)),this.writeBox(e),this.seek(t)}measureBox(e){if(e.contents&&!e.children){return this.measureBoxHeader(e)+e.contents.byteLength}{let t=this.measureBoxHeader(e);if(e.contents&&(t+=e.contents.byteLength),e.children)for(let i of e.children)i&&(t+=this.measureBox(i));return t}}};d=new WeakMap,f=new WeakMap;var Ue=class extends Be{constructor(e){super(),n(this,w),n(this,u,void 0),n(this,m,new ArrayBuffer(65536)),n(this,p,new Uint8Array(r(this,m))),n(this,c,0),o(this,u,e)}write(e){h(this,w,g).call(this,this.pos+e.byteLength),r(this,p).set(e,this.pos),this.pos+=e.byteLength,o(this,c,Math.max(r(this,c),this.pos))}finalize(){h(this,w,g).call(this,this.pos),r(this,u).buffer=r(this,m).slice(0,Math.max(r(this,c),this.pos))}};u=new WeakMap,m=new WeakMap,p=new WeakMap,c=new WeakMap,w=new WeakSet,g=function(e){let t=r(this,m).byteLength;for(;t<e;)t*=2;if(t===r(this,m).byteLength)return;let i=new ArrayBuffer(t),s=new Uint8Array(i);s.set(r(this,p),0),o(this,m,i),o(this,p,s)};var De,je,Re,Ie,Ne,Ve,Fe,Le,$e,Pe,He,_e,qe,Ge=class extends Be{constructor(e){super(),n(this,Ve),n(this,Le),n(this,Pe),n(this,_e),n(this,De,void 0),n(this,je,[]),n(this,Re,void 0),n(this,Ie,void 0),n(this,Ne,[]),o(this,De,e),o(this,Re,e.options?.chunked??!1),o(this,Ie,e.options?.chunkSize??16777216)}write(e){r(this,je).push({data:e.slice(),start:this.pos}),this.pos+=e.byteLength}flush(){if(0===r(this,je).length)return;let e=[],t=[...r(this,je)].sort(((e,t)=>e.start-t.start));e.push({start:t[0].start,size:t[0].data.byteLength});for(let i=1;i<t.length;i++){let s=e[e.length-1],a=t[i];a.start<=s.start+s.size?s.size=Math.max(s.size,a.start+a.data.byteLength-s.start):e.push({start:a.start,size:a.data.byteLength})}for(let t of e){t.data=new Uint8Array(t.size);for(let e of r(this,je))t.start<=e.start&&e.start<t.start+t.size&&t.data.set(e.data,e.start-t.start);r(this,Re)?(h(this,Ve,Fe).call(this,t.data,t.start),h(this,_e,qe).call(this)):r(this,De).options.onData?.(t.data,t.start)}r(this,je).length=0}finalize(){r(this,Re)&&h(this,_e,qe).call(this,!0)}};De=new WeakMap,je=new WeakMap,Re=new WeakMap,Ie=new WeakMap,Ne=new WeakMap,Ve=new WeakSet,Fe=function(e,t){let i=r(this,Ne).findIndex((e=>e.start<=t&&t<e.start+r(this,Ie)));-1===i&&(i=h(this,Pe,He).call(this,t));let s=r(this,Ne)[i],a=t-s.start,n=e.subarray(0,Math.min(r(this,Ie)-a,e.byteLength));s.data.set(n,a);let o={start:a,end:a+n.byteLength};if(h(this,Le,$e).call(this,s,o),0===s.written[0].start&&s.written[0].end===r(this,Ie)&&(s.shouldFlush=!0),r(this,Ne).length>2){for(let e=0;e<r(this,Ne).length-1;e++)r(this,Ne)[e].shouldFlush=!0;h(this,_e,qe).call(this)}n.byteLength<e.byteLength&&h(this,Ve,Fe).call(this,e.subarray(n.byteLength),t+n.byteLength)},Le=new WeakSet,$e=function(e,t){let i=0,s=e.written.length-1,a=-1;for(;i<=s;){let r=Math.floor(i+(s-i+1)/2);e.written[r].start<=t.start?(i=r+1,a=r):s=r-1}for(e.written.splice(a+1,0,t),(-1===a||e.written[a].end<t.start)&&a++;a<e.written.length-1&&e.written[a].end>=e.written[a+1].start;)e.written[a].end=Math.max(e.written[a].end,e.written[a+1].end),e.written.splice(a+1,1)},Pe=new WeakSet,He=function(e){let t={start:Math.floor(e/r(this,Ie))*r(this,Ie),data:new Uint8Array(r(this,Ie)),written:[],shouldFlush:!1};return r(this,Ne).push(t),r(this,Ne).sort(((e,t)=>e.start-t.start)),r(this,Ne).indexOf(t)},_e=new WeakSet,qe=function(e=!1){for(let t=0;t<r(this,Ne).length;t++){let i=r(this,Ne)[t];if(i.shouldFlush||e){for(let e of i.written)r(this,De).options.onData?.(i.data.subarray(e.start,e.end),i.start+e.start);r(this,Ne).splice(t--,1)}}};var Je,Ke,Qe,Xe,Ye,Ze,et,tt,it,st,at,rt,nt,ot,ht,lt,dt,ft,ut,mt,pt,ct,wt,gt,bt,yt,kt,Tt,Ct,vt,St,xt,zt,Et,At,Mt,Wt,Ot=class extends Ge{constructor(e){super(new We({onData:(t,i)=>e.stream.write({type:"write",data:t,position:i}),chunked:!0,chunkSize:e.options?.chunkSize}))}},Bt=1e3,Ut=["avc","hevc","vp9","av1"],Dt=["aac","opus"],jt=["strict","offset","cross-track-offset"],Rt=class{constructor(e){if(n(this,nt),n(this,ht),n(this,dt),n(this,ut),n(this,pt),n(this,wt),n(this,bt),n(this,kt),n(this,Ct),n(this,St),n(this,zt),n(this,At),n(this,Je,void 0),n(this,Ke,void 0),n(this,Qe,void 0),n(this,Xe,void 0),n(this,Ye,null),n(this,Ze,null),n(this,et,Math.floor(Date.now()/1e3)+2082844800),n(this,tt,[]),n(this,it,1),n(this,st,[]),n(this,at,[]),n(this,rt,!1),h(this,nt,ot).call(this,e),e.video=j(e.video),e.audio=j(e.audio),e.fastStart=j(e.fastStart),this.target=e.target,o(this,Je,{firstTimestampBehavior:"strict",...e}),e.target instanceof Me)o(this,Ke,new Ue(e.target));else if(e.target instanceof We)o(this,Ke,new Ge(e.target));else{if(!(e.target instanceof Oe))throw new Error(`Invalid target: ${e.target}`);o(this,Ke,new Ot(e.target))}h(this,ut,mt).call(this),h(this,ht,lt).call(this)}addVideoChunk(e,t,i,s){if(!(e instanceof EncodedVideoChunk))throw new TypeError("addVideoChunk's first argument (sample) must be of type EncodedVideoChunk.");if(t&&"object"!=typeof t)throw new TypeError("addVideoChunk's second argument (meta), when provided, must be an object.");if(void 0!==i&&(!Number.isFinite(i)||i<0))throw new TypeError("addVideoChunk's third argument (timestamp), when provided, must be a non-negative real number.");if(void 0!==s&&!Number.isFinite(s))throw new TypeError("addVideoChunk's fourth argument (compositionTimeOffset), when provided, must be a real number.");let a=new Uint8Array(e.byteLength);e.copyTo(a),this.addVideoChunkRaw(a,e.type,i??e.timestamp,e.duration,t,s)}addVideoChunkRaw(e,t,i,s,a,n){if(!(e instanceof Uint8Array))throw new TypeError("addVideoChunkRaw's first argument (data) must be an instance of Uint8Array.");if("key"!==t&&"delta"!==t)throw new TypeError("addVideoChunkRaw's second argument (type) must be either 'key' or 'delta'.");if(!Number.isFinite(i)||i<0)throw new TypeError("addVideoChunkRaw's third argument (timestamp) must be a non-negative real number.");if(!Number.isFinite(s)||s<0)throw new TypeError("addVideoChunkRaw's fourth argument (duration) must be a non-negative real number.");if(a&&"object"!=typeof a)throw new TypeError("addVideoChunkRaw's fifth argument (meta), when provided, must be an object.");if(void 0!==n&&!Number.isFinite(n))throw new TypeError("addVideoChunkRaw's sixth argument (compositionTimeOffset), when provided, must be a real number.");if(h(this,At,Mt).call(this),!r(this,Je).video)throw new Error("No video track declared.");if("object"==typeof r(this,Je).fastStart&&r(this,Ye).samples.length===r(this,Je).fastStart.expectedVideoChunks)throw new Error(`Cannot add more video chunks than specified in 'fastStart' (${r(this,Je).fastStart.expectedVideoChunks}).`);let o=h(this,wt,gt).call(this,r(this,Ye),e,t,i,s,a,n);if("fragmented"===r(this,Je).fastStart&&r(this,Ze)){for(;r(this,at).length>0&&r(this,at)[0].decodeTimestamp<=o.decodeTimestamp;){let e=r(this,at).shift();h(this,bt,yt).call(this,r(this,Ze),e)}o.decodeTimestamp<=r(this,Ze).lastDecodeTimestamp?h(this,bt,yt).call(this,r(this,Ye),o):r(this,st).push(o)}else h(this,bt,yt).call(this,r(this,Ye),o)}addAudioChunk(e,t,i){if(!(e instanceof EncodedAudioChunk))throw new TypeError("addAudioChunk's first argument (sample) must be of type EncodedAudioChunk.");if(t&&"object"!=typeof t)throw new TypeError("addAudioChunk's second argument (meta), when provided, must be an object.");if(void 0!==i&&(!Number.isFinite(i)||i<0))throw new TypeError("addAudioChunk's third argument (timestamp), when provided, must be a non-negative real number.");let s=new Uint8Array(e.byteLength);e.copyTo(s),this.addAudioChunkRaw(s,e.type,i??e.timestamp,e.duration,t)}addAudioChunkRaw(e,t,i,s,a){if(!(e instanceof Uint8Array))throw new TypeError("addAudioChunkRaw's first argument (data) must be an instance of Uint8Array.");if("key"!==t&&"delta"!==t)throw new TypeError("addAudioChunkRaw's second argument (type) must be either 'key' or 'delta'.");if(!Number.isFinite(i)||i<0)throw new TypeError("addAudioChunkRaw's third argument (timestamp) must be a non-negative real number.");if(!Number.isFinite(s)||s<0)throw new TypeError("addAudioChunkRaw's fourth argument (duration) must be a non-negative real number.");if(a&&"object"!=typeof a)throw new TypeError("addAudioChunkRaw's fifth argument (meta), when provided, must be an object.");if(h(this,At,Mt).call(this),!r(this,Je).audio)throw new Error("No audio track declared.");if("object"==typeof r(this,Je).fastStart&&r(this,Ze).samples.length===r(this,Je).fastStart.expectedAudioChunks)throw new Error(`Cannot add more audio chunks than specified in 'fastStart' (${r(this,Je).fastStart.expectedAudioChunks}).`);let n=h(this,wt,gt).call(this,r(this,Ze),e,t,i,s,a);if("fragmented"===r(this,Je).fastStart&&r(this,Ye)){for(;r(this,st).length>0&&r(this,st)[0].decodeTimestamp<=n.decodeTimestamp;){let e=r(this,st).shift();h(this,bt,yt).call(this,r(this,Ye),e)}n.decodeTimestamp<=r(this,Ye).lastDecodeTimestamp?h(this,bt,yt).call(this,r(this,Ze),n):r(this,at).push(n)}else h(this,bt,yt).call(this,r(this,Ze),n)}finalize(){if(r(this,rt))throw new Error("Cannot finalize a muxer more than once.");if("fragmented"===r(this,Je).fastStart){for(let e of r(this,st))h(this,bt,yt).call(this,r(this,Ye),e);for(let e of r(this,at))h(this,bt,yt).call(this,r(this,Ze),e);h(this,St,xt).call(this,!1)}else r(this,Ye)&&h(this,Ct,vt).call(this,r(this,Ye)),r(this,Ze)&&h(this,Ct,vt).call(this,r(this,Ze));let e=[r(this,Ye),r(this,Ze)].filter(Boolean);if("in-memory"===r(this,Je).fastStart){let t;for(let i=0;i<2;i++){let i=F(e,r(this,et)),s=r(this,Ke).measureBox(i);t=r(this,Ke).measureBox(r(this,Xe));let a=r(this,Ke).pos+s+t;for(let e of r(this,tt)){e.offset=a;for(let{data:i}of e.samples)a+=i.byteLength,t+=i.byteLength}if(a<2**32)break;t>=2**32&&(r(this,Xe).largeSize=!0)}let i=F(e,r(this,et));r(this,Ke).writeBox(i),r(this,Xe).size=t,r(this,Ke).writeBox(r(this,Xe));for(let e of r(this,tt))for(let t of e.samples)r(this,Ke).write(t.data),t.data=null}else if("fragmented"===r(this,Je).fastStart){let t=r(this,Ke).pos,i=(e=>I("mfra",null,[...e.map(Ce),ve()]))(e);r(this,Ke).writeBox(i);let s=r(this,Ke).pos-t;r(this,Ke).seek(r(this,Ke).pos-4),r(this,Ke).writeU32(s)}else{let t=r(this,Ke).offsets.get(r(this,Xe)),i=r(this,Ke).pos-t;r(this,Xe).size=i,r(this,Xe).largeSize=i>=2**32,r(this,Ke).patchBox(r(this,Xe));let s=F(e,r(this,et));if("object"==typeof r(this,Je).fastStart){r(this,Ke).seek(r(this,Qe)),r(this,Ke).writeBox(s);let e=t-r(this,Ke).pos;r(this,Ke).writeBox({type:"free",size:e})}else r(this,Ke).writeBox(s)}h(this,zt,Et).call(this),r(this,Ke).finalize(),o(this,rt,!0)}};return Je=new WeakMap,Ke=new WeakMap,Qe=new WeakMap,Xe=new WeakMap,Ye=new WeakMap,Ze=new WeakMap,et=new WeakMap,tt=new WeakMap,it=new WeakMap,st=new WeakMap,at=new WeakMap,rt=new WeakMap,nt=new WeakSet,ot=function(e){if("object"!=typeof e)throw new TypeError("The muxer requires an options object to be passed to its constructor.");if(!(e.target instanceof Ae))throw new TypeError("The target must be provided and an instance of Target.");if(e.video){if(!Ut.includes(e.video.codec))throw new TypeError(`Unsupported video codec: ${e.video.codec}`);if(!Number.isInteger(e.video.width)||e.video.width<=0)throw new TypeError(`Invalid video width: ${e.video.width}. Must be a positive integer.`);if(!Number.isInteger(e.video.height)||e.video.height<=0)throw new TypeError(`Invalid video height: ${e.video.height}. Must be a positive integer.`);const t=e.video.rotation;if("number"==typeof t&&![0,90,180,270].includes(t))throw new TypeError(`Invalid video rotation: ${t}. Has to be 0, 90, 180 or 270.`);if(Array.isArray(t)&&(9!==t.length||t.some((e=>"number"!=typeof e))))throw new TypeError(`Invalid video transformation matrix: ${t.join()}`);if(void 0!==e.video.frameRate&&(!Number.isInteger(e.video.frameRate)||e.video.frameRate<=0))throw new TypeError(`Invalid video frame rate: ${e.video.frameRate}. Must be a positive integer.`)}if(e.audio){if(!Dt.includes(e.audio.codec))throw new TypeError(`Unsupported audio codec: ${e.audio.codec}`);if(!Number.isInteger(e.audio.numberOfChannels)||e.audio.numberOfChannels<=0)throw new TypeError(`Invalid number of audio channels: ${e.audio.numberOfChannels}. Must be a positive integer.`);if(!Number.isInteger(e.audio.sampleRate)||e.audio.sampleRate<=0)throw new TypeError(`Invalid audio sample rate: ${e.audio.sampleRate}. Must be a positive integer.`)}if(e.firstTimestampBehavior&&!jt.includes(e.firstTimestampBehavior))throw new TypeError(`Invalid first timestamp behavior: ${e.firstTimestampBehavior}`);if("object"==typeof e.fastStart){if(e.video){if(void 0===e.fastStart.expectedVideoChunks)throw new TypeError("'fastStart' is an object but is missing property 'expectedVideoChunks'.");if(!Number.isInteger(e.fastStart.expectedVideoChunks)||e.fastStart.expectedVideoChunks<0)throw new TypeError("'expectedVideoChunks' must be a non-negative integer.")}if(e.audio){if(void 0===e.fastStart.expectedAudioChunks)throw new TypeError("'fastStart' is an object but is missing property 'expectedAudioChunks'.");if(!Number.isInteger(e.fastStart.expectedAudioChunks)||e.fastStart.expectedAudioChunks<0)throw new TypeError("'expectedAudioChunks' must be a non-negative integer.")}}else if(![!1,"in-memory","fragmented"].includes(e.fastStart))throw new TypeError("'fastStart' option must be false, 'in-memory', 'fragmented' or an object.");if(void 0!==e.minFragmentDuration&&(!Number.isFinite(e.minFragmentDuration)||e.minFragmentDuration<0))throw new TypeError("'minFragmentDuration' must be a non-negative number.")},ht=new WeakSet,lt=function(){var e;if(r(this,Ke).writeBox((e={holdsAvc:"avc"===r(this,Je).video?.codec,fragmented:"fragmented"===r(this,Je).fastStart}).fragmented?I("ftyp",[A("iso5"),v(512),A("iso5"),A("iso6"),A("mp41")]):I("ftyp",[A("isom"),v(512),A("isom"),e.holdsAvc?A("avc1"):[],A("mp41")])),o(this,Qe,r(this,Ke).pos),"in-memory"===r(this,Je).fastStart)o(this,Xe,V(!1));else if("fragmented"===r(this,Je).fastStart);else{if("object"==typeof r(this,Je).fastStart){let e=h(this,dt,ft).call(this);r(this,Ke).seek(r(this,Ke).pos+e)}o(this,Xe,V(!0)),r(this,Ke).writeBox(r(this,Xe))}h(this,zt,Et).call(this)},dt=new WeakSet,ft=function(){if("object"!=typeof r(this,Je).fastStart)return;let e=0,t=[r(this,Je).fastStart.expectedVideoChunks,r(this,Je).fastStart.expectedAudioChunks];for(let i of t)i&&(e+=8*Math.ceil(2/3*i),e+=4*i,e+=12*Math.ceil(2/3*i),e+=4*i,e+=8*i);return e+=4096,e},ut=new WeakSet,mt=function(){if(r(this,Je).video&&o(this,Ye,{id:1,info:{type:"video",codec:r(this,Je).video.codec,width:r(this,Je).video.width,height:r(this,Je).video.height,rotation:r(this,Je).video.rotation??0,decoderConfig:null},timescale:r(this,Je).video.frameRate??57600,samples:[],finalizedChunks:[],currentChunk:null,firstDecodeTimestamp:void 0,lastDecodeTimestamp:-1,timeToSampleTable:[],compositionTimeOffsetTable:[],lastTimescaleUnits:null,lastSample:null,compactlyCodedChunkTable:[]}),r(this,Je).audio&&(o(this,Ze,{id:r(this,Je).video?2:1,info:{type:"audio",codec:r(this,Je).audio.codec,numberOfChannels:r(this,Je).audio.numberOfChannels,sampleRate:r(this,Je).audio.sampleRate,decoderConfig:null},timescale:r(this,Je).audio.sampleRate,samples:[],finalizedChunks:[],currentChunk:null,firstDecodeTimestamp:void 0,lastDecodeTimestamp:-1,timeToSampleTable:[],compositionTimeOffsetTable:[],lastTimescaleUnits:null,lastSample:null,compactlyCodedChunkTable:[]}),"aac"===r(this,Je).audio.codec)){let e=h(this,pt,ct).call(this,2,r(this,Je).audio.sampleRate,r(this,Je).audio.numberOfChannels);r(this,Ze).info.decoderConfig={codec:r(this,Je).audio.codec,description:e,numberOfChannels:r(this,Je).audio.numberOfChannels,sampleRate:r(this,Je).audio.sampleRate}}},pt=new WeakSet,ct=function(e,t,i){let s=[96e3,88200,64e3,48e3,44100,32e3,24e3,22050,16e3,12e3,11025,8e3,7350].indexOf(t),a=i,r="";r+=e.toString(2).padStart(5,"0"),r+=s.toString(2).padStart(4,"0"),15===s&&(r+=t.toString(2).padStart(24,"0")),r+=a.toString(2).padStart(4,"0");let n=8*Math.ceil(r.length/8);r=r.padEnd(n,"0");let o=new Uint8Array(r.length/8);for(let e=0;e<r.length;e+=8)o[e/8]=parseInt(r.slice(e,e+8),2);return o},wt=new WeakSet,gt=function(e,t,i,s,a,r,n){let o=s/1e6,l=(s-(n??0))/1e6,d=a/1e6,f=h(this,kt,Tt).call(this,o,l,e);return o=f.presentationTimestamp,l=f.decodeTimestamp,r?.decoderConfig&&(null===e.info.decoderConfig?e.info.decoderConfig=r.decoderConfig:Object.assign(e.info.decoderConfig,r.decoderConfig)),{presentationTimestamp:o,decodeTimestamp:l,duration:d,data:t,size:t.byteLength,type:i,timescaleUnitsToNextSample:O(d,e.timescale)}},bt=new WeakSet,yt=function(e,t){"fragmented"!==r(this,Je).fastStart&&e.samples.push(t);const i=O(t.presentationTimestamp-t.decodeTimestamp,e.timescale);if(null!==e.lastTimescaleUnits){let s=O(t.decodeTimestamp,e.timescale,!1),a=Math.round(s-e.lastTimescaleUnits);if(e.lastTimescaleUnits+=a,e.lastSample.timescaleUnitsToNextSample=a,"fragmented"!==r(this,Je).fastStart){let t=M(e.timeToSampleTable);1===t.sampleCount?(t.sampleDelta=a,t.sampleCount++):t.sampleDelta===a?t.sampleCount++:(t.sampleCount--,e.timeToSampleTable.push({sampleCount:2,sampleDelta:a}));const s=M(e.compositionTimeOffsetTable);s.sampleCompositionTimeOffset===i?s.sampleCount++:e.compositionTimeOffsetTable.push({sampleCount:1,sampleCompositionTimeOffset:i})}}else e.lastTimescaleUnits=0,"fragmented"!==r(this,Je).fastStart&&(e.timeToSampleTable.push({sampleCount:1,sampleDelta:O(t.duration,e.timescale)}),e.compositionTimeOffsetTable.push({sampleCount:1,sampleCompositionTimeOffset:i}));e.lastSample=t;let s=!1;if(e.currentChunk){let i=t.presentationTimestamp-e.currentChunk.startTimestamp;if("fragmented"===r(this,Je).fastStart){let a=r(this,Ye)??r(this,Ze);const n=r(this,Je).minFragmentDuration??1;e===a&&"key"===t.type&&i>=n&&(s=!0,h(this,St,xt).call(this))}else s=i>=.5}else s=!0;s&&(e.currentChunk&&h(this,Ct,vt).call(this,e),e.currentChunk={startTimestamp:t.presentationTimestamp,samples:[]}),e.currentChunk.samples.push(t)},kt=new WeakSet,Tt=function(e,t,i){const s="strict"===r(this,Je).firstTimestampBehavior,a=-1===i.lastDecodeTimestamp;if(s&&a&&0!==t)throw new Error(`The first chunk for your media track must have a timestamp of 0 (received DTS=${t}).Non-zero first timestamps are often caused by directly piping frames or audio data from a MediaStreamTrack into the encoder. Their timestamps are typically relative to the age of thedocument, which is probably what you want.\n\nIf you want to offset all timestamps of a track such that the first one is zero, set firstTimestampBehavior: 'offset' in the options.\n`);if("offset"===r(this,Je).firstTimestampBehavior||"cross-track-offset"===r(this,Je).firstTimestampBehavior){let s;void 0===i.firstDecodeTimestamp&&(i.firstDecodeTimestamp=t),s="offset"===r(this,Je).firstTimestampBehavior?i.firstDecodeTimestamp:Math.min(r(this,Ye)?.firstDecodeTimestamp??1/0,r(this,Ze)?.firstDecodeTimestamp??1/0),t-=s,e-=s}if(t<i.lastDecodeTimestamp)throw new Error(`Timestamps must be monotonically increasing (DTS went from ${1e6*i.lastDecodeTimestamp} to ${1e6*t}).`);return i.lastDecodeTimestamp=t,{presentationTimestamp:e,decodeTimestamp:t}},Ct=new WeakSet,vt=function(e){if("fragmented"===r(this,Je).fastStart)throw new Error("Can't finalize individual chunks if 'fastStart' is set to 'fragmented'.");if(e.currentChunk)if(e.finalizedChunks.push(e.currentChunk),r(this,tt).push(e.currentChunk),0!==e.compactlyCodedChunkTable.length&&M(e.compactlyCodedChunkTable).samplesPerChunk===e.currentChunk.samples.length||e.compactlyCodedChunkTable.push({firstChunk:e.finalizedChunks.length,samplesPerChunk:e.currentChunk.samples.length}),"in-memory"!==r(this,Je).fastStart){e.currentChunk.offset=r(this,Ke).pos;for(let t of e.currentChunk.samples)r(this,Ke).write(t.data),t.data=null;h(this,zt,Et).call(this)}else e.currentChunk.offset=0},St=new WeakSet,xt=function(e=!0){if("fragmented"!==r(this,Je).fastStart)throw new Error("Can't finalize a fragment unless 'fastStart' is set to 'fragmented'.");let t=[r(this,Ye),r(this,Ze)].filter((e=>e&&e.currentChunk));if(0===t.length)return;let i=(s=this,a=it,{set _(e){o(s,a,e,n)},get _(){return r(s,a,l)}})._++;var s,a,n,l;if(1===i){let e=F(t,r(this,et),!0);r(this,Ke).writeBox(e)}let d=r(this,Ke).pos,f=ce(i,t);r(this,Ke).writeBox(f);{let e=V(!1),i=0;for(let e of t)for(let t of e.currentChunk.samples)i+=t.size;let s=r(this,Ke).measureBox(e)+i;s>=2**32&&(e.largeSize=!0,s=r(this,Ke).measureBox(e)+i),e.size=s,r(this,Ke).writeBox(e)}for(let e of t){e.currentChunk.offset=r(this,Ke).pos,e.currentChunk.moofOffset=d;for(let t of e.currentChunk.samples)r(this,Ke).write(t.data),t.data=null}let u=r(this,Ke).pos;r(this,Ke).seek(r(this,Ke).offsets.get(f));let m=ce(i,t);r(this,Ke).writeBox(m),r(this,Ke).seek(u);for(let e of t)e.finalizedChunks.push(e.currentChunk),r(this,tt).push(e.currentChunk),e.currentChunk=null;e&&h(this,zt,Et).call(this)},zt=new WeakSet,Et=function(){r(this,Ke)instanceof Ge&&r(this,Ke).flush()},At=new WeakSet,Mt=function(){if(r(this,rt))throw new Error("Cannot add new video or audio chunks after the file has been finalized.")},Wt=l,((a,r,n,o)=>{if(r&&"object"==typeof r||"function"==typeof r)for(let h of i(r))s.call(a,h)||h===n||e(a,h,{get:()=>r[h],enumerable:!(o=t(r,h))||o.enumerable});return a})(e({},"__esModule",{value:!0}),Wt)})();"object"==typeof module&&"object"==typeof module.exports&&Object.assign(module.exports,Mp4Muxer);
+//# sourceMappingURL=/sm/d72d5cf9845053fd379eb03c8aa0076e0f937f51c85e59b9c023ad3f33721c0b.map
+</script>
 <script>
 "use strict";
 /* ============================== data ============================== */
@@ -919,9 +927,9 @@ var FIELDS = [
 /* ============================== state ============================== */
 var state = {
   title:"", skillText:"", skill:{}, story:"", scenes:[],
-  ratio:"9:16", subtitles:true, motion:true, preset:60, quality:"high",
+  ratio:"9:16", subtitles:true, motion:true, preset:60, quality:"max",
   watermark:{text:"",position:"bottom-right",size:20,opacity:0.85},
-  voice:{language:"my",gender:"female"}, style:"stick",
+  voice:{language:"en",gender:"male"}, style:"stick",
   playing:false, playhead:0, lastTick:0, exporting:false, exportCancel:false, autoEdit:true
 };
 var uid = 1;
@@ -948,7 +956,7 @@ audioExportUnsupported:"Audio export is not supported in this browser.",audioRea
 audioUnsupported:"Audio is not supported in this browser.",autoEdit:"Auto Edit",styleTitle:"Style",styleLowpoly:"3D Low-Poly",styleToon:"Toon Puppets",styleBattle:"Battle 3D",styleStick:"Stick Figures",styleGlow:"Flat Glow",stylePixel:"HD-2D Pixel",styleMap:"3D Map",styleSpace:"Glossy Space",styleSketch:"Sketchbook",autoEdited:"Scenes auto-edited · {n} scenes · {total}",autoEditHint:"Scenes, visuals and timing update automatically as you add the story.",audioAutoHint:"Adding an audio file auto-fits the scenes to its length and pauses (60s minimum; shorter audio loops).",audioAutoEdited:"Auto-edited to audio · {n} scenes · {total}{trim}{norm}",trimmedNote:" · trimmed {s}s silence",normalizedNote:" · volume balanced",voiceStale:"Story changed — tap Generate Voice to update the narration.",blankHead:"Video preview",
 blankSub:"Add a story, then tap Generate.",bottomLeft:"Bottom left",bottomRight:"Bottom right",cancelExport:"Cancel",
 canvasAria:"Video preview",center:"Center",clearKey:"Clear Key",clearPreview:"Clear",
-clearPreviewAria:"Clear preview",clearBtn:"Clear",cloneTitle:"AI Voice Clone",cloneNote:"Clone only your own voice, or a voice you have permission to use. Sample: 10-30 seconds of clear speech, no music.",cloneNoKey:"An ElevenLabs API key is required to clone a voice and to generate narration with it. Your key and voice ID stay in this browser only.",elevenKey:"ElevenLabs API key",cloneName:"Voice name",cloneNamePh:"e.g. My Voice",cloneUpload:"Upload sample",cloneRecord:"Record sample",cloneStopRecord:"Stop · {t}",cloneCreate:"Clone Voice",cloneUse:"Use cloned voice",cloneRemove:"Remove saved voice",cloneNoSample:"No sample yet.",cloneSampleReady:"Sample ready · {t}",cloneSampleShort:"Sample is too short. Record 10-30 seconds.",cloneSampleLong:"Sample is too long. Use 10-30 seconds.",cloneNeedKey:"Add your ElevenLabs API key first.",cloneNeedSample:"Upload or record a 10-30 second sample first.",cloneCreating:"Cloning voice...",cloneReady:"Cloned voice ready · {name}",cloneSaved:"Saved cloned voice · {name}",cloneRemoved:"Saved cloned voice removed.",cloneFailed:"Voice clone failed: {error}",cloneUseOn:"Cloned voice will be used for narration.",voiceEngineClone:"Cloned voice",clearSkillAria:"Clear skill file",clearStoryAria:"Clear story",clearScenesAria:"Clear scenes",clearAudioAria:"Clear audio",clearVoiceAria:"Clear voice",clearApiAria:"Clear API key",clearWatermarkAria:"Clear watermark",clearExportAria:"Clear export settings",clearProjectsAria:"Clear project name",skillCleared:"Skill cleared.",storyCleared:"Story cleared.",scenesCleared:"Scenes cleared.",voiceCleared:"Voice cleared.",exportCleared:"Export settings reset.",exportTitle:"Export",projectsCleared:"Project name cleared.",generatingVoiceLabel:"Generating {label} voice...",voiceEngineEdge:"Natural neural voice",voiceEngineGoogle:"Natural Google voice",voiceEngineOpenai:"Natural OpenAI voice",voiceMaleBlocked:"Natural {label} male voice is blocked in this browser, so the natural female voice was used. Add an OpenAI key in API (Optional) for a natural male voice.",voiceReadyEngine:"Voice ready · {t} · {engine}",voiceFailedDetail:"{label} voice failed: {error}. Natural neural voice needs desktop Edge or an OpenAI key in API (Optional). Preview Voice may still work with your device voice.",current:"current",decodeFail:"Could not read the generated voice.",delete:"Delete",
+clearPreviewAria:"Clear preview",clearBtn:"Clear",cloneTitle:"AI Voice Clone",cloneNote:"Clone only your own voice, or a voice you have permission to use. Sample: 10-30 seconds of clear speech, no music.",cloneNoKey:"An ElevenLabs API key is required to clone a voice and to generate narration with it. Your key and voice ID stay in this browser only.",elevenKey:"ElevenLabs API key",cloneName:"Voice name",cloneNamePh:"e.g. My Voice",cloneUpload:"Upload sample",cloneRecord:"Record sample",cloneStopRecord:"Stop · {t}",cloneCreate:"Clone Voice",cloneUse:"Use cloned voice",cloneRemove:"Remove saved voice",cloneNoSample:"No sample yet.",cloneSampleReady:"Sample ready · {t}",cloneSampleShort:"Sample is too short. Record 10-30 seconds.",cloneSampleLong:"Sample is too long. Use 10-30 seconds.",cloneNeedKey:"Add your ElevenLabs API key first.",cloneNeedSample:"Upload or record a 10-30 second sample first.",cloneCreating:"Cloning voice...",cloneReady:"Cloned voice ready · {name}",cloneSaved:"Saved cloned voice · {name}",cloneRemoved:"Saved cloned voice removed.",cloneFailed:"Voice clone failed: {error}",cloneUseOn:"Cloned voice will be used for narration.",voiceEngineClone:"Cloned voice",clearSkillAria:"Clear skill file",clearStoryAria:"Clear story",clearScenesAria:"Clear scenes",clearAudioAria:"Clear audio",clearVoiceAria:"Clear voice",clearApiAria:"Clear API key",clearWatermarkAria:"Clear watermark",clearExportAria:"Clear export settings",clearProjectsAria:"Clear project name",skillCleared:"Skill cleared.",storyCleared:"Story cleared.",scenesCleared:"Scenes cleared.",voiceCleared:"Voice cleared.",exportCleared:"Export settings reset.",exportTitle:"Export",projectsCleared:"Project name cleared.",generatingVoiceLabel:"Generating {label} voice...",voiceEngineEdge:"Natural neural voice",voiceEngineGoogle:"Natural Google voice",voiceEngineOpenai:"Natural OpenAI voice",voiceMaleBlocked:"Natural {label} male voice ({name}) is blocked in this browser, so no female voice was used. Add an OpenAI key in API (Optional), use a cloned voice, or generate in desktop Edge.",voiceReadyEngine:"Voice ready · {t} · {engine}",voiceFailedDetail:"{label} voice failed: {error}. Natural neural voice needs desktop Edge or an OpenAI key in API (Optional). Preview Voice may still work with your device voice.",current:"current",decodeFail:"Could not read the generated voice.",delete:"Delete",
 deleteScene:"Delete scene {n}",duration:"Duration",english:"English",exportCancelled:"Export cancelled.",
 exportJson:"Export JSON",exportNoAudio:"Export Video",exportNoteAudio:"{total} · Keep this tab open while exporting.",exportNoteSilent:"{total} · Keep this tab open while exporting.",
 exportPreparing:"Preparing voice…",exportStartFail:"Export could not start.",exportUnsupported:"Export is not supported. Use Chrome or Edge.",exportWithAudio:"Export Video",
@@ -974,7 +982,7 @@ playingPreview:"Preview · {label}",playsOnce:"plays once",position:"Position",p
 preview:"Preview",previewCleared:"Preview cleared.",previewFromScene:"Play from this scene",previewUnsupported:"Voice preview is not supported on this device.",
 previewVoice:"Preview Voice",processing:"Processing…",projectDeleted:"Deleted “{name}”.",projectLoaded:"Opened “{name}”.",
 projectMeta:"{n} scenes · {date}",projectName:"Project name",projectPh:"Project name",projectSaved:"Saved “{name}”.",
-projects:"Projects",quality:"Quality",qualityAria:"Export quality",qualityToast:"{q} · {w}×{h}",
+projects:"Projects",quality:"Quality",qualityAria:"Export quality",qualityToast:"{q} · {w}×{h}",qualityNote:"{w}×{h} · {fps}fps · up to ~{mb} MB/min · Preview stays HD for smooth editing; export renders every frame at full size.",renderingStatus:"Rendering {q}{audio} · {pct}% · frame {f}/{frames}",
 rateLimit:"OpenAI limit reached or no credit.",ratio:"Ratio",ratioAria:"Aspect ratio",ratioToast:"Ratio {r}",
 recordUnsupported:"Recording is not supported. Upload audio instead.",recordVoice:"Record",recordedVoice:"Recorded",recordingEmpty:"Recording was empty.",
 recordingNow:"Recording…",recordingStatus:"Exporting {q}{audio} · {now} / {total} ({pct}%)",remove:"Remove",restartAria:"Restart",
@@ -1004,7 +1012,7 @@ audioExportUnsupported:"ဒီ browser တွင် အသံပါ Video ထု
 audioUnsupported:"ဒီ browser တွင် အသံ မရပါ။",autoEdit:"အလိုအလျောက် ပြင်ရန်",styleTitle:"ပုံစံ",styleLowpoly:"3D Low-Poly",styleToon:"ကာတွန်းရုပ်",styleBattle:"တိုက်ပွဲ 3D",styleStick:"တုတ်ရုပ်",styleGlow:"အလင်းတောက်",stylePixel:"HD-2D Pixel",styleMap:"3D မြေပုံ",styleSpace:"အာကာသ",styleSketch:"ပုံကြမ်း",autoEdited:"အလိုအလျောက် ပြင်ပြီးပါပြီ · အခန်း {n} · {total}",autoEditHint:"ဇာတ်လမ်း ထည့်လိုက်သည်နှင့် အခန်းများ၊ မြင်ကွင်းနှင့် အချိန်ကို အလိုအလျောက် ပြင်ပေးပါမည်။",audioAutoHint:"အသံဖိုင် ထည့်လိုက်သည်နှင့် အခန်းအချိန်ကို အသံကြာချိန်နှင့် အနားယူနေရာများအတိုင်း အလိုအလျောက် ညှိပေးပါမည် (အနည်းဆုံး 60s၊ တိုသောအသံကို ထပ်ဖွင့်ပါမည်)။",audioAutoEdited:"အသံနှင့် ကိုက်အောင် အလိုအလျောက် ပြင်ပြီးပါပြီ · အခန်း {n} · {total}{trim}{norm}",trimmedNote:" · တိတ်ဆိတ်မှု {s}s ဖြတ်ပြီး",normalizedNote:" · အသံပမာဏ ညှိပြီး",voiceStale:"ဇာတ်လမ်း ပြောင်းသွားပါပြီ — ပြောသံ အသစ်ထုတ်ရန် Generate Voice နှိပ်ပါ။",blankHead:"Video အစမ်းကြည့်ရှုရန်",
 blankSub:"ဇာတ်လမ်း ထည့်ပြီး ထုတ်ရန် နှိပ်ပါ။",bottomLeft:"အောက် ဘယ်",bottomRight:"အောက် ညာ",cancelExport:"ရပ်ရန်",
 canvasAria:"Video အစမ်းကြည့်ရှုရန်",center:"အလယ်",clearKey:"Key ဖျက်ရန်",clearPreview:"ဖျက်ရန်",
-clearPreviewAria:"အစမ်းကြည့်ရှုမှု ဖျက်ရန်",clearBtn:"ရှင်းရန်",cloneTitle:"AI အသံပွားရန်",cloneNote:"ကိုယ့်အသံ သို့မဟုတ် ခွင့်ပြုချက်ရထားသောအသံကိုသာ ပွားပါ။ နမူနာ: ရှင်းလင်းသော စကား ၁၀-၃၀ စက္ကန့်၊ ဂီတမပါရ။",cloneNoKey:"အသံပွားရန်နှင့် ပွားထားသောအသံဖြင့် ပြောရန်အတွက် ElevenLabs API key လိုပါသည်။ Key နှင့် Voice ID သည် ဒီ browser တွင်သာ ရှိပါမည်။",elevenKey:"ElevenLabs API key",cloneName:"အသံအမည်",cloneNamePh:"ဥပမာ - ကျွန်တော့်အသံ",cloneUpload:"နမူနာ တင်ရန်",cloneRecord:"နမူနာ သွင်းရန်",cloneStopRecord:"ရပ်ရန် · {t}",cloneCreate:"အသံပွားရန်",cloneUse:"ပွားထားသောအသံ သုံးရန်",cloneRemove:"သိမ်းထားသောအသံ ဖယ်ရန်",cloneNoSample:"နမူနာ မရှိသေးပါ။",cloneSampleReady:"နမူနာ အဆင်သင့်ပါ · {t}",cloneSampleShort:"နမူနာ တိုလွန်းပါသည်။ ၁၀-၃၀ စက္ကန့် သွင်းပါ။",cloneSampleLong:"နမူနာ ရှည်လွန်းပါသည်။ ၁၀-၃၀ စက္ကန့် သုံးပါ။",cloneNeedKey:"ElevenLabs API key အရင် ထည့်ပါ။",cloneNeedSample:"၁၀-၃၀ စက္ကန့် နမူနာ အရင် တင်ပါ သို့မဟုတ် သွင်းပါ။",cloneCreating:"အသံ ပွားနေသည်...",cloneReady:"ပွားထားသောအသံ အဆင်သင့်ပါ · {name}",cloneSaved:"သိမ်းထားသော ပွားအသံ · {name}",cloneRemoved:"သိမ်းထားသော ပွားအသံ ဖယ်ပြီးပါပြီ။",cloneFailed:"အသံပွား မအောင်မြင်ပါ: {error}",cloneUseOn:"ပြောသံအတွက် ပွားထားသောအသံကို သုံးပါမည်။",voiceEngineClone:"ပွားထားသောအသံ",clearSkillAria:"Skill ဖိုင် ရှင်းရန်",clearStoryAria:"ဇာတ်လမ်း ရှင်းရန်",clearScenesAria:"အခန်းများ ရှင်းရန်",clearAudioAria:"အသံ ရှင်းရန်",clearVoiceAria:"ပြောသံ ရှင်းရန်",clearApiAria:"API key ရှင်းရန်",clearWatermarkAria:"Watermark ရှင်းရန်",clearExportAria:"ထုတ်ရန် ဆက်တင် ရှင်းရန်",clearProjectsAria:"Project အမည် ရှင်းရန်",skillCleared:"Skill ရှင်းပြီးပါပြီ။",storyCleared:"ဇာတ်လမ်း ရှင်းပြီးပါပြီ။",scenesCleared:"အခန်းများ ရှင်းပြီးပါပြီ။",voiceCleared:"ပြောသံ ရှင်းပြီးပါပြီ။",exportCleared:"ထုတ်ရန် ဆက်တင် ပြန်ထားပြီးပါပြီ။",exportTitle:"Video ထုတ်ရန်",projectsCleared:"Project အမည် ရှင်းပြီးပါပြီ။",generatingVoiceLabel:"{label} အသံ ထုတ်နေသည်...",voiceEngineEdge:"သဘာဝ Neural အသံ",voiceEngineGoogle:"သဘာဝ Google အသံ",voiceEngineOpenai:"သဘာဝ OpenAI အသံ",voiceMaleBlocked:"ဒီ browser တွင် {label} အမျိုးသား သဘာဝအသံ ပိတ်ထားသောကြောင့် သဘာဝ အမျိုးသမီးအသံကို သုံးထားပါသည်။ အမျိုးသားအသံအတွက် API (ရွေးချယ်နိုင်) တွင် OpenAI key ထည့်ပါ။",voiceReadyEngine:"အသံ အဆင်သင့်ပါ · {t} · {engine}",voiceFailedDetail:"{label} အသံ မအောင်မြင်ပါ: {error}။ သဘာဝ Neural အသံအတွက် Desktop Edge သို့မဟုတ် API (ရွေးချယ်နိုင်) တွင် OpenAI key လိုပါသည်။ အသံစမ်းရန်မှာ စက်အသံဖြင့် ရနိုင်ပါသည်။",current:"လက်ရှိ",decodeFail:"ထုတ်ထားသော အသံ ဖတ်၍ မရပါ။",delete:"ဖျက်ရန်",
+clearPreviewAria:"အစမ်းကြည့်ရှုမှု ဖျက်ရန်",clearBtn:"ရှင်းရန်",cloneTitle:"AI အသံပွားရန်",cloneNote:"ကိုယ့်အသံ သို့မဟုတ် ခွင့်ပြုချက်ရထားသောအသံကိုသာ ပွားပါ။ နမူနာ: ရှင်းလင်းသော စကား ၁၀-၃၀ စက္ကန့်၊ ဂီတမပါရ။",cloneNoKey:"အသံပွားရန်နှင့် ပွားထားသောအသံဖြင့် ပြောရန်အတွက် ElevenLabs API key လိုပါသည်။ Key နှင့် Voice ID သည် ဒီ browser တွင်သာ ရှိပါမည်။",elevenKey:"ElevenLabs API key",cloneName:"အသံအမည်",cloneNamePh:"ဥပမာ - ကျွန်တော့်အသံ",cloneUpload:"နမူနာ တင်ရန်",cloneRecord:"နမူနာ သွင်းရန်",cloneStopRecord:"ရပ်ရန် · {t}",cloneCreate:"အသံပွားရန်",cloneUse:"ပွားထားသောအသံ သုံးရန်",cloneRemove:"သိမ်းထားသောအသံ ဖယ်ရန်",cloneNoSample:"နမူနာ မရှိသေးပါ။",cloneSampleReady:"နမူနာ အဆင်သင့်ပါ · {t}",cloneSampleShort:"နမူနာ တိုလွန်းပါသည်။ ၁၀-၃၀ စက္ကန့် သွင်းပါ။",cloneSampleLong:"နမူနာ ရှည်လွန်းပါသည်။ ၁၀-၃၀ စက္ကန့် သုံးပါ။",cloneNeedKey:"ElevenLabs API key အရင် ထည့်ပါ။",cloneNeedSample:"၁၀-၃၀ စက္ကန့် နမူနာ အရင် တင်ပါ သို့မဟုတ် သွင်းပါ။",cloneCreating:"အသံ ပွားနေသည်...",cloneReady:"ပွားထားသောအသံ အဆင်သင့်ပါ · {name}",cloneSaved:"သိမ်းထားသော ပွားအသံ · {name}",cloneRemoved:"သိမ်းထားသော ပွားအသံ ဖယ်ပြီးပါပြီ။",cloneFailed:"အသံပွား မအောင်မြင်ပါ: {error}",cloneUseOn:"ပြောသံအတွက် ပွားထားသောအသံကို သုံးပါမည်။",voiceEngineClone:"ပွားထားသောအသံ",clearSkillAria:"Skill ဖိုင် ရှင်းရန်",clearStoryAria:"ဇာတ်လမ်း ရှင်းရန်",clearScenesAria:"အခန်းများ ရှင်းရန်",clearAudioAria:"အသံ ရှင်းရန်",clearVoiceAria:"ပြောသံ ရှင်းရန်",clearApiAria:"API key ရှင်းရန်",clearWatermarkAria:"Watermark ရှင်းရန်",clearExportAria:"ထုတ်ရန် ဆက်တင် ရှင်းရန်",clearProjectsAria:"Project အမည် ရှင်းရန်",skillCleared:"Skill ရှင်းပြီးပါပြီ။",storyCleared:"ဇာတ်လမ်း ရှင်းပြီးပါပြီ။",scenesCleared:"အခန်းများ ရှင်းပြီးပါပြီ။",voiceCleared:"ပြောသံ ရှင်းပြီးပါပြီ။",exportCleared:"ထုတ်ရန် ဆက်တင် ပြန်ထားပြီးပါပြီ။",exportTitle:"Video ထုတ်ရန်",projectsCleared:"Project အမည် ရှင်းပြီးပါပြီ။",generatingVoiceLabel:"{label} အသံ ထုတ်နေသည်...",voiceEngineEdge:"သဘာဝ Neural အသံ",voiceEngineGoogle:"သဘာဝ Google အသံ",voiceEngineOpenai:"သဘာဝ OpenAI အသံ",voiceMaleBlocked:"ဒီ browser တွင် {label} အမျိုးသား သဘာဝအသံ ({name}) ပိတ်ထားသောကြောင့် အမျိုးသမီးအသံကို မသုံးထားပါ။ API (ရွေးချယ်နိုင်) တွင် OpenAI key ထည့်ပါ၊ ပွားထားသောအသံ သုံးပါ၊ သို့မဟုတ် Desktop Edge တွင် ထုတ်ပါ။",voiceReadyEngine:"အသံ အဆင်သင့်ပါ · {t} · {engine}",voiceFailedDetail:"{label} အသံ မအောင်မြင်ပါ: {error}။ သဘာဝ Neural အသံအတွက် Desktop Edge သို့မဟုတ် API (ရွေးချယ်နိုင်) တွင် OpenAI key လိုပါသည်။ အသံစမ်းရန်မှာ စက်အသံဖြင့် ရနိုင်ပါသည်။",current:"လက်ရှိ",decodeFail:"ထုတ်ထားသော အသံ ဖတ်၍ မရပါ။",delete:"ဖျက်ရန်",
 deleteScene:"အခန်း {n} ဖျက်ရန်",duration:"ကြာချိန်",english:"English",exportCancelled:"Video ထုတ်ခြင်း ရပ်လိုက်ပါပြီ။",
 exportJson:"JSON ထုတ်ရန်",exportNoAudio:"Video ထုတ်ရန်",exportNoteAudio:"{total} · ထုတ်နေစဉ် ဒီ tab ကို ဖွင့်ထားပါ။",exportNoteSilent:"{total} · ထုတ်နေစဉ် ဒီ tab ကို ဖွင့်ထားပါ။",
 exportPreparing:"အသံ ပြင်နေသည်…",exportStartFail:"Video ထုတ်ခြင်း စတင်၍ မရပါ။",exportUnsupported:"Video ထုတ်၍ မရပါ။ Chrome သို့မဟုတ် Edge သုံးပါ။",exportWithAudio:"Video ထုတ်ရန်",
@@ -1030,7 +1038,7 @@ playingPreview:"စမ်းနေသည် · {label}",playsOnce:"တစ်က�
 preview:"အစမ်းကြည့်ရှုရန်",previewCleared:"ဖျက်ပြီးပါပြီ။",previewFromScene:"ဤအခန်းက စဖွင့်ရန်",previewUnsupported:"ဒီစက်တွင် အသံစမ်း၍ မရပါ။",
 previewVoice:"အသံစမ်းရန်",processing:"လုပ်ဆောင်နေသည်…",projectDeleted:"“{name}” ဖျက်ပြီးပါပြီ။",projectLoaded:"“{name}” ဖွင့်ပြီးပါပြီ။",
 projectMeta:"အခန်း {n} · {date}",projectName:"Project အမည်",projectPh:"Project အမည်",projectSaved:"“{name}” သိမ်းပြီးပါပြီ။",
-projects:"Project များ",quality:"အရည်အသွေး",qualityAria:"ထုတ်မည့် အရည်အသွေး",qualityToast:"{q} · {w}×{h}",
+projects:"Project များ",quality:"အရည်အသွေး",qualityAria:"ထုတ်မည့် အရည်အသွေး",qualityToast:"{q} · {w}×{h}",qualityNote:"{w}×{h} · {fps}fps · တစ်မိနစ် ~{mb} MB အထိ · Preview ကို smooth ဖြစ်အောင် HD ထားပြီး export တွင် frame တိုင်းကို full size render လုပ်မည်။",renderingStatus:"{q}{audio} render လုပ်နေသည် · {pct}% · frame {f}/{frames}",
 rateLimit:"OpenAI ကန့်သတ်ချက် ပြည့်သွားသည် သို့မဟုတ် credit မရှိပါ။",ratio:"အချိုး",ratioAria:"အချိုး",ratioToast:"အချိုး {r}",
 recordUnsupported:"အသံသွင်း၍ မရပါ။ အသံဖိုင် တင်ပါ။",recordVoice:"အသံသွင်းရန်",recordedVoice:"သွင်းထားသောအသံ",recordingEmpty:"အသံသွင်းမှု ဗလာ ဖြစ်နေပါသည်။",
 recordingNow:"သွင်းနေသည်…",recordingStatus:"{q}{audio} ထုတ်နေသည် · {now} / {total} ({pct}%)",remove:"ဖယ်ရှားရန်",restartAria:"အစက ပြန်ဖွင့်ရန်",
@@ -1603,8 +1611,8 @@ function updateTotals(){
     return '<i style="left:'+(acc/total*100)+'%"></i>';}).join("");}
   else if(mk) mk.innerHTML="";
   var hasAudio=!!audio.buffer;
-  var q=QUALITY[state.quality]||QUALITY.high;
-  $("export-label").textContent=(hasAudio?t("exportWithAudio"):t("exportNoAudio"))+" · "+q.label+" (.webm)";
+  var q=QUALITY[state.quality]||QUALITY.max;
+  $("export-label").textContent=(hasAudio?t("exportWithAudio"):t("exportNoAudio"))+" · "+q.label+" (."+exportExt()+")";
   $("audio-badge").textContent=hasAudio?t("audioBadge",{t:fmt(audio.duration)}):t("noAudio");
   $("export-note").textContent=t(hasAudio?"exportNoteAudio":"exportNoteSilent",{total:total?fmt(total):"1:00"});
   document.querySelectorAll("[data-preset]").forEach(function(b){
@@ -1622,32 +1630,47 @@ function safeName(s){return (s||"story-video").toLowerCase().replace(/[^a-z0-9]+
 
 /* ============================== canvas preview ============================== */
 var canvas=$("preview"), ctx=canvas.getContext("2d");
-/* HD only — export canvas is always 1080-class; preview display scales to fit. */
+/* Best quality first: the preview canvas stays 1080-class so editing and
+   playback stay smooth on a phone, while export re-renders the vector scene
+   natively at the selected size (up to 4K) — never an upscale of the preview.
+   Bitrates are generous VBR ceilings for flat animation, so text, outlines
+   and gradients stay clean; simple scenes encode well below the ceiling. */
 var QUALITY={
-  high:{label:"HD 1080p 30fps",fps:30,bitrate:16000000,
-    sizes:{"9:16":[1080,1920],"16:9":[1920,1080],"1:1":[1080,1080]},
-    note:""},
-  ultra:{label:"HD 1080p 60fps",fps:60,bitrate:24000000,
-    sizes:{"9:16":[1080,1920],"16:9":[1920,1080],"1:1":[1080,1080]},
-    note:""}
+  high:{label:"HD 1080p 30fps",file:"1080p30",fps:30,bitrate:20000000,
+    sizes:{"9:16":[1080,1920],"16:9":[1920,1080],"1:1":[1080,1080]}},
+  ultra:{label:"HD 1080p 60fps",file:"1080p60",fps:60,bitrate:28000000,
+    sizes:{"9:16":[1080,1920],"16:9":[1920,1080],"1:1":[1080,1080]}},
+  qhd:{label:"QHD 1440p 60fps",file:"1440p60",fps:60,bitrate:45000000,
+    sizes:{"9:16":[1440,2560],"16:9":[2560,1440],"1:1":[1440,1440]}},
+  max:{label:"4K 2160p 60fps",file:"4k60",fps:60,bitrate:80000000,
+    sizes:{"9:16":[2160,3840],"16:9":[3840,2160],"1:1":[2160,2160]}}
 };
+var AUDIO_BITRATE=320000;
 var SIZES=QUALITY.high.sizes;
+function exportSize(){return (QUALITY[state.quality]||QUALITY.max).sizes[state.ratio];}
 function applyCanvasSize(){
-  var s=QUALITY[state.quality].sizes[state.ratio];
-  canvas.width=s[0]; canvas.height=s[1];
+  /* Full export size only while exporting; HD preview otherwise. */
+  var s=state.exporting?exportSize():SIZES[state.ratio];
+  if(canvas.width!==s[0]||canvas.height!==s[1]){canvas.width=s[0];canvas.height=s[1];}
+  ctx.imageSmoothingEnabled=true;
+  try{ctx.imageSmoothingQuality="high";}catch(e){}
 }
 function setQuality(q,quiet){
-  if(!QUALITY[q]) q="high";
+  if(state.exporting)return;
+  if(!QUALITY[q]) q="max";
   state.quality=q; applyCanvasSize();
   document.querySelectorAll("[data-quality]").forEach(function(b){
     b.setAttribute("aria-pressed",String(b.dataset.quality===q));});
   var s=QUALITY[q].sizes[state.ratio];
-  $("quality-note").textContent=s[0]+"×"+s[1]+" · "+state.ratio;
-  if($("res-badge"))$("res-badge").textContent="HD "+s[0]+"×"+s[1]+" · "+QUALITY[q].fps+"fps";
+  var mbMin=Math.round((QUALITY[q].bitrate+AUDIO_BITRATE)/8*60/1000000);
+  $("quality-note").textContent=t("qualityNote",{w:s[0],h:s[1],fps:QUALITY[q].fps,mb:mbMin});
+  if($("res-badge"))$("res-badge").textContent=s[0]+"×"+s[1]+" · "+QUALITY[q].fps+"fps";
   updateTotals(); saveDraft();
+  if(typeof refreshExportExt==="function")refreshExportExt();
   if(!quiet) toast(t("qualityToast",{q:QUALITY[q].label,w:s[0],h:s[1]}));
 }
 function setRatio(ratio,quiet){
+  if(state.exporting)return;
   state.ratio=ratio;
   applyCanvasSize();
   if($("quality-note")) setQuality(state.quality,true);
@@ -1686,14 +1709,18 @@ function roundRect(x,y,w,h,r){
   ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
   ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
 }
-/* Subtle fluid mesh + faint grid — same backdrop in preview and exported WebM.
-   Pale, low-opacity, slow drift; drawn every frame so export matches preview. */
+/* Subtle fluid mesh + faint grid — same backdrop in preview and export.
+   Pale, low-opacity, slow drift. Driven by the playhead (video time), not
+   the wall clock, so frame-by-frame export renders the exact same motion
+   no matter how fast or slow the device encodes. */
 var backdropCache={canvas:document.createElement("canvas"),key:""};
 function drawFluidBackdrop(W,H,pal){
-  /* Rendered at half resolution and refreshed ~8×/s so 1080p60 export stays smooth;
-     slow fluid drift + gentle parallax from the playhead. */
-  var scale=0.5,bw=Math.max(2,Math.ceil(W*scale)),bh=Math.max(2,Math.ceil(H*scale));
-  var key=[bw,bh,pal.paper,Math.floor(performance.now()/120),Math.floor(state.playhead*2)].join("|");
+  /* Preview: half resolution for smooth playback. Export: up to a 1440px
+     short edge — gradients and the faint grid stay crisp at 4K without
+     repainting a full 4K backdrop several times a second. */
+  var scale=state.exporting?clamp(1440/Math.min(W,H),0.5,1):0.5;
+  var bw=Math.max(2,Math.ceil(W*scale)),bh=Math.max(2,Math.ceil(H*scale));
+  var key=[bw,bh,pal.paper,Math.floor(state.playhead*8)].join("|");
   if(key!==backdropCache.key){
     backdropCache.key=key;
     var bc=backdropCache.canvas; bc.width=bw; bc.height=bh;
@@ -1701,7 +1728,7 @@ function drawFluidBackdrop(W,H,pal){
     var base=b.createLinearGradient(0,0,bw,bh);
     base.addColorStop(0,"#2C4B5D");base.addColorStop(0.55,pal.paper);base.addColorStop(1,"#1B303C");
     b.fillStyle=base;b.fillRect(0,0,bw,bh);
-    var t=performance.now()/1000, R=Math.max(bw,bh)*0.62;
+    var t=state.playhead, R=Math.max(bw,bh)*0.62;
     var par=state.motion?Math.sin(state.playhead*0.22)*0.018:0;
     var blobs=[
       [0.18+par+0.07*Math.sin(t*0.11),      0.14+0.06*Math.cos(t*0.09),      "rgba(196,216,224,0.24)"],
@@ -1725,6 +1752,7 @@ function drawFluidBackdrop(W,H,pal){
   ctx.drawImage(backdropCache.canvas,0,0,W,H);
 }
 function drawFrame(){
+  try{ctx.imageSmoothingQuality="high";ctx.textRendering="geometricPrecision";}catch(e){}
   var W=canvas.width,H=canvas.height,pal=palette();
   var total=totalDuration();
   var info=state.scenes.length?sceneAt(Math.min(state.playhead,Math.max(0,total-0.001))):null;
@@ -2647,7 +2675,8 @@ function tick(ts){
       if(!state.exporting) setPlaying(false);
     }
   } else state.lastTick=0;
-  drawFrame();
+  /* During frame-by-frame export the encoder loop owns the canvas. */
+  if(!exportOffline) drawFrame();
   requestAnimationFrame(tick);
 }
 function setPlaying(on){
@@ -2655,6 +2684,9 @@ function setPlaying(on){
   if(on&&state.playhead>=totalDuration()-0.01) state.playhead=0;
   state.playing=on; state.lastTick=0;
   if(on){
+    if(typeof generatedVoiceStale==="function"&&generatedVoiceStale()){
+      clearGeneratedBuffer();voiceFailed=false;
+    }
     startPreviewAudio();
     if(!audio.buffer&&!voiceBusy&&!voiceFailed&&!state.exporting
        &&typeof generateVoiceAuto==="function") generateVoiceAuto();
@@ -2702,7 +2734,7 @@ $("toggle-motion").addEventListener("change",function(e){state.motion=e.target.c
    Preview: WebAudio BufferSource synced to state.playhead.
    Export: same buffer -> gain -> MediaStreamDestination, combined with
    the canvas video track into ONE MediaRecorder / WebM file. */
-var audio={buffer:null,name:"",duration:0,source:"",volume:0.8,muted:false,loop:true,
+var audio={buffer:null,name:"",duration:0,source:"",voiceKey:"",voiceEngine:"",volume:0.8,muted:false,loop:true,
            ctx:null,previewSource:null,previewGain:null,recordedUrl:""};
 function audioContext(){
   if(!audio.ctx){
@@ -2752,6 +2784,7 @@ function refreshAudioUI(){
   if(audio.recordedUrl){pb.src=audio.recordedUrl;pb.classList.add("show");}
   else{pb.removeAttribute("src");pb.classList.remove("show");}
   updateTotals();
+  if(typeof refreshExportExt==="function")refreshExportExt();
 }
 /* Analyse added audio: where the sound starts/ends, where the pauses are,
    and how loud it peaks — the raw material for auto-fitting the scenes. */
@@ -2842,6 +2875,7 @@ function autoEditForAudio(processed){
 }
 function setAudioBuffer(buffer,name,source,quiet){
   stopPreviewAudio();
+  if(source==="upload"||source==="record"){audio.voiceKey="";audio.voiceEngine="";}
   var autoMsg="";
   if(state.autoEdit&&(source==="upload"||source==="record")&&!state.exporting){
     var processed=processUserAudio(buffer);
@@ -2965,7 +2999,7 @@ function drawWatermark(W,H){
   else if(wm.position==="center"){x=(W-blockW)/2;y=(H-blockH)/2;}
   else{x=W-margin-blockW;y=H-margin-blockH;}
   if(hasImg){
-    ctx.shadowColor="rgba(0,0,0,.25)";ctx.shadowBlur=fontPx*0.25;ctx.shadowOffsetY=2;
+    ctx.shadowColor="rgba(0,0,0,.25)";ctx.shadowBlur=fontPx*0.25;ctx.shadowOffsetY=fontPx*0.04;
     ctx.drawImage(watermarkImg,x+(blockW-logoW)/2,y,logoW,logoH);
     ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
   }
@@ -3048,9 +3082,51 @@ document.querySelectorAll("[data-quality]").forEach(function(b){
    includes the voice in the same file. */
 var LS_AI_KEY="storyVideoTool.openaiKey.v1";
 var deviceVoices=[];
-function voiceLabel(){
-  return t(state.voice.language==="my"?"myanmar":"english")+" "
-    +t(state.voice.gender==="male"?"male":"female");
+/* A voice selection is captured as a snapshot {language,gender} when a
+   preview/generation starts, so switching Male/Female mid-flight can never
+   mix voices or let an older female result overwrite a male request.
+   Myanmar Male = Thiha, Myanmar Female = Nilar (see EDGE_VOICES). */
+function voiceSelection(){
+  return {language:state.voice.language,gender:state.voice.gender};
+}
+function voiceLabel(sel){
+  sel=sel||voiceSelection();
+  return t(sel.language==="my"?"myanmar":"english")+" "
+    +t(sel.gender==="male"?"male":"female");
+}
+function cloneVoiceActive(){
+  return typeof cloneVoice!=="undefined"&&!!(cloneVoice.use&&cloneVoice.voiceId);
+}
+function voiceKeyOf(sel){
+  return cloneVoiceActive()?"clone":sel.language+"-"+sel.gender;
+}
+function generatedVoiceStale(){
+  return !!(audio.buffer&&(audio.source==="ai"||audio.source==="free")
+    &&audio.voiceKey!==voiceKeyOf(voiceSelection()));
+}
+function clearGeneratedBuffer(){
+  stopPreviewAudio();
+  audio.buffer=null;audio.name="";audio.duration=0;audio.source="";
+  audio.voiceKey="";audio.voiceEngine="";
+  refreshAudioUI();
+}
+function clearGeneratedVoice(){
+  /* Cancel any in-flight generation too: its result is for the old voice. */
+  voiceGenId++;voiceBusy=false;voiceFailed=false;
+  if(typeof updateVoiceBtn==="function")updateVoiceBtn();
+  if(audio.source==="ai"||audio.source==="free"||audio.voiceKey)
+    clearGeneratedBuffer();
+}
+function onVoiceSelectionChanged(){
+  stopPreviewVoice();stopDeviceVoice(false);
+  voiceFailed=false;
+  if(!cloneVoiceActive()) clearGeneratedVoice();
+  refreshVoiceUI();saveDraft();
+  setVoiceStatus(t("voiceSelected",{label:voiceLabel()}));
+  /* Regenerate narration in the newly selected voice right away, unless
+     the user supplied their own audio track. */
+  if(state.scenes.length&&!hasUserAudio()&&!cloneVoiceActive())
+    generateVoiceAuto();
 }
 function setVoiceStatus(msg){$("voice-status").textContent=msg;}
 function refreshVoiceUI(){
@@ -3064,25 +3140,24 @@ function refreshVoiceUI(){
 }
 document.querySelectorAll("[data-voice-lang]").forEach(function(b){
   b.addEventListener("click",function(){
+    if(state.voice.language===b.dataset.voiceLang)return;
     state.voice.language=b.dataset.voiceLang;
-    stopDeviceVoice(false);refreshVoiceUI();saveDraft();
-    setVoiceStatus(t("voiceSelected",{label:voiceLabel()}));
-    if(state.scenes.length&&(audio.source==="ai"||audio.source==="free")&&!voiceBusy)
-      generateVoiceAuto();
+    onVoiceSelectionChanged();
   });
 });
 document.querySelectorAll("[data-voice-gender]").forEach(function(b){
   b.addEventListener("click",function(){
+    if(state.voice.gender===b.dataset.voiceGender)return;
     state.voice.gender=b.dataset.voiceGender;
-    stopDeviceVoice(false);refreshVoiceUI();saveDraft();
-    setVoiceStatus(t("voiceSelected",{label:voiceLabel()}));
-    if(state.scenes.length&&(audio.source==="ai"||audio.source==="free")&&!voiceBusy)
-      generateVoiceAuto();
+    onVoiceSelectionChanged();
   });
 });
-/* --- Preview Voice (device speech, preview only) --- */
+/* --- Preview Voice: natural voice for the selected gender, device voice
+       as fallback. A male preview is never the female Google voice. --- */
 var FEMALE_NAMES=["female","woman","nilar","zira","aria","jenny","michelle","ana","sara","samantha","karen","moira","fiona","veena","priya","heera","catherine","susan","linda","emma","joanna","salli","kendra","amy","nicole"];
 var MALE_NAMES=["male","man","thiha","thura","david","mark","guy","christopher","eric","brian","george","ryan","alex","daniel","fred","matthew","justin","joey","kevin","arthur","rishi"];
+var DEVICE_VOICE_PREF={"my-male":"thiha","my-female":"nilar",
+  "en-male":"christopher","en-female":"aria"};
 function voiceGenderOf(v){
   var name=" "+String(v.name||"").toLowerCase().replace(/[^a-z]+/g," ")+" ";
   var i;
@@ -3090,9 +3165,11 @@ function voiceGenderOf(v){
   for(i=0;i<MALE_NAMES.length;i++) if(name.indexOf(" "+MALE_NAMES[i]+" ")>-1) return "male";
   return "";
 }
-function pickDeviceVoice(){
-  var prefix=state.voice.language==="my"?"my":"en";
-  var exact=state.voice.language==="my"?"my-mm":"en-us";
+function pickDeviceVoice(sel){
+  sel=sel||voiceSelection();
+  var prefix=sel.language==="my"?"my":"en";
+  var exact=sel.language==="my"?"my-mm":"en-us";
+  var pref=DEVICE_VOICE_PREF[sel.language+"-"+sel.gender];
   var matches=deviceVoices.filter(function(v){
     return String(v.lang||"").toLowerCase().replace(/_/g,"-").indexOf(prefix)===0;
   });
@@ -3100,28 +3177,28 @@ function pickDeviceVoice(){
   var best=null,bestScore=-999;
   matches.forEach(function(v){
     var g=voiceGenderOf(v),score=0;
-    if(g===state.voice.gender) score+=10;
+    var name=" "+String(v.name||"").toLowerCase().replace(/[^a-z]+/g," ")+" ";
+    if(name.indexOf(" "+pref+" ")>-1) score+=30;
+    if(g===sel.gender) score+=10;
     else if(g) score-=10;
     if(String(v.lang||"").toLowerCase().replace(/_/g,"-")===exact) score+=5;
     if(v.default) score+=1;
-    if(score>bestScore){bestScore=score;best={voice:v,genderMatched:g===state.voice.gender};}
+    if(score>bestScore){bestScore=score;best={voice:v,genderMatched:g===sel.gender};}
   });
   return best;
 }
-function previewVoiceText(){
-  if(state.scenes.length&&state.scenes[0].narration.trim())
-    return state.scenes[0].narration.trim();
-  var story=$("story-text").value.trim();
-  if(story) return story.slice(0,220);
-  return state.voice.language==="my"
-    ? "မင်္ဂလာပါ။ ဒါက သင့်ဇာတ်လမ်းအတွက် အသံစမ်းသပ်မှုပါ။"
-    : "Hello. This is a preview of your story voice.";
+function previewVoiceText(sel){
+  sel=sel||voiceSelection();
+  return sel.language==="my"
+    ? "မင်္ဂလာပါ။ ဒါက သင့်ဇာတ်လမ်းအတွက် အသံပါ။"
+    : "Hello. This is the voice for your story.";
 }
 function stopDeviceVoice(pausePreview){
   if("speechSynthesis" in window)window.speechSynthesis.cancel();
   if(pausePreview&&state.playing&&!state.exporting)setPlaying(false);
 }
-function speakPreview(retry){
+function speakPreview(retry,sel){
+  sel=sel||voiceSelection();
   if(!("speechSynthesis" in window)){
     setVoiceStatus(t("previewUnsupported"));
     return;
@@ -3129,48 +3206,57 @@ function speakPreview(retry){
   deviceVoices=window.speechSynthesis.getVoices()||[];
   if(!deviceVoices.length&&!retry){
     setVoiceStatus(t("loadingVoices"));
-    setTimeout(function(){speakPreview(true);},500);
+    setTimeout(function(){speakPreview(true,sel);},500);
     return;
   }
-  var picked=pickDeviceVoice();
+  var picked=pickDeviceVoice(sel);
   if(!picked){
-    var msg=t(state.voice.language==="my"?"noMyVoice":"noEnVoice");
+    var msg=t(sel.language==="my"?"noMyVoice":"noEnVoice");
     setVoiceStatus(msg);toast(msg);
     return;
   }
   stopDeviceVoice(false);
-  var u=new SpeechSynthesisUtterance(previewVoiceText());
+  var u=new SpeechSynthesisUtterance(previewVoiceText(sel));
   u.voice=picked.voice;
-  u.lang=state.voice.language==="my"?"my-MM":"en-US";
+  u.lang=sel.language==="my"?"my-MM":"en-US";
   u.rate=1;
-  u.pitch=picked.genderMatched?1:(state.voice.gender==="male"?0.9:1.1);
+  /* Only when the device has no voice of the selected gender at all. */
+  u.pitch=picked.genderMatched?1:(sel.gender==="male"?0.82:1.12);
   window.speechSynthesis.speak(u);
-  setVoiceStatus(t("playingPreview",{label:voiceLabel()}));
+  setVoiceStatus(t("playingPreview",{label:voiceLabel(sel)})
+    +" · "+picked.voice.name);
 }
-var previewVoiceSource=null;
+var previewVoiceSource=null,previewGenId=0;
 function stopPreviewVoice(){
+  previewGenId++;
   if(previewVoiceSource){try{previewVoiceSource.stop();}catch(e){}previewVoiceSource=null;}
   stopDeviceVoice(false);
 }
 $("btn-voice-preview").addEventListener("click",function(){
   stopPreviewVoice();
-  voiceRatePct=0;
+  var sel=voiceSelection();sel.rate=0;
+  var myId=++previewGenId;
   setVoiceStatus(t("generatingVoice"));
-  var sample=state.voice.language==="my"
-    ? "မင်္ဂလာပါ။ ဒါက သင့်ဇာတ်လမ်းအတွက် အသံပါ။"
-    : "Hello. This is the voice for your story.";
-  synthBuffer(sample).then(function(buf){
+  var synth=synthBufferWithEngine(previewVoiceText(sel),sel);
+  var timedOut=new Promise(function(resolve,reject){
+    setTimeout(function(){reject(new Error("preview timeout"));},7000);
+  });
+  Promise.race([synth,timedOut]).then(function(result){
+    if(myId!==previewGenId)return;
     var ctxA=audioContext(); if(!ctxA) throw new Error("audio");
-    var src=ctxA.createBufferSource(); src.buffer=buf;
+    var src=ctxA.createBufferSource(); src.buffer=result.buffer;
     src.connect(ctxA.destination); src.start();
     previewVoiceSource=src;
-    setVoiceStatus(t("playingPreview",{label:voiceLabel()}));
+    setVoiceStatus(t("playingPreview",{label:voiceLabel(sel)}));
   }).catch(function(err){
-    if(cloneVoice.use&&cloneVoice.voiceId){
+    if(myId!==previewGenId)return;
+    if(cloneVoiceActive()){
       setVoiceStatus(t("cloneFailed",{error:(err&&err.message)?err.message:"network"}));
       return;
     }
-    speakPreview(false);
+    /* Natural voice for this gender is blocked here (e.g. Thiha on a phone
+       browser): preview with the device voice of the selected gender. */
+    speakPreview(false,sel);
   });
 });
 $("btn-voice-stop").addEventListener("click",function(){
@@ -3364,6 +3450,31 @@ $("btn-clone-remove").addEventListener("click",function(){
   try{localStorage.removeItem(LS_CLONE);}catch(e){}
   syncCloneUI();setCloneStatus(t("cloneRemoved"));toast(t("cloneRemoved"));
 });
+/* OpenAI natural voice with the user's own key: Male = onyx, Female = nova.
+   This is the route that gives a natural male voice on a phone browser,
+   where the free Thiha voice is blocked. */
+var OPENAI_VOICES={male:"onyx",female:"nova"};
+function openaiSynth(text,key,sel){
+  sel=sel||voiceSelection();
+  var instructions=sel.language==="my"
+    ? "Speak naturally in Myanmar (Burmese), warm and clear, like a storyteller. Natural pauses between sentences."
+    : "Speak naturally in English, warm and clear, like a storyteller. Natural pauses between sentences.";
+  return fetch("https://api.openai.com/v1/audio/speech",{
+    method:"POST",
+    headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json"},
+    body:JSON.stringify({model:"gpt-4o-mini-tts",
+      voice:OPENAI_VOICES[sel.gender]||OPENAI_VOICES.female,
+      input:text,instructions:instructions,response_format:"mp3",
+      speed:clamp(1+(sel.rate||0)/100,0.9,1.1)})
+  }).then(function(res){
+    if(!res.ok)throw new Error(t("openaiError",{code:res.status}));
+    return res.arrayBuffer();
+  }).then(function(ab){
+    if(!ab||ab.byteLength<1000)throw new Error("OpenAI empty audio");
+    window.__voiceEngine="openai";
+    return ab;
+  });
+}
 function elevenSynth(text){
   var key=elevenKey();
   if(!key)return Promise.reject(new Error(t("cloneNeedKey")));
@@ -3437,6 +3548,10 @@ function decodeBuffer(arrayBuffer){
 /* --- Voice engine: free neural voice by default, OpenAI when a key is added --- */
 var EDGE_VOICES={"my-male":"my-MM-ThihaNeural","my-female":"my-MM-NilarNeural",
   "en-male":"en-US-ChristopherNeural","en-female":"en-US-AriaNeural"};
+function selectedEdgeVoice(sel){
+  sel=sel||voiceSelection();
+  return EDGE_VOICES[sel.language+"-"+sel.gender];
+}
 var voiceRatePct=0;
 function escXml(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
   .replace(/"/g,"&quot;").replace(/'/g,"&apos;");}
@@ -3577,7 +3692,8 @@ function gecToken(){
   var shaHex=digest.map(function(b){return ("0"+b.toString(16)).slice(-2);}).join("").toUpperCase();
   return hexLE(cs[0])+hexLE(cs[1])+"-"+shaHex;
 }
-function edgeSynth(text){
+function edgeSynth(text,sel){
+  sel=sel||voiceSelection();
   return new Promise(function(resolve,reject){
       var gec=gecToken();
       var conn=uuidHex();
@@ -3597,11 +3713,12 @@ function edgeSynth(text){
           +JSON.stringify({context:{synthesis:{audio:{metadataoptions:
             {sentenceBoundaryEnabled:"false",wordBoundaryEnabled:"false"},
             outputFormat:"audio-24khz-48kbitrate-mono-mp3"}}}}));
-        var lang=state.voice.language==="my"?"my-MM":"en-US";
-        var rate=(voiceRatePct>=0?"+":"")+voiceRatePct+"%";
+        var lang=sel.language==="my"?"my-MM":"en-US";
+        var ratePct=sel.rate||0;
+        var rate=(ratePct>=0?"+":"")+ratePct+"%";
         var spoken=escXml(text).replace(/([.!?\u104B])\s+/g,"$1<break time='320ms'/> ");
         var ssml="<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='"+lang+"'>"
-          +"<voice name='"+EDGE_VOICES[state.voice.language+"-"+state.voice.gender]+"'>"
+          +"<voice name='"+selectedEdgeVoice(sel)+"'>"
           +"<prosody pitch='+0Hz' rate='"+rate+"' volume='+0%'>"+spoken+"</prosody></voice></speak>";
         ws.send("X-RequestId:"+conn+"\r\nContent-Type:application/ssml+xml\r\nX-Timestamp:"+ts+"Z\r\nPath:ssml\r\n\r\n"+ssml);
       };
@@ -3636,13 +3753,15 @@ function edgeSynth(text){
    2. Google natural voice MP3, called directly. Google sends no CORS
       header, so phone browsers block reading it; narration text is never
       sent through third-party relays. Google has one natural female voice
-      per language; a requested male voice is never faked with pitch
-      processing - the status line says so clearly.
+      per language, so it is used for Female only: a Male request whose
+      Thiha/Christopher voice is blocked fails clearly instead of silently
+      narrating in a female voice.
    3. OpenAI natural voice when the user adds a key (handled in synthBuffer).
    No pitch shifting or robotic processing is applied anywhere. */
 var lastVoiceEngine="";
-function splitTtsChunks(text){
-  var max=state.voice.language==="my"?80:120;
+function splitTtsChunks(text,sel){
+  sel=sel||voiceSelection();
+  var max=sel.language==="my"?80:120;
   var parts=[],buf="";
   var sentences=text.replace(/\s+/g," ").trim()
     .match(/[^.!?\u104B]+[.!?\u104B]+["')\]]*\s*|[^.!?\u104B]+$/g)||[text];
@@ -3677,17 +3796,18 @@ function splitTtsChunks(text){
   if(buf)parts.push(buf);
   return parts.filter(Boolean);
 }
-function googleTtsUrl(text){
-  var tl=state.voice.language==="my"?"my":"en";
+function googleTtsUrl(text,sel){
+  sel=sel||voiceSelection();
+  var tl=sel.language==="my"?"my":"en";
   return "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="
     +tl+"&q="+encodeURIComponent(text);
 }
-function fetchVoiceChunk(text){
+function fetchVoiceChunk(text,sel){
   /* Direct call to the voice provider only. Google sends no CORS header, so
      phone browsers block reading this MP3; the caller reports that clearly. */
   var ctrl=("AbortController" in window)?new AbortController():null;
   var timer=ctrl?setTimeout(function(){ctrl.abort();},12000):null;
-  return fetch(googleTtsUrl(text),ctrl?{signal:ctrl.signal}:undefined).then(function(r){
+  return fetch(googleTtsUrl(text,sel),ctrl?{signal:ctrl.signal}:undefined).then(function(r){
     if(timer)clearTimeout(timer);
     var ct=r.headers.get("content-type")||"";
     if(!r.ok||ct.indexOf("audio")<0)throw new Error("Google voice "+r.status);
@@ -3712,13 +3832,14 @@ function concatWithGaps(buffers,gapSec){
   });
   return out;
 }
-function googleSynth(text){
-  var chunks=splitTtsChunks(text);
+function googleSynth(text,sel){
+  sel=sel||voiceSelection();
+  var chunks=splitTtsChunks(text,sel);
   var results=chunks.map(function(){return null;}),next=0;
   function worker(){
     if(next>=chunks.length)return Promise.resolve();
     var i=next++;
-    return fetchVoiceChunk(chunks[i]).then(decodeBuffer).then(function(buf){
+    return fetchVoiceChunk(chunks[i],sel).then(decodeBuffer).then(function(buf){
       results[i]=buf;return worker();
     });
   }
@@ -3727,23 +3848,38 @@ function googleSynth(text){
     return concatWithGaps(results,0.16);
   });
 }
-function synthBuffer(text){
-  if(cloneVoice.use&&cloneVoice.voiceId){
+function synthBufferWithEngine(text,sel){
+  sel=sel||voiceSelection();
+  if(sel.rate===undefined)sel.rate=voiceRatePct;
+  if(cloneVoiceActive()){
     return elevenSynth(text).then(decodeBuffer).then(function(buf){
-      lastVoiceEngine="clone";return buf;
+      lastVoiceEngine="clone";return {buffer:buf,engine:"clone"};
     });
   }
   var key=$("ai-key").value.trim();
-  if(key)return openaiSynth(text,key).then(decodeBuffer).then(function(buf){
-    lastVoiceEngine="openai";return buf;
+  if(key)return openaiSynth(text,key,sel).then(decodeBuffer).then(function(buf){
+    lastVoiceEngine="openai";return {buffer:buf,engine:"openai"};
   });
-  return edgeSynth(text).then(decodeBuffer).then(function(buf){
-    lastVoiceEngine="edge";return buf;
-  }).catch(function(){
-    return googleSynth(text);
-  }).catch(function(){
+  return edgeSynth(text,sel).then(decodeBuffer).then(function(buf){
+    lastVoiceEngine="edge";return {buffer:buf,engine:"edge"};
+  }).catch(function(err){
+    if(sel.gender==="male"){
+      /* Thiha/Christopher blocked here and Google is female-only: never
+         substitute a female voice for a male request. */
+      var blocked=new Error("male voice blocked");
+      blocked.code="male-blocked";
+      throw blocked;
+    }
+    return googleSynth(text,sel).then(function(buf){
+      return {buffer:buf,engine:"google"};
+    });
+  }).catch(function(err){
+    if(err&&err.code==="male-blocked")throw err;
     throw new Error("natural voice blocked in this browser");
   });
+}
+function synthBuffer(text,sel){
+  return synthBufferWithEngine(text,sel).then(function(r){return r.buffer;});
 }
 function updateVoiceBtn(){
   var btn=$("btn-ai-generate");
@@ -3754,12 +3890,18 @@ var voiceGenId=0;
 function generateVoiceAuto(){
   if(!state.scenes.length&&$("story-text").value.trim()) generateScenes(true,true);
   if(!state.scenes.length) return Promise.resolve(false);
+  var sel=voiceSelection();
+  /* A cached narration from another voice must never survive into this
+     generation or the export that follows it. */
+  if(generatedVoiceStale()) clearGeneratedBuffer();
   var myId=++voiceGenId;
   voiceBusy=true; voiceFailed=false;
-  updateVoiceBtn(); setVoiceStatus(t("generatingVoiceLabel",{label:voiceLabel()})); updateTotals();
+  updateVoiceBtn(); setVoiceStatus(t("generatingVoiceLabel",{label:voiceLabel(sel)})); updateTotals();
   var scenes=state.scenes.slice();
   var est=scenes.reduce(function(a,sc){return a+speechSeconds(sc.narration);},0);
   voiceRatePct=clamp(Math.round((est/Math.max(60,state.preset)-1)*100),-5,8);
+  sel.rate=voiceRatePct;
+  var genEngine="";
   var tasks=[],results=scenes.map(function(){return [];});
   scenes.forEach(function(sc,si){
     var text=sc.narration.trim();
@@ -3770,9 +3912,9 @@ function generateVoiceAuto(){
   function worker(){
     if(next>=tasks.length||myId!==voiceGenId) return Promise.resolve();
     var task=tasks[next++];
-    return synthBuffer(task.text).then(function(buf){
-      results[task.si][task.ci]=buf; doneCount++;
-      if(tasks.length>1) setVoiceStatus(t("generatingVoiceLabel",{label:voiceLabel()})+" "+doneCount+"/"+tasks.length);
+    return synthBufferWithEngine(task.text,sel).then(function(result){
+      results[task.si][task.ci]=result.buffer; genEngine=result.engine; doneCount++;
+      if(tasks.length>1&&myId===voiceGenId) setVoiceStatus(t("generatingVoiceLabel",{label:voiceLabel(sel)})+" "+doneCount+"/"+tasks.length);
       return worker();
     });
   }
@@ -3812,21 +3954,25 @@ function generateVoiceAuto(){
     audio.loop=false; $("toggle-loop").checked=false;
     if(audio.recordedUrl){URL.revokeObjectURL(audio.recordedUrl);audio.recordedUrl="";}
     voiceBusy=false; updateVoiceBtn();
-    setAudioBuffer(out,t("voiceName",{label:voiceLabel()}),
-      $("ai-key").value.trim()?"ai":"free",true);
+    setAudioBuffer(out,t("voiceName",{label:voiceLabel(sel)}),
+      genEngine==="openai"||genEngine==="clone"?"ai":"free",true);
+    audio.voiceKey=voiceKeyOf(sel);audio.voiceEngine=genEngine;
     renderScenes(); updateTotals(); saveDraft();
-    var engineName=t(lastVoiceEngine==="clone"?"voiceEngineClone":lastVoiceEngine==="edge"?"voiceEngineEdge":
-      lastVoiceEngine==="openai"?"voiceEngineOpenai":"voiceEngineGoogle");
-    if(state.voice.gender==="male"&&lastVoiceEngine==="google")
-      setVoiceStatus(t("voiceMaleBlocked",{label:t(state.voice.language==="my"?"myanmar":"english")}));
-    else
-      setVoiceStatus(t("voiceReadyEngine",{t:fmt(out.duration),engine:engineName}));
+    var engineName=t(genEngine==="clone"?"voiceEngineClone":genEngine==="edge"?"voiceEngineEdge":
+      genEngine==="openai"?"voiceEngineOpenai":"voiceEngineGoogle");
+    setVoiceStatus(t("voiceReadyEngine",{t:fmt(out.duration),engine:engineName}));
     return true;
   }).catch(function(err){
     if(myId!==voiceGenId) return false;
     voiceBusy=false; voiceFailed=true; updateVoiceBtn();
-    var msg=(err&&err.message)?err.message:"network";
-    setVoiceStatus(t("voiceFailedDetail",{label:voiceLabel(),error:msg}));
+    if(err&&err.code==="male-blocked"){
+      setVoiceStatus(t("voiceMaleBlocked",{
+        label:t(sel.language==="my"?"myanmar":"english"),
+        name:sel.language==="my"?"Thiha":"Christopher"}));
+    }else{
+      var msg=(err&&err.message)?err.message:"network";
+      setVoiceStatus(t("voiceFailedDetail",{label:voiceLabel(sel),error:msg}));
+    }
     toast(t("generateFailedToast"));
     updateTotals();
     return false;
@@ -3842,81 +3988,286 @@ $("btn-ai-generate").addEventListener("click",function(){
 });
 
 /* ============================== export ============================== */
-function startExport(){
-  var total=totalDuration();
-  if(!state.scenes.length||total<60) return;
-  if(!canvas.captureStream||typeof MediaRecorder==="undefined"){
-    toast(t("exportUnsupported"));return;
-  }
-  var hasAudio=!!audio.buffer;
-  var mimes=hasAudio
-    ? ["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm;codecs=vp9","video/webm",""]
-    : ["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm",""];
-  var mime=mimes.filter(function(m){return !m||MediaRecorder.isTypeSupported(m);})[0];
-
-  /* combine canvas video track + WebAudio track into one stream/file */
-  var q=QUALITY[state.quality]||QUALITY.high;
-  var videoStream=canvas.captureStream(q.fps);
-  var tracks=videoStream.getVideoTracks().slice();
-  var exportSource=null;
-  if(hasAudio){
-    var ctxA=audioContext();
-    if(!ctxA){toast(t("audioExportUnsupported"));return;}
-    var dest=ctxA.createMediaStreamDestination();
-    exportSource=ctxA.createBufferSource();
-    exportSource.buffer=audio.buffer; exportSource.loop=audio.loop;
-    var gain=ctxA.createGain();
-    var now=ctxA.currentTime;
-    gain.gain.setValueAtTime(effectiveVolume(),now);
-    if(total>1){ /* fade out the last second; longer audio is trimmed at stop */
-      gain.gain.setValueAtTime(effectiveVolume(),now+total-1);
-      gain.gain.linearRampToValueAtTime(0.0001,now+total);
-    }
-    exportSource.connect(gain); gain.connect(dest);
-    tracks=tracks.concat(dest.stream.getAudioTracks());
-  }
-  var stream=new MediaStream(tracks);
-  window.__lastExportTracks=stream.getTracks().map(function(t){return t.kind;});
-  var rec;
-  try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:q.bitrate,audioBitsPerSecond:192000}:undefined);}
-  catch(e){toast(t("exportStartFail"));return;}
-  var chunks=[];
-  rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
+/* Best-quality export, two engines:
+   1. Frame-accurate render (preferred): every frame is drawn natively at
+      the selected size (up to 4K 60fps) and encoded with WebCodecs into an
+      MP4 (H.264 High profile, high VBR bitrate, AAC 320kbps). No dropped or
+      duplicated frames, whatever the device speed — a slower phone simply
+      takes longer, the picture stays exact.
+   2. Realtime fallback (MediaRecorder VP9/Opus WebM, or MP4 where that is
+      what the browser offers) when WebCodecs or the muxer is unavailable.
+   Both render the vector scene at full export size; the HD preview canvas
+   is never upscaled. */
+var exportOffline=false;
+function canFrameExport(hasAudio){
+  return typeof VideoEncoder!=="undefined"&&typeof VideoFrame!=="undefined"
+    &&typeof window.Mp4Muxer!=="undefined"
+    &&(!hasAudio||(typeof AudioEncoder!=="undefined"&&typeof AudioData!=="undefined"));
+}
+var frameExportOk=null,frameExportKey="";
+function exportExt(){
+  return canFrameExport(!!audio.buffer)&&frameExportOk!==false?"mp4":"webm";
+}
+/* The label promises MP4 only when this browser really has a frame encoder
+   for the selected size (and an AAC encoder when audio is present);
+   otherwise it honestly shows the realtime WebM fallback. */
+function refreshExportExt(){
+  if(!canFrameExport(!!audio.buffer)){frameExportOk=false;return;}
+  var q=QUALITY[state.quality]||QUALITY.max,size=exportSize();
+  var key=[state.quality,state.ratio,!!audio.buffer].join("|");
+  if(key===frameExportKey)return;
+  frameExportKey=key;
+  Promise.all([pickVideoConfig(q,size),
+    audio.buffer?pickAudioConfig(audio.buffer):Promise.resolve(true)])
+  .then(function(r){
+    if(key!==frameExportKey)return;
+    frameExportOk=!!r[0]&&!!r[1];updateTotals();
+  }).catch(function(){frameExportOk=false;updateTotals();});
+}
+function sleepMs(ms){return new Promise(function(r){setTimeout(r,ms);});}
+function exportProgress(q,hasAudio,pct,statusText){
+  $("export-bar").style.width=clamp(pct,0,100)+"%";
+  $("export-status").textContent=statusText;
+}
+function beginExportUI(){
   state.exporting=true;state.exportCancel=false;
-  stopPreviewAudio();
+  stopPreviewAudio();stopPreviewVoice();
   $("export-progress").classList.add("show");
   $("btn-export").disabled=true;
-  state.playhead=0;setPlaying(true);
-  if(exportSource){try{exportSource.start(0,0);}catch(e){}}
-  var startedAt=performance.now();
-  function stopExportSource(){if(exportSource){try{exportSource.stop();}catch(e){}exportSource=null;}}
-  rec.onstop=function(){
-    stopExportSource();
-    state.exporting=false;setPlaying(false);
-    $("export-progress").classList.remove("show");
-    updateTotals();
-    if(state.exportCancel){toast(t("exportCancelled"));return;}
-    var blob=new Blob(chunks,{type:"video/webm"});
-    download(safeName(state.title)+".webm",blob);
-    toast(t("exported",{q:q.label,audio:t(hasAudio?"withAudio":"silent"),mb:(blob.size/1048576).toFixed(1)}));
-  };
-  rec.start(250);
-  (function watch(){
-    if(!state.exporting) return;
-    var pct=clamp(state.playhead/total*100,0,100);
-    $("export-bar").style.width=pct+"%";
-    $("export-status").textContent=t("recordingStatus",{q:q.label,audio:t(hasAudio?"videoAudio":"videoNoAudio"),
-      now:fmt(state.playhead),total:fmt(total),pct:Math.round(pct)});
-    if(state.exportCancel){try{rec.stop();}catch(e){}return;}
-    if(state.playhead>=total-0.02||performance.now()-startedAt>(total+3)*1000){
-      setTimeout(function(){try{rec.stop();}catch(e){}},350);return;
+  applyCanvasSize(); /* switch canvas to full export size */
+  refreshClearButtons();
+}
+function endExportUI(){
+  state.exporting=false;exportOffline=false;
+  setPlaying(false);
+  applyCanvasSize(); /* back to HD preview size */
+  $("export-progress").classList.remove("show");
+  updateTotals();refreshClearButtons();drawFrame();
+}
+async function pickVideoConfig(q,size){
+  /* H.264 High first (plays everywhere, hardware-encoded on phones);
+     VP9 next for browsers without an H.264 encoder, still frame-accurate. */
+  var candidates=[
+    {codec:"avc1.640034",mux:"avc"},{codec:"avc1.640033",mux:"avc"},
+    {codec:"avc1.64002a",mux:"avc"},{codec:"avc1.42E034",mux:"avc"},
+    {codec:"vp09.00.51.08",mux:"vp9"},{codec:"vp09.00.41.08",mux:"vp9"},
+    {codec:"vp09.00.31.08",mux:"vp9"}];
+  for(var i=0;i<candidates.length;i++){
+    var cfg={codec:candidates[i].codec,width:size[0],height:size[1],
+      bitrate:q.bitrate,framerate:q.fps,latencyMode:"quality",
+      bitrateMode:"variable",hardwareAcceleration:"prefer-hardware"};
+    if(candidates[i].mux==="avc")cfg.avc={format:"avc"};
+    try{
+      var res=await VideoEncoder.isConfigSupported(cfg);
+      if(res&&res.supported) return {cfg:res.config||cfg,mux:candidates[i].mux};
+    }catch(e){}
+  }
+  return null;
+}
+async function pickAudioConfig(buffer){
+  var channels=Math.min(2,buffer.numberOfChannels||1);
+  var rates=[AUDIO_BITRATE,256000,192000,128000];
+  for(var i=0;i<rates.length;i++){
+    var cfg={codec:"mp4a.40.2",sampleRate:buffer.sampleRate,
+      numberOfChannels:channels,bitrate:rates[i]};
+    try{
+      var res=await AudioEncoder.isConfigSupported(cfg);
+      if(res&&res.supported) return res.config||cfg;
+    }catch(e){}
+  }
+  return null;
+}
+function encodeAudioTrack(encoder,total){
+  /* Same mix as realtime export: volume, loop/trim, 1s fade-out at the end. */
+  var buffer=audio.buffer,sr=buffer.sampleRate;
+  var channels=Math.min(2,buffer.numberOfChannels||1);
+  var gain=effectiveVolume(),chunkFrames=sr>>1;
+  var totalFrames=Math.ceil(total*sr);
+  var src=[];
+  for(var c=0;c<channels;c++) src.push(buffer.getChannelData(c));
+  for(var start=0;start<totalFrames;start+=chunkFrames){
+    var frames=Math.min(chunkFrames,totalFrames-start);
+    var data=new Float32Array(frames*channels);
+    for(var ch=0;ch<channels;ch++){
+      var s=src[ch],base=ch*frames;
+      for(var i=0;i<frames;i++){
+        var at=start+i,v=0;
+        if(audio.loop) v=s[at%s.length];
+        else if(at<s.length) v=s[at];
+        var fade=total>1&&at/sr>total-1?Math.max(0,total-at/sr):1;
+        data[base+i]=v*gain*fade;
+      }
     }
-    setTimeout(watch,200);
-  })();
+    var ad=new AudioData({format:"f32-planar",sampleRate:sr,
+      numberOfFrames:frames,numberOfChannels:channels,
+      timestamp:Math.round(start/sr*1e6),data:data});
+    encoder.encode(ad);ad.close();
+  }
+}
+async function exportFrameAccurate(total,q,hasAudio){
+  var size=exportSize();
+  var videoCfg=await pickVideoConfig(q,size);
+  if(!videoCfg) throw new Error("video encoder unsupported");
+  var audioCfg=hasAudio?await pickAudioConfig(audio.buffer):null;
+  if(hasAudio&&!audioCfg) throw new Error("audio encoder unsupported");
+  if(document.fonts&&document.fonts.ready) await document.fonts.ready;
+
+  var muxer=new Mp4Muxer.Muxer({
+    target:new Mp4Muxer.ArrayBufferTarget(),
+    video:{codec:videoCfg.mux,width:size[0],height:size[1]},
+    audio:hasAudio?{codec:"aac",sampleRate:audioCfg.sampleRate,
+      numberOfChannels:audioCfg.numberOfChannels}:undefined,
+    fastStart:"in-memory"});
+  var encodeError=null;
+  var videoEncoder=new VideoEncoder({
+    output:function(chunk,meta){muxer.addVideoChunk(chunk,meta);},
+    error:function(e){encodeError=e;}});
+  videoEncoder.configure(videoCfg.cfg);
+  var audioEncoder=null;
+  if(hasAudio){
+    audioEncoder=new AudioEncoder({
+      output:function(chunk,meta){muxer.addAudioChunk(chunk,meta);},
+      error:function(e){encodeError=e;}});
+    audioEncoder.configure(audioCfg);
+    encodeAudioTrack(audioEncoder,total);
+    await audioEncoder.flush();
+    if(encodeError) throw encodeError;
+  }
+
+  var frames=Math.round(total*q.fps),frameDurUs=Math.round(1e6/q.fps);
+  var prevPlayhead=state.playhead;
+  exportOffline=true;
+  try{
+    for(var i=0;i<frames;i++){
+      if(state.exportCancel) return null;
+      if(encodeError) throw encodeError;
+      state.playhead=Math.min(total-0.001,i/q.fps);
+      drawFrame();
+      var frame=new VideoFrame(canvas,{timestamp:i*frameDurUs,duration:frameDurUs});
+      videoEncoder.encode(frame,{keyFrame:i%(q.fps*2)===0});
+      frame.close();
+      while(videoEncoder.encodeQueueSize>8&&!state.exportCancel&&!encodeError)
+        await sleepMs(8);
+      if(i%6===0||i===frames-1){
+        exportProgress(q,hasAudio,(i+1)/frames*100,
+          t("renderingStatus",{q:q.label,
+            audio:t(hasAudio?"videoAudio":"videoNoAudio"),
+            pct:Math.round((i+1)/frames*100),f:i+1,frames:frames}));
+        await sleepMs(0); /* let progress paint and Cancel respond */
+      }
+    }
+    await videoEncoder.flush();
+    if(encodeError) throw encodeError;
+  }finally{
+    exportOffline=false;
+    state.playhead=prevPlayhead;
+    try{videoEncoder.close();}catch(e){}
+    if(audioEncoder){try{audioEncoder.close();}catch(e){}}
+  }
+  if(state.exportCancel) return null;
+  muxer.finalize();
+  return new Blob([muxer.target.buffer],{type:"video/mp4"});
+}
+function exportRealtime(total,q,hasAudio){
+  return new Promise(function(resolve,reject){
+    if(!canvas.captureStream||typeof MediaRecorder==="undefined"){
+      reject(new Error("unsupported"));return;
+    }
+    var mimes=hasAudio
+      ? ["video/webm;codecs=vp9,opus","video/mp4;codecs=avc1.640034,mp4a.40.2",
+         "video/webm;codecs=vp8,opus","video/mp4","video/webm",""]
+      : ["video/webm;codecs=vp9","video/mp4;codecs=avc1.640034",
+         "video/webm;codecs=vp8","video/mp4","video/webm",""];
+    var mime=mimes.filter(function(m){return !m||MediaRecorder.isTypeSupported(m);})[0];
+    var videoStream=canvas.captureStream(q.fps);
+    var tracks=videoStream.getVideoTracks().slice();
+    var exportSource=null;
+    if(hasAudio){
+      var ctxA=audioContext();
+      if(!ctxA){reject(new Error("audio"));return;}
+      var dest=ctxA.createMediaStreamDestination();
+      exportSource=ctxA.createBufferSource();
+      exportSource.buffer=audio.buffer;exportSource.loop=audio.loop;
+      var gain=ctxA.createGain(),now=ctxA.currentTime;
+      gain.gain.setValueAtTime(effectiveVolume(),now);
+      if(total>1){
+        gain.gain.setValueAtTime(effectiveVolume(),now+total-1);
+        gain.gain.linearRampToValueAtTime(0.0001,now+total);
+      }
+      exportSource.connect(gain);gain.connect(dest);
+      tracks=tracks.concat(dest.stream.getAudioTracks());
+    }
+    var stream=new MediaStream(tracks);
+    window.__lastExportTracks=stream.getTracks().map(function(tr){return tr.kind;});
+    var rec;
+    try{
+      rec=new MediaRecorder(stream,mime?{mimeType:mime,
+        videoBitsPerSecond:q.bitrate,audioBitsPerSecond:AUDIO_BITRATE}:undefined);
+    }catch(e){reject(e);return;}
+    var chunks=[];
+    rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
+    rec.onstop=function(){
+      if(exportSource){try{exportSource.stop();}catch(e){}}
+      if(state.exportCancel){resolve(null);return;}
+      var type=(mime&&mime.indexOf("mp4")>-1)?"video/mp4":"video/webm";
+      resolve({blob:new Blob(chunks,{type:type}),
+        ext:type==="video/mp4"?"mp4":"webm"});
+    };
+    state.playhead=0;setPlaying(true);
+    if(exportSource){try{exportSource.start(0,0);}catch(e){}}
+    var startedAt=performance.now();
+    rec.start(250);
+    (function watch(){
+      if(!state.exporting) return;
+      var pct=clamp(state.playhead/total*100,0,100);
+      exportProgress(q,hasAudio,pct,
+        t("recordingStatus",{q:q.label,
+          audio:t(hasAudio?"videoAudio":"videoNoAudio"),
+          now:fmt(state.playhead),total:fmt(total),pct:Math.round(pct)}));
+      if(state.exportCancel){try{rec.stop();}catch(e){}return;}
+      if(state.playhead>=total-0.02||performance.now()-startedAt>(total+3)*1000){
+        setTimeout(function(){try{rec.stop();}catch(e){}},350);return;
+      }
+      setTimeout(watch,200);
+    })();
+  });
+}
+async function startExport(){
+  var total=totalDuration();
+  if(!state.scenes.length||total<60||state.exporting) return;
+  var hasAudio=!!audio.buffer;
+  var q=QUALITY[state.quality]||QUALITY.max;
+  beginExportUI();
+  try{
+    var result=null;
+    if(canFrameExport(hasAudio)){
+      try{
+        var blob=await exportFrameAccurate(total,q,hasAudio);
+        if(blob) result={blob:blob,ext:"mp4"};
+      }catch(e){
+        window.__lastExportError=String(e&&e.message||e);
+        /* Encoder refused mid-flight: fall back to realtime rather than
+           losing the export, unless the user cancelled. */
+        if(state.exportCancel) result=null;
+        else result=await exportRealtime(total,q,hasAudio);
+      }
+    }else{
+      result=await exportRealtime(total,q,hasAudio);
+    }
+    if(state.exportCancel||!result){toast(t("exportCancelled"));return;}
+    download(safeName(state.title)+"-"+q.file+"."+result.ext,result.blob);
+    toast(t("exported",{q:q.label,audio:t(hasAudio?"withAudio":"silent"),
+      mb:(result.blob.size/1048576).toFixed(1)}));
+  }catch(e){
+    toast(t(e&&e.message==="unsupported"?"exportUnsupported":
+      e&&e.message==="audio"?"audioExportUnsupported":"exportStartFail"));
+  }finally{
+    endExportUI();
+  }
 }
 $("btn-export").addEventListener("click",function(){
   if(state.exporting||voiceBusy) return;
-  if(!audio.buffer&&state.scenes.length){
+  if((!audio.buffer||generatedVoiceStale())&&state.scenes.length&&!hasUserAudio()){
     setVoiceStatus(t("exportPreparing"));
     generateVoiceAuto().then(function(){ startExport(); });
     return;
@@ -3932,12 +4283,12 @@ function lsSet(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch
 function snapshot(){
   return {version:1,title:state.title,skillText:state.skillText,story:$("story-text").value,
     scenes:state.scenes,ratio:state.ratio,subtitles:state.subtitles,motion:state.motion,preset:state.preset,autoEdit:state.autoEdit,
-    quality:state.quality, style:state.style,
+    quality:state.quality, qualityV:2, style:state.style,
     watermark:{text:state.watermark.text,position:state.watermark.position,
       size:state.watermark.size,opacity:state.watermark.opacity,
       logoDataUrl:(watermarkDataUrl&&watermarkDataUrl.length<900000)?watermarkDataUrl:"",
       logoName:watermarkName},
-    voiceSettings:{language:state.voice.language,gender:state.voice.gender},
+    voiceSettings:{language:state.voice.language,gender:state.voice.gender,v:2},
     /* NOTE: the OpenAI API key is never included in snapshots, projects or exports. */
     audioSettings:{volume:audio.volume,muted:audio.muted,loop:audio.loop}};
 }
@@ -3967,7 +4318,9 @@ function restore(data){
     $("toggle-mute").checked=audio.muted;
     $("toggle-loop").checked=audio.loop;
   }
-  state.quality=QUALITY[data.quality]?data.quality:"high";
+  /* Drafts saved before 4K existed upgrade to Best once; a quality the
+     user picks afterwards is saved with qualityV:2 and kept as chosen. */
+  state.quality=(QUALITY[data.quality]&&data.qualityV===2)?data.quality:"max";
   if(data.watermark){
     state.watermark={
       text:String(data.watermark.text||""),
@@ -3979,10 +4332,13 @@ function restore(data){
       loadWatermarkImage(data.watermark.logoDataUrl,data.watermark.logoName||"Logo",true);
     else{watermarkImg=null;watermarkReady=false;watermarkDataUrl="";watermarkName="";}
   }
-  if(data.voiceSettings){
-    state.voice.language=data.voiceSettings.language==="en"?"en":"my";
-    state.voice.gender=(data.voiceSettings.gender==="male"
-      ||data.voiceSettings.aiVoice==="onyx"||data.voiceSettings.aiVoice==="echo")?"male":"female";
+  if(data.voiceSettings&&data.voiceSettings.v===2){
+    state.voice.language=data.voiceSettings.language==="my"?"my":"en";
+    state.voice.gender=data.voiceSettings.gender==="female"?"female":"male";
+  }else{
+    /* Default/main voice: English Male (Christopher). Female (Aria) and
+       Myanmar (Thiha/Nilar) stay selectable; choices save with v:2. */
+    state.voice.language="en";state.voice.gender="male";
   }
   refreshVoiceUI();
   if(typeof setStyle==="function") setStyle(data.style||"stick",true);
@@ -4135,7 +4491,7 @@ function refreshClearButtons(){
   var recording=typeof micRecorder!=="undefined"&&micRecorder&&micRecorder.state==="recording";
   set("btn-clear-audio",!!recording||!!(typeof audio!=="undefined"&&(audio.buffer||audio.recordedUrl
     ||audio.volume!==0.8||audio.muted||!audio.loop)));
-  set("btn-clear-voice",voiceBusy||state.voice.language!=="my"||state.voice.gender!=="female"
+  set("btn-clear-voice",voiceBusy||state.voice.language!=="en"||state.voice.gender!=="male"
     ||(typeof audio!=="undefined"&&(audio.source==="ai"||audio.source==="free")));
   set("btn-clear-api",!!($("ai-key").value.trim()
     ||(typeof cloneVoice!=="undefined"&&($("eleven-key").value.trim()||$("clone-name").value.trim()
@@ -4143,7 +4499,7 @@ function refreshClearButtons(){
   set("btn-clear-watermark",!!((typeof watermarkReady!=="undefined"&&watermarkReady)
     ||state.watermark.text.trim()||state.watermark.position!=="bottom-right"
     ||state.watermark.size!==20||Math.abs(state.watermark.opacity-0.85)>0.001));
-  set("btn-clear-export",state.exporting||state.quality!=="high"
+  set("btn-clear-export",state.exporting||state.quality!=="max"
     ||$("export-progress").classList.contains("show"));
   set("btn-clear-projects",!!$("project-name").value.trim());
 }
@@ -4165,12 +4521,8 @@ $("btn-clear-audio").addEventListener("click",function(){clearAudioSection(false
 $("btn-clear-voice").addEventListener("click",function(){
   voiceGenId++;voiceBusy=false;voiceFailed=false;updateVoiceBtn();
   stopPreviewVoice();stopDeviceVoice(false);
-  if(audio.source==="ai"||audio.source==="free"){
-    stopPreviewAudio();
-    audio.buffer=null;audio.name="";audio.duration=0;audio.source="";
-    refreshAudioUI();
-  }
-  state.voice.language="my";state.voice.gender="female";
+  if(audio.source==="ai"||audio.source==="free") clearGeneratedBuffer();
+  state.voice.language="en";state.voice.gender="male";
   refreshVoiceUI();setVoiceStatus(t("voiceSelected",{label:voiceLabel()}));
   saveDraft();refreshClearButtons();toast(t("voiceCleared"));
 });
@@ -4183,7 +4535,7 @@ $("btn-clear-export").addEventListener("click",function(){
   if(state.exporting)state.exportCancel=true;
   $("export-progress").classList.remove("show");
   $("export-bar").style.width="0%";$("export-status").textContent="";
-  setQuality("high",true);updateTotals();refreshClearButtons();
+  setQuality("max",true);updateTotals();refreshClearButtons();
   toast(t("exportCleared"));
 });
 $("btn-clear-projects").addEventListener("click",function(){
@@ -4206,7 +4558,10 @@ $("toggle-loop").addEventListener("change",refreshClearButtons);
     restore({title:"",skillText:"",story:"",scenes:[],ratio:"9:16",subtitles:true,preset:60});
   }
   renderProjects(); refreshAudioUI(); refreshWatermarkUI(); syncAiKeyUI(); syncCloneUI(); applyUiLang(UI_LANG); refreshClearButtons();
-  window.StoryVideoTool={state:state,audio:audio,totalDuration:totalDuration,QUALITY:QUALITY,generateVoiceAuto:generateVoiceAuto,autoEditScenes:autoEditScenes,autoEditFromStory:autoEditFromStory,autoEditForAudio:autoEditForAudio,setAudioBuffer:setAudioBuffer,synthText:synthBuffer};
+  window.StoryVideoTool={state:state,audio:audio,totalDuration:totalDuration,QUALITY:QUALITY,generateVoiceAuto:generateVoiceAuto,autoEditScenes:autoEditScenes,autoEditFromStory:autoEditFromStory,autoEditForAudio:autoEditForAudio,setAudioBuffer:setAudioBuffer,synthText:synthBuffer,
+    EDGE_VOICES:EDGE_VOICES,OPENAI_VOICES:OPENAI_VOICES,selectedEdgeVoice:selectedEdgeVoice,
+    voiceSelection:voiceSelection,generatedVoiceStale:generatedVoiceStale,
+    pickDeviceVoice:pickDeviceVoice,startExport:startExport,exportExt:exportExt};
   requestAnimationFrame(tick);
 })();
 </script>
