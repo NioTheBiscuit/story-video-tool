@@ -1,24 +1,20 @@
 # Story Video Tool
 
-Turn a **Skill File** + **Story Line** into an HD animated video with sound.
+Turn a **Skill File** + **Story Line** into an HD animated video with voice.
 
-- Upload or paste a Skill File (`.md` / `.txt` / `.json`)
-- Add a title and storyline, then generate editable scenes
-- Minimum video length: **60 seconds** (60 / 90 / 120 / 180s)
-- Preview starts blank until scenes are generated
-- Real moving animation: character, boat, waves, rain, clouds, parallax
-- **HD-only export:** 1080p at 30fps or 60fps, high-bitrate WebM
-- **Audio in the same file:** upload, record, or generate voice
-- Voice Studio: Myanmar / English, Male / Female
-- Watermark / logo in preview and export
-- **MM / EN** language swap
-- Liquid Glass UI — navy, pale blue, peach — responsive
+- Scenes auto-edit on Generate: split, visuals, timing, subtitles
+- Minimum length **60 seconds** (60 / 90 / 120 / 180s)
+- **9 animation styles:** 3D Low-Poly, Toon Puppets, Battle 3D, Stick Figures, Flat Glow, HD-2D Pixel, 3D Map, Glossy Space, Sketchbook
+- Voice auto-added on Generate — Myanmar / English, Male / Female
+- Optional API section for OpenAI voice with your own key
+- **HD-only export:** 1080p 30fps or 60fps, voice included in the same file
+- Watermark / logo, Clear preview, **MM / EN** language swap
+- Dark mode Liquid Glass — `#233D4C` + `#FD802E` — responsive
 
 ## Privacy
 
 Files stay in your browser. Projects save in local storage.
 Your API key stays on your device and is never exported.
-The only external request is to OpenAI when you generate voice with your own key.
 
 ## Use it
 
