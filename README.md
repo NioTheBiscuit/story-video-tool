@@ -6,7 +6,7 @@ Turn a **Skill File** + **Story Line** into an HD animated video with voice.
 - Minimum length **60 seconds** (60 / 90 / 120 / 180s)
 - **9 animation styles:** 3D Low-Poly, Toon Puppets, Battle 3D, Stick Figures, Flat Glow, HD-2D Pixel, 3D Map, Glossy Space, Sketchbook
 - Voice auto-added on Generate — Myanmar / English, Male / Female
-- Optional API section for OpenAI voice with your own key
+- Optional API section: OpenAI voice and AI Voice Clone (ElevenLabs) with your own key
 - **HD-only export:** 1080p 30fps or 60fps, voice included in the same file
 - Watermark / logo, Clear preview, **MM / EN** language swap
 - Dark mode Liquid Glass — `#233D4C` + `#FD802E` — responsive
