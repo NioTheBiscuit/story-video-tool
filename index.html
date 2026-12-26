@@ -661,7 +661,9 @@ body::before,body::after{display:none!important}
         <div class="audio-toggles">
           <label class="switch"><input type="checkbox" id="toggle-mute"><span class="track"></span><span data-i18n="mute">Mute</span></label>
           <label class="switch"><input type="checkbox" id="toggle-loop" checked><span class="track"></span><span data-i18n="loop">Loop</span></label>
+          <label class="switch"><input type="checkbox" class="toggle-auto-edit" checked><span class="track"></span><span data-i18n="autoEdit">Auto Edit</span></label>
         </div>
+        <p class="audio-status" data-i18n="audioAutoHint">Adding an audio file auto-fits the scenes to its length and pauses (60s minimum; shorter audio loops).</p>
       </div>
 
       <!-- Voice Studio -->
@@ -822,7 +824,9 @@ body::before,body::after{display:none!important}
           <span data-i18n="generateScenes">Generate</span>
         </button>
         <span class="empty-note" id="story-count" style="margin:0"></span>
+        <label class="switch"><input type="checkbox" class="toggle-auto-edit" checked><span class="track"></span><span data-i18n="autoEdit">Auto Edit</span></label>
       </div>
+      <p class="audio-status" id="auto-edit-status" aria-live="polite" data-i18n="autoEditHint">Scenes, visuals and timing update automatically as you add the story.</p>
     </section>
 
     <!-- 3 · Scenes -->
@@ -918,7 +922,7 @@ var state = {
   ratio:"9:16", subtitles:true, motion:true, preset:60, quality:"high",
   watermark:{text:"",position:"bottom-right",size:20,opacity:0.85},
   voice:{language:"my",gender:"female"}, style:"stick",
-  playing:false, playhead:0, lastTick:0, exporting:false, exportCancel:false
+  playing:false, playhead:0, lastTick:0, exporting:false, exportCancel:false, autoEdit:true
 };
 var uid = 1;
 var voiceBusy=false, voiceFailed=false;
@@ -941,7 +945,7 @@ addKeyStatus:"Add your API key first.",addKeyToast:"Add your API key.",addScene:
 addStoryVoice:"Add a story first.",apiKey:"API key",apiKeySaved:"Saved",apiOptional:"API (Optional)",
 appTitle:"Story Video Tool",audio:"Audio",audioAdded:"Audio added · {t}",audioBadge:"Audio · {t}",
 audioExportUnsupported:"Audio export is not supported in this browser.",audioReadFail:"Could not read this audio file.",audioReady:"Audio ready.",audioRemoved:"Audio removed.",
-audioUnsupported:"Audio is not supported in this browser.",autoEdit:"Auto Edit",styleTitle:"Style",styleLowpoly:"3D Low-Poly",styleToon:"Toon Puppets",styleBattle:"Battle 3D",styleStick:"Stick Figures",styleGlow:"Flat Glow",stylePixel:"HD-2D Pixel",styleMap:"3D Map",styleSpace:"Glossy Space",styleSketch:"Sketchbook",autoEdited:"Scenes auto-edited · {n} scenes · {total}",blankHead:"Video preview",
+audioUnsupported:"Audio is not supported in this browser.",autoEdit:"Auto Edit",styleTitle:"Style",styleLowpoly:"3D Low-Poly",styleToon:"Toon Puppets",styleBattle:"Battle 3D",styleStick:"Stick Figures",styleGlow:"Flat Glow",stylePixel:"HD-2D Pixel",styleMap:"3D Map",styleSpace:"Glossy Space",styleSketch:"Sketchbook",autoEdited:"Scenes auto-edited · {n} scenes · {total}",autoEditHint:"Scenes, visuals and timing update automatically as you add the story.",audioAutoHint:"Adding an audio file auto-fits the scenes to its length and pauses (60s minimum; shorter audio loops).",audioAutoEdited:"Auto-edited to audio · {n} scenes · {total}{trim}{norm}",trimmedNote:" · trimmed {s}s silence",normalizedNote:" · volume balanced",voiceStale:"Story changed — tap Generate Voice to update the narration.",blankHead:"Video preview",
 blankSub:"Add a story, then tap Generate.",bottomLeft:"Bottom left",bottomRight:"Bottom right",cancelExport:"Cancel",
 canvasAria:"Video preview",center:"Center",clearKey:"Clear Key",clearPreview:"Clear",
 clearPreviewAria:"Clear preview",clearBtn:"Clear",cloneTitle:"AI Voice Clone",cloneNote:"Clone only your own voice, or a voice you have permission to use. Sample: 10-30 seconds of clear speech, no music.",cloneNoKey:"An ElevenLabs API key is required to clone a voice and to generate narration with it. Your key and voice ID stay in this browser only.",elevenKey:"ElevenLabs API key",cloneName:"Voice name",cloneNamePh:"e.g. My Voice",cloneUpload:"Upload sample",cloneRecord:"Record sample",cloneStopRecord:"Stop · {t}",cloneCreate:"Clone Voice",cloneUse:"Use cloned voice",cloneRemove:"Remove saved voice",cloneNoSample:"No sample yet.",cloneSampleReady:"Sample ready · {t}",cloneSampleShort:"Sample is too short. Record 10-30 seconds.",cloneSampleLong:"Sample is too long. Use 10-30 seconds.",cloneNeedKey:"Add your ElevenLabs API key first.",cloneNeedSample:"Upload or record a 10-30 second sample first.",cloneCreating:"Cloning voice...",cloneReady:"Cloned voice ready · {name}",cloneSaved:"Saved cloned voice · {name}",cloneRemoved:"Saved cloned voice removed.",cloneFailed:"Voice clone failed: {error}",cloneUseOn:"Cloned voice will be used for narration.",voiceEngineClone:"Cloned voice",clearSkillAria:"Clear skill file",clearStoryAria:"Clear story",clearScenesAria:"Clear scenes",clearAudioAria:"Clear audio",clearVoiceAria:"Clear voice",clearApiAria:"Clear API key",clearWatermarkAria:"Clear watermark",clearExportAria:"Clear export settings",clearProjectsAria:"Clear project name",skillCleared:"Skill cleared.",storyCleared:"Story cleared.",scenesCleared:"Scenes cleared.",voiceCleared:"Voice cleared.",exportCleared:"Export settings reset.",exportTitle:"Export",projectsCleared:"Project name cleared.",generatingVoiceLabel:"Generating {label} voice...",voiceEngineEdge:"Natural neural voice",voiceEngineGoogle:"Natural Google voice",voiceEngineOpenai:"Natural OpenAI voice",voiceMaleBlocked:"Natural {label} male voice is blocked in this browser, so the natural female voice was used. Add an OpenAI key in API (Optional) for a natural male voice.",voiceReadyEngine:"Voice ready · {t} · {engine}",voiceFailedDetail:"{label} voice failed: {error}. Natural neural voice needs desktop Edge or an OpenAI key in API (Optional). Preview Voice may still work with your device voice.",current:"current",decodeFail:"Could not read the generated voice.",delete:"Delete",
@@ -997,7 +1001,7 @@ addKeyStatus:"API key အရင် ထည့်ပါ။",addKeyToast:"API key �
 addStoryVoice:"ဇာတ်လမ်း အရင် ထည့်ပါ။",apiKey:"API key",apiKeySaved:"သိမ်းပြီး",apiOptional:"API (ရွေးချယ်နိုင်)",
 appTitle:"ဇာတ်လမ်း Video Tool",audio:"အသံ",audioAdded:"အသံ ထည့်ပြီးပါပြီ · {t}",audioBadge:"အသံ · {t}",
 audioExportUnsupported:"ဒီ browser တွင် အသံပါ Video ထုတ်၍ မရပါ။",audioReadFail:"အသံဖိုင် ဖတ်၍ မရပါ။",audioReady:"အသံ အဆင်သင့်ပါ။",audioRemoved:"အသံ ဖယ်ရှားပြီးပါပြီ။",
-audioUnsupported:"ဒီ browser တွင် အသံ မရပါ။",autoEdit:"အလိုအလျောက် ပြင်ရန်",styleTitle:"ပုံစံ",styleLowpoly:"3D Low-Poly",styleToon:"ကာတွန်းရုပ်",styleBattle:"တိုက်ပွဲ 3D",styleStick:"တုတ်ရုပ်",styleGlow:"အလင်းတောက်",stylePixel:"HD-2D Pixel",styleMap:"3D မြေပုံ",styleSpace:"အာကာသ",styleSketch:"ပုံကြမ်း",autoEdited:"အလိုအလျောက် ပြင်ပြီးပါပြီ · အခန်း {n} · {total}",blankHead:"Video အစမ်းကြည့်ရှုရန်",
+audioUnsupported:"ဒီ browser တွင် အသံ မရပါ။",autoEdit:"အလိုအလျောက် ပြင်ရန်",styleTitle:"ပုံစံ",styleLowpoly:"3D Low-Poly",styleToon:"ကာတွန်းရုပ်",styleBattle:"တိုက်ပွဲ 3D",styleStick:"တုတ်ရုပ်",styleGlow:"အလင်းတောက်",stylePixel:"HD-2D Pixel",styleMap:"3D မြေပုံ",styleSpace:"အာကာသ",styleSketch:"ပုံကြမ်း",autoEdited:"အလိုအလျောက် ပြင်ပြီးပါပြီ · အခန်း {n} · {total}",autoEditHint:"ဇာတ်လမ်း ထည့်လိုက်သည်နှင့် အခန်းများ၊ မြင်ကွင်းနှင့် အချိန်ကို အလိုအလျောက် ပြင်ပေးပါမည်။",audioAutoHint:"အသံဖိုင် ထည့်လိုက်သည်နှင့် အခန်းအချိန်ကို အသံကြာချိန်နှင့် အနားယူနေရာများအတိုင်း အလိုအလျောက် ညှိပေးပါမည် (အနည်းဆုံး 60s၊ တိုသောအသံကို ထပ်ဖွင့်ပါမည်)။",audioAutoEdited:"အသံနှင့် ကိုက်အောင် အလိုအလျောက် ပြင်ပြီးပါပြီ · အခန်း {n} · {total}{trim}{norm}",trimmedNote:" · တိတ်ဆိတ်မှု {s}s ဖြတ်ပြီး",normalizedNote:" · အသံပမာဏ ညှိပြီး",voiceStale:"ဇာတ်လမ်း ပြောင်းသွားပါပြီ — ပြောသံ အသစ်ထုတ်ရန် Generate Voice နှိပ်ပါ။",blankHead:"Video အစမ်းကြည့်ရှုရန်",
 blankSub:"ဇာတ်လမ်း ထည့်ပြီး ထုတ်ရန် နှိပ်ပါ။",bottomLeft:"အောက် ဘယ်",bottomRight:"အောက် ညာ",cancelExport:"ရပ်ရန်",
 canvasAria:"Video အစမ်းကြည့်ရှုရန်",center:"အလယ်",clearKey:"Key ဖျက်ရန်",clearPreview:"ဖျက်ရန်",
 clearPreviewAria:"အစမ်းကြည့်ရှုမှု ဖျက်ရန်",clearBtn:"ရှင်းရန်",cloneTitle:"AI အသံပွားရန်",cloneNote:"ကိုယ့်အသံ သို့မဟုတ် ခွင့်ပြုချက်ရထားသောအသံကိုသာ ပွားပါ။ နမူနာ: ရှင်းလင်းသော စကား ၁၀-၃၀ စက္ကန့်၊ ဂီတမပါရ။",cloneNoKey:"အသံပွားရန်နှင့် ပွားထားသောအသံဖြင့် ပြောရန်အတွက် ElevenLabs API key လိုပါသည်။ Key နှင့် Voice ID သည် ဒီ browser တွင်သာ ရှိပါမည်။",elevenKey:"ElevenLabs API key",cloneName:"အသံအမည်",cloneNamePh:"ဥပမာ - ကျွန်တော့်အသံ",cloneUpload:"နမူနာ တင်ရန်",cloneRecord:"နမူနာ သွင်းရန်",cloneStopRecord:"ရပ်ရန် · {t}",cloneCreate:"အသံပွားရန်",cloneUse:"ပွားထားသောအသံ သုံးရန်",cloneRemove:"သိမ်းထားသောအသံ ဖယ်ရန်",cloneNoSample:"နမူနာ မရှိသေးပါ။",cloneSampleReady:"နမူနာ အဆင်သင့်ပါ · {t}",cloneSampleShort:"နမူနာ တိုလွန်းပါသည်။ ၁၀-၃၀ စက္ကန့် သွင်းပါ။",cloneSampleLong:"နမူနာ ရှည်လွန်းပါသည်။ ၁၀-၃၀ စက္ကန့် သုံးပါ။",cloneNeedKey:"ElevenLabs API key အရင် ထည့်ပါ။",cloneNeedSample:"၁၀-၃၀ စက္ကန့် နမူနာ အရင် တင်ပါ သို့မဟုတ် သွင်းပါ။",cloneCreating:"အသံ ပွားနေသည်...",cloneReady:"ပွားထားသောအသံ အဆင်သင့်ပါ · {name}",cloneSaved:"သိမ်းထားသော ပွားအသံ · {name}",cloneRemoved:"သိမ်းထားသော ပွားအသံ ဖယ်ပြီးပါပြီ။",cloneFailed:"အသံပွား မအောင်မြင်ပါ: {error}",cloneUseOn:"ပြောသံအတွက် ပွားထားသောအသံကို သုံးပါမည်။",voiceEngineClone:"ပွားထားသောအသံ",clearSkillAria:"Skill ဖိုင် ရှင်းရန်",clearStoryAria:"ဇာတ်လမ်း ရှင်းရန်",clearScenesAria:"အခန်းများ ရှင်းရန်",clearAudioAria:"အသံ ရှင်းရန်",clearVoiceAria:"ပြောသံ ရှင်းရန်",clearApiAria:"API key ရှင်းရန်",clearWatermarkAria:"Watermark ရှင်းရန်",clearExportAria:"ထုတ်ရန် ဆက်တင် ရှင်းရန်",clearProjectsAria:"Project အမည် ရှင်းရန်",skillCleared:"Skill ရှင်းပြီးပါပြီ။",storyCleared:"ဇာတ်လမ်း ရှင်းပြီးပါပြီ။",scenesCleared:"အခန်းများ ရှင်းပြီးပါပြီ။",voiceCleared:"ပြောသံ ရှင်းပြီးပါပြီ။",exportCleared:"ထုတ်ရန် ဆက်တင် ပြန်ထားပြီးပါပြီ။",exportTitle:"Video ထုတ်ရန်",projectsCleared:"Project အမည် ရှင်းပြီးပါပြီ။",generatingVoiceLabel:"{label} အသံ ထုတ်နေသည်...",voiceEngineEdge:"သဘာဝ Neural အသံ",voiceEngineGoogle:"သဘာဝ Google အသံ",voiceEngineOpenai:"သဘာဝ OpenAI အသံ",voiceMaleBlocked:"ဒီ browser တွင် {label} အမျိုးသား သဘာဝအသံ ပိတ်ထားသောကြောင့် သဘာဝ အမျိုးသမီးအသံကို သုံးထားပါသည်။ အမျိုးသားအသံအတွက် API (ရွေးချယ်နိုင်) တွင် OpenAI key ထည့်ပါ။",voiceReadyEngine:"အသံ အဆင်သင့်ပါ · {t} · {engine}",voiceFailedDetail:"{label} အသံ မအောင်မြင်ပါ: {error}။ သဘာဝ Neural အသံအတွက် Desktop Edge သို့မဟုတ် API (ရွေးချယ်နိုင်) တွင် OpenAI key လိုပါသည်။ အသံစမ်းရန်မှာ စက်အသံဖြင့် ရနိုင်ပါသည်။",current:"လက်ရှိ",decodeFail:"ထုတ်ထားသော အသံ ဖတ်၍ မရပါ။",delete:"ဖျက်ရန်",
@@ -1250,20 +1254,201 @@ function scaleTo(target){
     if(big) big.duration=clamp(Math.round((big.duration+drift)*10)/10,2,20);
   }
 }
+/* ============================== auto edit ==============================
+   Adding story text / scenes, or adding an audio file, re-edits the cut
+   automatically: scenes are split to a watchable length, visuals are
+   refreshed, and durations are fitted to the chosen length — or, when the
+   user added their own audio, to that audio's length and pause points. */
+var lastAutoStory="", lastAudioPauses=[];
+function hasUserAudio(){
+  return typeof audio!=="undefined"&&!!audio.buffer&&
+    (audio.source==="upload"||audio.source==="record");
+}
+function autoTarget(){
+  return hasUserAudio()?Math.max(60,audio.duration):Math.max(60,state.preset);
+}
+function buildScenes(parts){
+  return parts.map(function(part,i){
+    return {id:uid++, narration:part, visual:visualFor(part,i), visualAuto:true,
+            duration:clamp(Math.round(speechSeconds(part)*10)/10,2.5,15)};
+  });
+}
+function sceneWeight(sc){
+  return sc.narration.trim()?speechSeconds(sc.narration):Math.max(2.5,sc.duration||5);
+}
+/* Split scenes that would run long; merge when there are too many to fit. */
+function ensureSceneCount(target){
+  var guard=0;
+  while(state.scenes.length>1&&state.scenes.length>Math.max(1,Math.floor(target/2.5))&&guard++<80){
+    var bi=0,best=Infinity;
+    for(var i=0;i<state.scenes.length-1;i++){
+      var w=sceneWeight(state.scenes[i])+sceneWeight(state.scenes[i+1]);
+      if(w<best){best=w;bi=i;}
+    }
+    var a=state.scenes[bi],b=state.scenes[bi+1];
+    var merged={id:a.id,narration:(a.narration.trim()+" "+b.narration.trim()).trim(),
+      visual:"",visualAuto:true,duration:a.duration+b.duration};
+    merged.visual=visualFor(merged.narration,bi);
+    state.scenes.splice(bi,2,merged);
+  }
+  guard=0;
+  while(state.scenes.length<80&&guard++<80){
+    var weights=state.scenes.map(sceneWeight);
+    var sum=weights.reduce(function(x,y){return x+y;},0)||1;
+    var li=-1,longest=9;
+    state.scenes.forEach(function(sc,i){
+      var projected=target*weights[i]/sum;
+      var words=sc.narration.trim()?sc.narration.trim().split(/\s+/).length:0;
+      if(projected>longest&&(words>=8||!sc.narration.trim())){longest=projected;li=i;}
+    });
+    if(li<0) break;
+    var sc=state.scenes[li],words2=sc.narration.trim()?sc.narration.trim().split(/\s+/):[];
+    var mid=Math.max(1,Math.floor(words2.length/2));
+    var first=words2.slice(0,mid).join(" "),second=words2.slice(mid).join(" ");
+    state.scenes.splice(li,1,
+      {id:sc.id,narration:first,visual:visualFor(first,li),visualAuto:true,duration:sc.duration/2},
+      {id:uid++,narration:second,visual:visualFor(second,li+1),visualAuto:true,duration:sc.duration/2});
+  }
+  /* keep auto visual prompts numbered to match their scene */
+  state.scenes.forEach(function(sc,i){
+    if(sc.visualAuto) sc.visual=visualFor(sc.narration,i);
+  });
+}
+/* Fit durations to an exact total. When pause points from the user's audio
+   are known, scene boundaries snap to the nearest pause so cuts land in the
+   silences between sentences instead of mid-word. */
+function fitScenesToTarget(target,pauses,audioDur){
+  var n=state.scenes.length; if(!n) return 0;
+  ensureSceneCount(target);
+  n=state.scenes.length;
+  target=clamp(target,n*2,n*20);
+  var weights=state.scenes.map(sceneWeight);
+  var sum=weights.reduce(function(x,y){return x+y;},0)||1;
+  var durations=null;
+  if(pauses&&pauses.length&&audioDur>0&&n>1){
+    var bounds=[0],acc=0;
+    for(var i=0;i<n-1;i++){
+      acc+=audioDur*weights[i]/sum;
+      var sceneAudio=audioDur*weights[i]/sum;
+      var reach=Math.min(1.6,sceneAudio*0.35),bestP=null,bestD=Infinity;
+      pauses.forEach(function(p){
+        var d=Math.abs(p-acc);
+        if(d<reach&&d<bestD){bestD=d;bestP=p;}
+      });
+      var minGap=2*audioDur/target;
+      var bound=bestP!=null?bestP:acc;
+      bound=clamp(bound,bounds[bounds.length-1]+minGap,audioDur-minGap*(n-1-i));
+      bounds.push(bound);
+    }
+    bounds.push(audioDur);
+    durations=[];
+    for(var j=0;j<n;j++) durations.push((bounds[j+1]-bounds[j])*target/audioDur);
+  }else{
+    durations=weights.map(function(w){return target*w/sum;});
+  }
+  durations=durations.map(function(d){return clamp(d,2,20);});
+  for(var iter=0;iter<80;iter++){
+    var cur=durations.reduce(function(x,y){return x+y;},0);
+    var diff=target-cur;
+    if(Math.abs(diff)<0.02) break;
+    var room=durations.map(function(d,i){return (diff>0?d<19.99:d>2.01)?weights[i]:0;});
+    var roomSum=room.reduce(function(x,y){return x+y;},0);
+    if(!roomSum) break;
+    durations=durations.map(function(d,i){return clamp(d+diff*room[i]/roomSum,2,20);});
+  }
+  state.scenes.forEach(function(sc,i){
+    sc.duration=Math.round(durations[i]*10)/10;
+  });
+  var drift=Math.round((target-totalDuration())*10)/10;
+  if(drift!==0){
+    var big=state.scenes.slice().sort(function(a,b){return b.duration-a.duration;})[0];
+    if(big) big.duration=clamp(Math.round((big.duration+drift)*10)/10,2,20);
+  }
+  return totalDuration();
+}
+function setAutoStatus(msg){
+  var el=$("auto-edit-status"); if(el) el.textContent=msg;
+}
+function syncAutoEditUI(){
+  document.querySelectorAll(".toggle-auto-edit").forEach(function(el){
+    el.checked=!!state.autoEdit;
+  });
+}
+function renderScenesKeepFocus(){
+  var active=document.activeElement;
+  var id=active&&active.id,sel=null;
+  if(id&&(active.tagName==="TEXTAREA"||active.tagName==="INPUT")){
+    try{sel=[active.selectionStart,active.selectionEnd];}catch(e){}
+  }
+  renderScenes();
+  if(id){
+    var el=$(id);
+    if(el){el.focus({preventScroll:true});
+      if(sel){try{el.setSelectionRange(sel[0],sel[1]);}catch(e){}}}
+  }
+}
+/* Story text was added/changed: rebuild the cut from it. The user's own
+   audio is never replaced; a generated voice is flagged as stale instead
+   of being regenerated on every keystroke. */
+function autoEditFromStory(force){
+  if(state.exporting||voiceBusy) return false;
+  var story=$("story-text").value.trim();
+  if(!story) return false;
+  if(!force&&story===lastAutoStory&&state.scenes.length) return false;
+  var parts=splitStory(story);
+  if(!parts.length) return false;
+  lastAutoStory=story;
+  state.scenes=buildScenes(parts);
+  fitScenesToTarget(autoTarget(),hasUserAudio()?lastAudioPauses:null,
+    hasUserAudio()?audio.duration:0);
+  state.playhead=clamp(state.playhead,0,Math.max(0,totalDuration()-0.01));
+  renderScenes(); updateTotals(); saveDraft();
+  setAutoStatus(t("autoEdited",{n:state.scenes.length,total:fmt(totalDuration())}));
+  if(typeof audio!=="undefined"&&audio.buffer&&
+     (audio.source==="ai"||audio.source==="free"))
+    setVoiceStatus(t("voiceStale"));
+  return true;
+}
+/* A scene's narration was edited: refresh its visual and re-time the cut,
+   keeping the caret where the user is typing. */
+var sceneAutoTimer=null;
+function scheduleSceneAutoEdit(sceneId){
+  clearTimeout(sceneAutoTimer);
+  if(!state.autoEdit) return;
+  sceneAutoTimer=setTimeout(function(){
+    if(state.exporting||voiceBusy) return;
+    var idx=state.scenes.findIndex(function(s){return s.id===sceneId;});
+    if(idx<0) return;
+    var sc=state.scenes[idx];
+    if(sc.visualAuto) sc.visual=visualFor(sc.narration,idx);
+    fitScenesToTarget(autoTarget(),hasUserAudio()?lastAudioPauses:null,
+      hasUserAudio()?audio.duration:0);
+    state.playhead=clamp(state.playhead,0,Math.max(0,totalDuration()-0.01));
+    renderScenesKeepFocus(); updateTotals(); saveDraft();
+    setAutoStatus(t("autoEdited",{n:state.scenes.length,total:fmt(totalDuration())}));
+  },1200);
+}
+var storyAutoTimer=null;
+function scheduleStoryAutoEdit(){
+  clearTimeout(storyAutoTimer);
+  if(!state.autoEdit) return;
+  storyAutoTimer=setTimeout(function(){autoEditFromStory(false);},900);
+}
 function generateScenes(quiet,noVoice){
   var story=$("story-text").value.trim();
   if(!story){toast(t("addStoryFirst"));$("story-text").focus();return;}
   var parts=splitStory(story);
   if(!parts.length){toast(t("noStoryText"));return;}
-  state.scenes=parts.map(function(part,i){
-    return {id:uid++, narration:part, visual:visualFor(part,i),
-            duration:clamp(Math.round(speechSeconds(part)*10)/10,2.5,15)};
-  });
-  scaleTo(Math.max(60,state.preset));
+  lastAutoStory=story;
+  state.scenes=buildScenes(parts);
+  fitScenesToTarget(autoTarget(),hasUserAudio()?lastAudioPauses:null,
+    hasUserAudio()?audio.duration:0);
   state.playhead=0; setPlaying(false);
   renderScenes(); updateTotals(); saveDraft();
-  if(!quiet) toast(t("scenesGenerated",{n:parts.length,total:fmt(totalDuration())}));
-  if(!noVoice&&typeof generateVoiceAuto==="function") generateVoiceAuto();
+  setAutoStatus(t("autoEdited",{n:state.scenes.length,total:fmt(totalDuration())}));
+  if(!quiet) toast(t("scenesGenerated",{n:state.scenes.length,total:fmt(totalDuration())}));
+  /* never overwrite audio the user added themselves */
+  if(!noVoice&&!hasUserAudio()&&typeof generateVoiceAuto==="function") generateVoiceAuto();
 }
 function autoEditScenes(){
   if(!state.scenes.length){generateScenes(false);return;}
@@ -1271,16 +1456,24 @@ function autoEditScenes(){
   state.scenes.forEach(function(sc){
     if(sc.narration.trim()) splitStory(sc.narration).forEach(function(x){parts.push(x);});
   });
-  if(!parts.length){toast(t("addStoryFirst"));return;}
-  state.scenes=parts.map(function(part,i){
-    return {id:uid++, narration:part, visual:visualFor(part,i),
-            duration:clamp(Math.round(speechSeconds(part)*10)/10,2.5,15)};
-  });
-  scaleTo(Math.max(60,state.preset));
+  if(!parts.length&&$("story-text").value.trim())
+    parts=splitStory($("story-text").value.trim());
+  if(!parts.length){
+    /* audio-first cut with no narration yet: just re-fit the timing */
+    fitScenesToTarget(autoTarget(),hasUserAudio()?lastAudioPauses:null,
+      hasUserAudio()?audio.duration:0);
+    renderScenes(); updateTotals(); saveDraft();
+    toast(t("autoEdited",{n:state.scenes.length,total:fmt(totalDuration())}));
+    return;
+  }
+  state.scenes=buildScenes(parts);
+  fitScenesToTarget(autoTarget(),hasUserAudio()?lastAudioPauses:null,
+    hasUserAudio()?audio.duration:0);
   state.playhead=0; setPlaying(false);
   renderScenes(); updateTotals(); saveDraft();
+  setAutoStatus(t("autoEdited",{n:state.scenes.length,total:fmt(totalDuration())}));
   toast(t("autoEdited",{n:state.scenes.length,total:fmt(totalDuration())}));
-  if(typeof generateVoiceAuto==="function") generateVoiceAuto();
+  if(!hasUserAudio()&&typeof generateVoiceAuto==="function") generateVoiceAuto();
 }
 function splitLongScenes(){
   var changed=0, guard=0;
@@ -1350,8 +1543,8 @@ $("scene-list").addEventListener("input",function(e){
   var card=e.target.closest(".scene"); if(!card) return;
   var sc=findScene(+card.dataset.id); if(!sc) return;
   var role=e.target.dataset.role;
-  if(role==="narration") sc.narration=e.target.value;
-  if(role==="visual") sc.visual=e.target.value;
+  if(role==="narration"){sc.narration=e.target.value;scheduleSceneAutoEdit(sc.id);}
+  if(role==="visual"){sc.visual=e.target.value;sc.visualAuto=false;}
   if(role==="dur-range"||role==="dur-num"){
     sc.duration=clamp(parseFloat(e.target.value)||2,2,20);
     card.querySelector('[data-role="dur-range"]').value=sc.duration;
@@ -1369,7 +1562,10 @@ $("scene-list").addEventListener("click",function(e){
   var act=btn.dataset.act;
   if(act==="seek"){state.playhead=sceneStart(idx);setPlaying(true);
     $("panel-preview").scrollIntoView({behavior:"smooth",block:"nearest"});return;}
-  if(act==="del"){state.scenes.splice(idx,1);toast(t("sceneDeleted",{n:idx+1}));}
+  if(act==="del"){state.scenes.splice(idx,1);toast(t("sceneDeleted",{n:idx+1}));
+    if(state.autoEdit&&state.scenes.length)
+      fitScenesToTarget(autoTarget(),hasUserAudio()?lastAudioPauses:null,
+        hasUserAudio()?audio.duration:0);}
   if(act==="up"&&idx>0){var t=state.scenes[idx-1];state.scenes[idx-1]=state.scenes[idx];state.scenes[idx]=t;}
   if(act==="down"&&idx<state.scenes.length-1){var t2=state.scenes[idx+1];state.scenes[idx+1]=state.scenes[idx];state.scenes[idx]=t2;}
   renderScenes(); updateTotals(); saveDraft();
@@ -2557,12 +2753,109 @@ function refreshAudioUI(){
   else{pb.removeAttribute("src");pb.classList.remove("show");}
   updateTotals();
 }
+/* Analyse added audio: where the sound starts/ends, where the pauses are,
+   and how loud it peaks — the raw material for auto-fitting the scenes. */
+function analyzeAudio(buffer){
+  var sr=buffer.sampleRate,win=Math.max(1,Math.round(sr*0.05));
+  var chans=[];
+  for(var c=0;c<buffer.numberOfChannels;c++) chans.push(buffer.getChannelData(c));
+  var frames=Math.ceil(buffer.length/win),rms=new Float32Array(frames),peak=0;
+  for(var f=0;f<frames;f++){
+    var start=f*win,end=Math.min(buffer.length,start+win),sum=0,count=0;
+    for(var i=start;i<end;i+=4){
+      var v=0;
+      for(var c2=0;c2<chans.length;c2++) v+=chans[c2][i];
+      v/=chans.length;
+      sum+=v*v; count++;
+      var av=Math.abs(v); if(av>peak) peak=av;
+    }
+    rms[f]=count?Math.sqrt(sum/count):0;
+  }
+  var threshold=Math.max(0.006,peak*0.05);
+  var first=-1,last=-1;
+  for(var f2=0;f2<frames;f2++) if(rms[f2]>threshold){if(first<0)first=f2;last=f2;}
+  if(first<0) return {peak:peak,trimStart:0,trimEnd:buffer.duration,pauses:[]};
+  var trimStart=Math.max(0,first*0.05-0.12);
+  var trimEnd=Math.min(buffer.duration,(last+1)*0.05+0.18);
+  var pauses=[],runStart=-1;
+  for(var f3=first;f3<=last;f3++){
+    if(rms[f3]<=threshold*1.5){if(runStart<0)runStart=f3;}
+    else{
+      if(runStart>=0&&(f3-runStart)*0.05>=0.28)
+        pauses.push(((runStart+f3)/2)*0.05-trimStart);
+      runStart=-1;
+    }
+  }
+  return {peak:peak,trimStart:trimStart,trimEnd:trimEnd,pauses:pauses};
+}
+/* Trim head/tail silence and balance a quiet recording's volume. */
+function processUserAudio(buffer){
+  var info=analyzeAudio(buffer);
+  var trimmed=Math.max(0,buffer.duration-(info.trimEnd-info.trimStart));
+  var gain=1;
+  if(info.peak>0.02&&info.peak<0.7) gain=Math.min(3,0.92/info.peak);
+  else if(info.peak>0.99) gain=0.98/info.peak;
+  var out=buffer;
+  if(trimmed>0.25||gain!==1){
+    var ctxA=audioContext();
+    if(ctxA){
+      var sr=buffer.sampleRate;
+      var from=Math.floor(info.trimStart*sr),to=Math.ceil(info.trimEnd*sr);
+      out=ctxA.createBuffer(buffer.numberOfChannels,Math.max(1,to-from),sr);
+      for(var c=0;c<buffer.numberOfChannels;c++){
+        var src=buffer.getChannelData(c),dst=out.getChannelData(c);
+        for(var i=0;i<dst.length;i++) dst[i]=src[from+i]*gain;
+      }
+    }else{gain=1;trimmed=0;}
+  }else trimmed=0;
+  lastAudioPauses=info.pauses.filter(function(p){return p>0&&p<out.duration;});
+  return {buffer:out,trimmed:trimmed,normalized:gain>1.15,pauses:lastAudioPauses};
+}
+/* Audio was added: build scenes if needed, then fit the whole cut to the
+   audio — its length, its pauses. Short audio loops to reach 60s. */
+function autoEditForAudio(processed){
+  if(!state.scenes.length){
+    var story=$("story-text").value.trim();
+    if(story){
+      lastAutoStory=story;
+      state.scenes=buildScenes(splitStory(story));
+    }else{
+      var count=clamp(Math.round(Math.max(60,audio.duration)/6),5,40);
+      state.scenes=[];
+      for(var i=0;i<count;i++)
+        state.scenes.push({id:uid++,narration:"",
+          visual:visualFor("character acting out this part of the story",i),
+          visualAuto:true,duration:6});
+    }
+  }
+  fitScenesToTarget(Math.max(60,audio.duration),
+    processed?processed.pauses:lastAudioPauses,audio.duration);
+  audio.loop=audio.duration<totalDuration()-0.15;
+  $("toggle-loop").checked=audio.loop;
+  state.playhead=clamp(state.playhead,0,Math.max(0,totalDuration()-0.01));
+  renderScenes(); updateTotals(); saveDraft();
+  var msg=t("audioAutoEdited",{n:state.scenes.length,total:fmt(totalDuration()),
+    trim:processed&&processed.trimmed>0.25?t("trimmedNote",{s:processed.trimmed.toFixed(1)}):"",
+    norm:processed&&processed.normalized?t("normalizedNote"):""});
+  setAutoStatus(msg);
+  return msg;
+}
 function setAudioBuffer(buffer,name,source,quiet){
   stopPreviewAudio();
-  audio.buffer=buffer; audio.name=name; audio.duration=buffer.duration; audio.source=source;
+  var autoMsg="";
+  if(state.autoEdit&&(source==="upload"||source==="record")&&!state.exporting){
+    var processed=processUserAudio(buffer);
+    buffer=processed.buffer;
+    audio.buffer=buffer; audio.name=name; audio.duration=buffer.duration; audio.source=source;
+    autoMsg=autoEditForAudio(processed);
+  }else{
+    if(source==="upload"||source==="record") lastAudioPauses=[];
+    audio.buffer=buffer; audio.name=name; audio.duration=buffer.duration; audio.source=source;
+  }
   refreshAudioUI();
+  if(autoMsg) $("audio-status").textContent=autoMsg;
   if(state.playing&&!state.exporting) startPreviewAudio();
-  if(!quiet)toast(t("audioAdded",{t:fmt(buffer.duration)}));
+  if(!quiet)toast(autoMsg||t("audioAdded",{t:fmt(buffer.duration)}));
 }
 function decodeAudio(arrayBuffer,name,source){
   var ctxA=audioContext();
@@ -2581,7 +2874,7 @@ var discardRecording=false;
 function clearAudioSection(quiet){
   if(micRecorder&&micRecorder.state==="recording"){discardRecording=true;micRecorder.stop();}
   stopPreviewAudio();
-  audio.buffer=null;audio.name="";audio.duration=0;audio.source="";
+  audio.buffer=null;audio.name="";audio.duration=0;audio.source="";lastAudioPauses=[];
   if(audio.recordedUrl){URL.revokeObjectURL(audio.recordedUrl);audio.recordedUrl="";}
   audio.volume=0.8;audio.muted=false;audio.loop=true;
   $("audio-volume").value=80;$("volume-val").textContent="80%";
@@ -3638,7 +3931,7 @@ function lsGet(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.p
 function lsSet(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch(e){}}
 function snapshot(){
   return {version:1,title:state.title,skillText:state.skillText,story:$("story-text").value,
-    scenes:state.scenes,ratio:state.ratio,subtitles:state.subtitles,motion:state.motion,preset:state.preset,
+    scenes:state.scenes,ratio:state.ratio,subtitles:state.subtitles,motion:state.motion,preset:state.preset,autoEdit:state.autoEdit,
     quality:state.quality, style:state.style,
     watermark:{text:state.watermark.text,position:state.watermark.position,
       size:state.watermark.size,opacity:state.watermark.opacity,
@@ -3655,7 +3948,10 @@ function restore(data){
   $("story-text").value=data.story||"";
   state.scenes=Array.isArray(data.scenes)?data.scenes.map(function(sc){
     return {id:uid++,narration:String(sc.narration||""),visual:String(sc.visual||""),
+            visualAuto:sc.visualAuto!==undefined?!!sc.visualAuto:/^Scene \d+:/.test(String(sc.visual||"")),
             duration:clamp(parseFloat(sc.duration)||5,2,20)};}):[];
+  state.autoEdit=data.autoEdit!==false; syncAutoEditUI();
+  lastAutoStory=$("story-text").value.trim();
   state.preset=[60,90,120,180].indexOf(data.preset)>-1?data.preset:60;
   state.subtitles=data.subtitles!==false;
   $("toggle-subtitles").checked=state.subtitles;
@@ -3758,17 +4054,37 @@ function updateStoryCount(){
 }
 $("skill-text").addEventListener("input",function(){applySkill(true);});
 $("title-input").addEventListener("input",function(e){state.title=e.target.value;saveDraft();refreshClearButtons();});
-$("story-text").addEventListener("input",function(){updateStoryCount();saveDraft();refreshClearButtons();});
+$("story-text").addEventListener("input",function(){updateStoryCount();saveDraft();refreshClearButtons();scheduleStoryAutoEdit();});
 $("btn-generate").addEventListener("click",function(){generateScenes(false);});
 $("btn-auto-edit").addEventListener("click",autoEditScenes);
 $("btn-split8").addEventListener("click",splitLongScenes);
 $("btn-add-scene").addEventListener("click",function(){
-  var i=state.scenes.length;
-  state.scenes.push({id:uid++,narration:t("newScene"),visual:visualFor("Describe what happens in this scene.",i),duration:6});
-  if(totalDuration()<60&&state.scenes.length>1){/* leave under-60 warning to guide the user */}
+  var scene={id:uid++,narration:t("newScene"),visual:"",visualAuto:true,duration:6};
+  scene.visual=visualFor(scene.narration,state.scenes.length);
+  state.scenes.push(scene);
+  if(state.autoEdit){
+    fitScenesToTarget(autoTarget(),hasUserAudio()?lastAudioPauses:null,
+      hasUserAudio()?audio.duration:0);
+    setAutoStatus(t("autoEdited",{n:state.scenes.length,total:fmt(totalDuration())}));
+  }
   renderScenes();updateTotals();saveDraft();
-  var card=$("scene-card-"+state.scenes[i].id);
-  if(card)card.scrollIntoView({behavior:"smooth",block:"center"});
+  var card=$("scene-card-"+scene.id);
+  if(card){
+    card.scrollIntoView({behavior:"smooth",block:"center"});
+    var narr=$("narr-"+scene.id);
+    if(narr){narr.focus({preventScroll:true});narr.select();}
+  }
+});
+document.querySelectorAll(".toggle-auto-edit").forEach(function(el){
+  el.addEventListener("change",function(){
+    state.autoEdit=el.checked; syncAutoEditUI(); saveDraft();
+    if(!state.autoEdit){clearTimeout(storyAutoTimer);clearTimeout(sceneAutoTimer);return;}
+    if(hasUserAudio()){
+      var msg=autoEditForAudio(null);
+      refreshAudioUI(); $("audio-status").textContent=msg; toast(msg);
+    }else if($("story-text").value.trim()) autoEditFromStory(true);
+    else if(state.scenes.length) autoEditScenes();
+  });
 });
 $("btn-scale60").addEventListener("click",function(){
   scaleTo(60);state.preset=60;
@@ -3802,6 +4118,7 @@ $("btn-sample-story").addEventListener("click",function(){
   $("story-text").value=SAMPLE_STORY;
   if(!$("title-input").value.trim()){state.title="The Little Paper Boat";$("title-input").value=state.title;}
   updateStoryCount();saveDraft();toast(t("sampleStoryLoaded"));
+  if(state.autoEdit) autoEditFromStory(true);
 });
 
 
@@ -3835,12 +4152,13 @@ $("btn-clear-skill").addEventListener("click",function(){
 });
 $("btn-clear-story").addEventListener("click",function(){
   state.title="";$("title-input").value="";$("story-text").value="";
+  clearTimeout(storyAutoTimer);lastAutoStory="";
   updateStoryCount();saveDraft();refreshClearButtons();toast(t("storyCleared"));
 });
 $("btn-clear-scenes").addEventListener("click",function(){
   if(state.exporting)return;
   setPlaying(false);
-  state.scenes=[];state.playhead=0;$("now-scene").dataset.label="";
+  state.scenes=[];state.playhead=0;$("now-scene").dataset.label="";lastAutoStory="";
   renderScenes();updateTotals();drawFrame();saveDraft();toast(t("scenesCleared"));
 });
 $("btn-clear-audio").addEventListener("click",function(){clearAudioSection(false);});
@@ -3888,7 +4206,7 @@ $("toggle-loop").addEventListener("change",refreshClearButtons);
     restore({title:"",skillText:"",story:"",scenes:[],ratio:"9:16",subtitles:true,preset:60});
   }
   renderProjects(); refreshAudioUI(); refreshWatermarkUI(); syncAiKeyUI(); syncCloneUI(); applyUiLang(UI_LANG); refreshClearButtons();
-  window.StoryVideoTool={state:state,audio:audio,totalDuration:totalDuration,QUALITY:QUALITY,generateVoiceAuto:generateVoiceAuto,autoEditScenes:autoEditScenes,synthText:synthBuffer};
+  window.StoryVideoTool={state:state,audio:audio,totalDuration:totalDuration,QUALITY:QUALITY,generateVoiceAuto:generateVoiceAuto,autoEditScenes:autoEditScenes,autoEditFromStory:autoEditFromStory,autoEditForAudio:autoEditForAudio,setAudioBuffer:setAudioBuffer,synthText:synthBuffer};
   requestAnimationFrame(tick);
 })();
 </script>
