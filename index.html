@@ -190,6 +190,8 @@ canvas#preview{display:block;width:100%;height:auto;border-radius:16px;backgroun
   background:linear-gradient(160deg,#ffc08d,var(--peach-deep));color:#3d1e05;display:grid;place-items:center;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 20px rgba(0,0,0,.35);transition:transform .12s}
 .play-btn:active{transform:scale(.94)}
+.play-btn[disabled],.restart-btn[disabled]{opacity:.38;cursor:not-allowed;transform:none}
+input[type=range][disabled]{opacity:.4;cursor:not-allowed}
 .play-btn svg{width:24px;height:24px}
 .time-read{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;white-space:nowrap}
 .time-read span{color:var(--faint);font-weight:550}
@@ -310,6 +312,28 @@ footer b{color:var(--muted)}
 #record-playback.show{display:block}
 .btn.recording{background:linear-gradient(160deg,#ffb3ab,#d9534a);color:#3d0a06;border-color:rgba(255,255,255,.4)}
 .audio-status{font-size:13px;color:var(--muted);margin:10px 2px 0;line-height:1.55}
+.tool-box{margin-top:16px;padding:16px;border-radius:20px;background:rgba(6,12,22,.35);border:1px solid var(--edge-soft)}
+.tool-box h3{margin:0;font-size:16px;display:flex;align-items:center;gap:9px}
+.tool-box .hint{margin:7px 0 12px}
+.tool-box select{margin-bottom:12px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two-col .field{margin:0}
+@media(max-width:480px){.two-col{grid-template-columns:1fr}}
+.warn-note{font-size:12.5px;line-height:1.55;color:var(--warn);border:1px solid rgba(245,198,107,.4);
+  background:rgba(245,198,107,.09);border-radius:14px;padding:10px 12px;margin:0 0 12px}
+.sub-head{font-size:13px;font-weight:700;color:var(--sky);letter-spacing:.04em;text-transform:uppercase;margin:16px 0 10px}
+.sub-head:first-of-type{margin-top:4px}
+.capsule.wrap{flex-wrap:wrap;border-radius:24px;max-width:100%}
+.capsule.wrap button{flex:1 1 auto;padding:8px 12px}
+.quality-row{margin-bottom:14px}
+.quality-row .lbl{display:block;font-size:13px;font-weight:650;color:var(--muted);margin-bottom:8px}
+.logo-preview{display:none;align-items:center;gap:12px;margin-top:12px;padding:11px 13px;border-radius:16px;
+  background:rgba(127,214,164,.10);border:1px solid rgba(127,214,164,.35);font-size:13.5px}
+.logo-preview.show{display:flex}
+.logo-preview img{width:52px;height:52px;object-fit:contain;border-radius:10px;background:rgba(255,255,255,.85);padding:4px}
+.logo-preview .meta{flex:1;min-width:120px;overflow-wrap:anywhere}
+.logo-preview .meta b{display:block;font-size:14px}
+.logo-preview .meta span{color:var(--muted)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -353,10 +377,11 @@ footer b{color:var(--muted)}
       <div class="panel-head">
         <h2 id="h-preview"><span class="step">&#9654;</span> Preview</h2>
         <div class="spacer"></div>
+        <span class="badge" id="res-badge">HD 1080×1920</span>
         <span class="badge" id="audio-badge">No audio</span>
       </div>
       <div class="stage" id="stage">
-        <div class="frame"><canvas id="preview" width="540" height="960" aria-label="Video preview canvas"></canvas></div>
+        <div class="frame"><canvas id="preview" width="1080" height="1920" aria-label="Video preview canvas"></canvas></div>
       </div>
 
       <div class="timeline">
@@ -434,7 +459,119 @@ footer b{color:var(--muted)}
         </div>
       </div>
 
+      <!-- Voice Studio -->
+      <div class="tool-box" id="voice-box">
+        <h3><span class="step">&#127908;</span> Voice Studio</h3>
+        <p class="hint">Generate a spoken narration for your story. AI narration becomes the audio track, so it plays in the preview and is included in the exported video.</p>
+
+        <p class="sub-head">AI Voice — included in export</p>
+        <p class="warn-note">Uses <b>your own OpenAI API key</b>. The key is stored only in this browser (localStorage), never in the code or GitHub repo, and is sent only to OpenAI when you press Generate Narration. Generation uses your OpenAI credit. Never share your key.</p>
+        <div class="field">
+          <label for="ai-key">OpenAI API key</label>
+          <input type="password" id="ai-key" placeholder="sk-…" autocomplete="off" spellcheck="false" style="width:100%;border-radius:var(--radius-s);border:1px solid var(--edge-soft);background:rgba(6,12,22,.45);padding:12px 14px;font-size:15px">
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="ai-voice">AI voice</label>
+            <select id="ai-voice">
+              <option value="alloy">Alloy — neutral</option>
+              <option value="echo">Echo — calm male</option>
+              <option value="fable">Fable — expressive</option>
+              <option value="onyx">Onyx — deep male</option>
+              <option value="nova" selected>Nova — warm female</option>
+              <option value="shimmer">Shimmer — soft female</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ai-model">Model</label>
+            <select id="ai-model">
+              <option value="gpt-4o-mini-tts" selected>gpt-4o-mini-tts — best quality</option>
+              <option value="tts-1">tts-1 — fast</option>
+              <option value="tts-1-hd">tts-1-hd — high definition</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:12px">
+          <button class="btn small primary" id="btn-ai-generate" type="button">Generate Narration</button>
+          <button class="btn small ghost" id="btn-clear-key" type="button">Clear key</button>
+        </div>
+        <p class="audio-status" id="ai-status">No AI narration yet. Add your key, pick a voice, then Generate Narration — or upload / record audio above instead.</p>
+
+        <p class="sub-head">Device Voice — preview only</p>
+        <div class="field">
+          <label for="device-voice">Device voice</label>
+          <select id="device-voice"><option value="">Loading device voices…</option></select>
+        </div>
+        <div class="vol-row">
+          <label for="voice-rate">Rate</label>
+          <input type="range" id="voice-rate" min="0.5" max="1.5" step="0.05" value="1" aria-label="Device voice rate">
+          <span class="vol-val" id="rate-val">1.00×</span>
+        </div>
+        <div class="vol-row">
+          <label for="voice-pitch">Pitch</label>
+          <input type="range" id="voice-pitch" min="0.5" max="1.5" step="0.05" value="1" aria-label="Device voice pitch">
+          <span class="vol-val" id="pitch-val">1.00</span>
+        </div>
+        <div class="btn-row" style="margin-top:12px">
+          <button class="btn small" id="btn-voice-preview" type="button">Preview voice</button>
+          <button class="btn small" id="btn-voice-play" type="button">Play narration</button>
+          <button class="btn small ghost" id="btn-voice-stop" type="button">Stop voice</button>
+        </div>
+        <p class="audio-status" id="device-voice-status">Device voices speak in your browser for preview only — browsers cannot record them into the exported file. Use AI Voice above (or upload / record) for voice inside the export.</p>
+      </div>
+
+      <!-- Watermark / Logo -->
+      <div class="tool-box" id="watermark-box">
+        <h3><span class="step">&#10022;</span> Watermark / Logo</h3>
+        <p class="hint">Drawn on every frame — visible in the preview and inside the exported video.</p>
+        <div class="btn-row">
+          <label class="btn small file-btn" for="logo-file">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
+            Upload logo
+          </label>
+          <input class="hidden" type="file" id="logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml,.png,.jpg,.jpeg,.webp,.svg">
+          <button class="btn small ghost" id="btn-watermark-remove" type="button">Remove watermark</button>
+        </div>
+        <div class="logo-preview" id="logo-preview">
+          <img id="logo-thumb" alt="Uploaded logo preview">
+          <div class="meta"><b id="logo-name">Logo</b><span id="logo-meta"></span></div>
+        </div>
+        <div class="field" style="margin-top:14px">
+          <label for="watermark-text">Text watermark (optional)</label>
+          <input type="text" id="watermark-text" placeholder="e.g. © My Channel" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="watermark-position">Position</label>
+          <select id="watermark-position">
+            <option value="top-left">Top left</option>
+            <option value="top-right">Top right</option>
+            <option value="bottom-left">Bottom left</option>
+            <option value="bottom-right" selected>Bottom right</option>
+            <option value="center">Center</option>
+          </select>
+        </div>
+        <div class="vol-row">
+          <label for="watermark-size">Size</label>
+          <input type="range" id="watermark-size" min="8" max="45" step="1" value="20" aria-label="Watermark size">
+          <span class="vol-val" id="wm-size-val">20%</span>
+        </div>
+        <div class="vol-row">
+          <label for="watermark-opacity">Opacity</label>
+          <input type="range" id="watermark-opacity" min="10" max="100" step="1" value="85" aria-label="Watermark opacity">
+          <span class="vol-val" id="wm-opacity-val">85%</span>
+        </div>
+        <p class="audio-status" id="watermark-status">No watermark — upload a logo (PNG / JPG / WebP / SVG) or add text.</p>
+      </div>
+
       <div class="export-box">
+        <div class="quality-row">
+          <span class="lbl">Export quality</span>
+          <div class="capsule wrap" role="group" aria-label="Export quality">
+            <button type="button" data-quality="high" aria-pressed="true">HD 1080p 30fps</button>
+            <button type="button" data-quality="ultra" aria-pressed="false">HD 1080p 60fps</button>
+          </div>
+          <p class="export-note" id="quality-note"></p>
+        </div>
         <button class="btn warm" id="btn-export" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>
           <span id="export-label">Export Video (no audio)</span>
@@ -582,7 +719,9 @@ var FIELDS = [
 /* ============================== state ============================== */
 var state = {
   title:"", skillText:"", skill:{}, story:"", scenes:[],
-  ratio:"9:16", subtitles:true, motion:true, preset:60,
+  ratio:"9:16", subtitles:true, motion:true, preset:60, quality:"high",
+  watermark:{text:"",position:"bottom-right",size:20,opacity:0.85},
+  voice:{uri:"",rate:1,pitch:1,aiVoice:"nova",aiModel:"gpt-4o-mini-tts"},
   playing:false, playhead:0, lastTick:0, exporting:false, exportCancel:false
 };
 var uid = 1;
@@ -821,17 +960,29 @@ function updateTotals(){
   ["btn-export","btn-copy-main","btn-copy-all","btn-download-prompts"].forEach(function(id){
     $(id).disabled=under||!n||state.exporting;
   });
+  /* preview controls stay inactive until scenes exist */
+  $("btn-play").disabled=!n||state.exporting;
+  $("btn-restart").disabled=!n||state.exporting;
+  $("scrub").disabled=!n;
+  if(!n){
+    if(state.playing&&!state.exporting)setPlaying(false);
+    state.playhead=0;
+    $("time-now").textContent="0:00";
+    $("now-scene").dataset.label="";
+    $("now-scene").textContent="Generate scenes to start the preview.";
+  }
   var scrub=$("scrub"); if(scrub){scrub.max=total||60; if(!scrubbing) scrub.value=Math.min(state.playhead,total||0);}
   var mk=$("scene-markers");
   if(mk&&total>0){var acc=0;mk.innerHTML=state.scenes.slice(0,-1).map(function(sc){acc+=sc.duration;
     return '<i style="left:'+(acc/total*100)+'%"></i>';}).join("");}
   else if(mk) mk.innerHTML="";
   var hasAudio=!!audio.buffer;
-  $("export-label").textContent=hasAudio?"Export Video with Audio (.webm)":"Export Video (no audio)";
+  var q=QUALITY[state.quality]||QUALITY.high;
+  $("export-label").textContent=(hasAudio?"Export Video with Audio":"Export Video (no audio)")+" · "+q.label+" (.webm)";
   $("audio-badge").textContent=hasAudio?("Audio · "+fmt(audio.duration)):"No audio";
-  $("export-note").textContent = "Real-time recording — a "+(total?fmt(total):"1:00")+" video takes about "+(total?fmt(total):"1:00")+" to export. "
-    +(hasAudio?"Audio is mixed into the same WebM file (looped/trimmed to length, faded out at the end).":"No audio added, so the export will be silent.")
-    +" Keep this tab visible.";
+  $("export-note").textContent = "Real-time recording — a "+(total?fmt(total):"1:00")+" video takes about "+(total?fmt(total):"1:00")+" to export at "+q.label+". "
+    +(hasAudio?"Audio is mixed into the same WebM file (looped/trimmed to length, faded out at the end).":"No audio added, so the export will be silent — generate AI narration or add audio above.")
+    +" Keep this tab visible. This tool renders high-quality animated video in your browser; true AI-generated motion video needs the Flow / Veo prompts below or an external AI video service.";
   document.querySelectorAll("[data-preset]").forEach(function(b){
     b.setAttribute("aria-pressed", String(+b.dataset.preset===state.preset && Math.abs(total-state.preset)<0.6));
   });
@@ -925,10 +1076,35 @@ function safeName(s){return (s||"story-video").toLowerCase().replace(/[^a-z0-9]+
 
 /* ============================== canvas preview ============================== */
 var canvas=$("preview"), ctx=canvas.getContext("2d");
-var SIZES={"9:16":[540,960],"16:9":[960,540],"1:1":[720,720]};
+/* HD only — export canvas is always 1080-class; preview display scales to fit. */
+var QUALITY={
+  high:{label:"HD 1080p 30fps",fps:30,bitrate:16000000,
+    sizes:{"9:16":[1080,1920],"16:9":[1920,1080],"1:1":[1080,1080]},
+    note:"Full HD 1080p at 30fps · 16 Mbps VP9 video, 192 kbps audio. Recommended quality."},
+  ultra:{label:"HD 1080p 60fps",fps:60,bitrate:24000000,
+    sizes:{"9:16":[1080,1920],"16:9":[1920,1080],"1:1":[1080,1080]},
+    note:"Full HD 1080p at 60fps · 24 Mbps VP9 video, 192 kbps audio. Smoothest motion, but export is real-time, the file is large, and results depend on your device."}
+};
+var SIZES=QUALITY.high.sizes;
+function applyCanvasSize(){
+  var s=QUALITY[state.quality].sizes[state.ratio];
+  canvas.width=s[0]; canvas.height=s[1];
+}
+function setQuality(q,quiet){
+  if(!QUALITY[q]) q="high";
+  state.quality=q; applyCanvasSize();
+  document.querySelectorAll("[data-quality]").forEach(function(b){
+    b.setAttribute("aria-pressed",String(b.dataset.quality===q));});
+  var s=QUALITY[q].sizes[state.ratio];
+  $("quality-note").textContent=QUALITY[q].note+" Export resolution "+s[0]+"×"+s[1]+" for "+state.ratio+" (preview scales to fit your screen; export stays HD).";
+  if($("res-badge"))$("res-badge").textContent="HD "+s[0]+"×"+s[1]+" · "+QUALITY[q].fps+"fps";
+  updateTotals(); saveDraft();
+  if(!quiet) toast("Export quality: "+QUALITY[q].label+" ("+s[0]+"×"+s[1]+").");
+}
 function setRatio(ratio,quiet){
   state.ratio=ratio;
-  var s=SIZES[ratio]; canvas.width=s[0]; canvas.height=s[1];
+  applyCanvasSize();
+  if($("quality-note")) setQuality(state.quality,true);
   $("stage").classList.toggle("wide",ratio!=="9:16");
   document.querySelectorAll("[data-ratio]").forEach(function(b){
     b.setAttribute("aria-pressed",String(b.dataset.ratio===ratio));});
@@ -970,28 +1146,41 @@ function roundRect(x,y,w,h,r){
 }
 /* Subtle fluid mesh + faint grid — same backdrop in preview and exported WebM.
    Pale, low-opacity, slow drift; drawn every frame so export matches preview. */
+var backdropCache={canvas:document.createElement("canvas"),key:""};
 function drawFluidBackdrop(W,H,pal){
-  var base=ctx.createLinearGradient(0,0,W,H);
-  base.addColorStop(0,pal.paper);base.addColorStop(0.55,"#f3efe4");base.addColorStop(1,"#eef2ee");
-  ctx.fillStyle=base;ctx.fillRect(0,0,W,H);
-  var t=performance.now()/1000, R=Math.max(W,H)*0.62;
-  var blobs=[
-    [0.18+0.07*Math.sin(t*0.11),      0.14+0.06*Math.cos(t*0.09),      "rgba(124,196,232,0.30)"],
-    [0.86+0.06*Math.cos(t*0.08+1.7),  0.20+0.07*Math.sin(t*0.10+0.6),  "rgba(242,165,107,0.26)"],
-    [0.74+0.07*Math.sin(t*0.07+3.1),  0.88+0.05*Math.cos(t*0.09+2.2),  "rgba(127,214,164,0.20)"],
-    [0.12+0.05*Math.cos(t*0.09+4.4),  0.84+0.06*Math.sin(t*0.08+1.2),  "rgba(90,140,220,0.20)"]
-  ];
-  blobs.forEach(function(b){
-    var g=ctx.createRadialGradient(b[0]*W,b[1]*H,0,b[0]*W,b[1]*H,R);
-    g.addColorStop(0,b[2]);g.addColorStop(1,"rgba(255,255,255,0)");
-    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  });
-  /* faint grid */
-  var step=Math.max(36,Math.round(Math.min(W,H)/12));
-  ctx.strokeStyle="rgba(29,36,51,0.055)";ctx.lineWidth=1;ctx.beginPath();
-  for(var gx=step;gx<W;gx+=step){ctx.moveTo(gx+0.5,0);ctx.lineTo(gx+0.5,H);}
-  for(var gy=step;gy<H;gy+=step){ctx.moveTo(0,gy+0.5);ctx.lineTo(W,gy+0.5);}
-  ctx.stroke();
+  /* Rendered at half resolution and refreshed ~8×/s so 1080p60 export stays smooth;
+     slow fluid drift + gentle parallax from the playhead. */
+  var scale=0.5,bw=Math.max(2,Math.ceil(W*scale)),bh=Math.max(2,Math.ceil(H*scale));
+  var key=[bw,bh,pal.paper,Math.floor(performance.now()/120),Math.floor(state.playhead*2)].join("|");
+  if(key!==backdropCache.key){
+    backdropCache.key=key;
+    var bc=backdropCache.canvas; bc.width=bw; bc.height=bh;
+    var b=bc.getContext("2d");
+    var base=b.createLinearGradient(0,0,bw,bh);
+    base.addColorStop(0,pal.paper);base.addColorStop(0.55,"#f3efe4");base.addColorStop(1,"#eef2ee");
+    b.fillStyle=base;b.fillRect(0,0,bw,bh);
+    var t=performance.now()/1000, R=Math.max(bw,bh)*0.62;
+    var par=state.motion?Math.sin(state.playhead*0.22)*0.018:0;
+    var blobs=[
+      [0.18+par+0.07*Math.sin(t*0.11),      0.14+0.06*Math.cos(t*0.09),      "rgba(124,196,232,0.30)"],
+      [0.86-par+0.06*Math.cos(t*0.08+1.7),  0.20+0.07*Math.sin(t*0.10+0.6),  "rgba(242,165,107,0.26)"],
+      [0.74+par+0.07*Math.sin(t*0.07+3.1),  0.88+0.05*Math.cos(t*0.09+2.2),  "rgba(127,214,164,0.20)"],
+      [0.12-par+0.05*Math.cos(t*0.09+4.4),  0.84+0.06*Math.sin(t*0.08+1.2),  "rgba(90,140,220,0.20)"]
+    ];
+    blobs.forEach(function(bl){
+      var g=b.createRadialGradient(bl[0]*bw,bl[1]*bh,0,bl[0]*bw,bl[1]*bh,R);
+      g.addColorStop(0,bl[2]);g.addColorStop(1,"rgba(255,255,255,0)");
+      b.fillStyle=g;b.fillRect(0,0,bw,bh);
+    });
+    /* faint grid with slow parallax drift */
+    var step=Math.max(18,Math.round(Math.min(bw,bh)/12));
+    var off=state.motion?((state.playhead*7*scale)%step):0;
+    b.strokeStyle="rgba(29,36,51,0.055)";b.lineWidth=1;b.beginPath();
+    for(var gx=step-off;gx<bw;gx+=step){b.moveTo(gx+0.5,0);b.lineTo(gx+0.5,bh);}
+    for(var gy=step;gy<bh;gy+=step){b.moveTo(0,gy+0.5);b.lineTo(bw,gy+0.5);}
+    b.stroke();
+  }
+  ctx.drawImage(backdropCache.canvas,0,0,W,H);
 }
 function drawFrame(){
   var W=canvas.width,H=canvas.height,pal=palette();
@@ -1001,14 +1190,21 @@ function drawFrame(){
   drawFluidBackdrop(W,H,pal);
 
   if(!info){
+    /* blank stage: subtle grid/fluid + ratio frame + placeholder only */
+    var ou0=Math.min(W,H)/540;
+    ctx.strokeStyle=pal.ink;ctx.lineWidth=5*ou0;ctx.globalAlpha=.5;
+    roundRect(12*ou0,12*ou0,W-24*ou0,H-24*ou0,22*ou0);ctx.stroke();ctx.globalAlpha=1;
     ctx.fillStyle=pal.ink;ctx.textAlign="center";
-    ctx.font="700 "+Math.round(W*0.062)+"px ui-rounded, system-ui, sans-serif";
-    ctx.fillText("Your story video",W/2,H*0.44);
-    ctx.font="500 "+Math.round(W*0.04)+"px system-ui, sans-serif";
+    ctx.font="700 "+Math.round(Math.min(W,H)*0.058)+"px ui-rounded, system-ui, sans-serif";
+    var headLines=wrapText("Your video preview will appear here",W*0.8);
+    headLines.forEach(function(line,li){ctx.fillText(line,W/2,H*0.45+li*Math.min(W,H)*0.075);});
+    ctx.font="500 "+Math.round(Math.min(W,H)*0.04)+"px system-ui, sans-serif";
     ctx.globalAlpha=.65;
-    ctx.fillText("Add a Skill File and a Story Line,",W/2,H*0.50);
-    ctx.fillText("then press Generate Scenes.",W/2,H*0.555);
-    ctx.globalAlpha=1;ctx.restore();return;
+    var subY=H*0.45+headLines.length*Math.min(W,H)*0.075+Math.min(W,H)*0.03;
+    wrapText("Add a Skill File and Story Line, then tap Generate Scenes.",W*0.78)
+      .forEach(function(line,li){ctx.fillText(line,W/2,subY+li*Math.min(W,H)*0.058);});
+    ctx.globalAlpha=1;ctx.restore();
+    drawWatermark(W,H);return;
   }
   var sc=info.scene, idx=info.index, p=sc.duration?info.local/sc.duration:0;
   var text=(sc.narration+" "+sc.visual).toLowerCase();
@@ -1017,8 +1213,10 @@ function drawFrame(){
   var home=/home|house|door|village|bakery|window|room/.test(text);
   var love=/wish|heart|love|dream|hope|magic|sparkle|gold|sunrise/.test(text);
 
-  /* zoom + pan */
-  var zoom=state.motion?1+0.09*p:1, panX=state.motion?(idx%2?1:-1)*(p-0.5)*W*0.035:0, panY=state.motion?(0.5-p)*H*0.018:0;
+  /* zoom + pan, with an eased scale-in transition at each scene start */
+  var trans=clamp(info.local/0.65,0,1), ease=1-Math.pow(1-trans,3);
+  var zoom=(state.motion?1+0.09*p:1)*(state.motion?0.955+0.045*ease:1);
+  var panX=state.motion?(idx%2?1:-1)*(p-0.5)*W*0.035:0, panY=state.motion?(0.5-p)*H*0.018:0;
   ctx.translate(W/2+panX,H/2+panY);ctx.scale(zoom,zoom);ctx.translate(-W/2,-H/2);
   if(night){ctx.fillStyle="rgba(29,36,51,.16)";ctx.fillRect(-W*0.1,-H*0.1,W*1.2,H*1.2);}
 
@@ -1098,6 +1296,22 @@ function drawFrame(){
     ctx.fillStyle=pal.accent;ctx.fill();ctx.stroke();
   }
 
+  /* animated doodle stroke — a dashed sketch trail that draws itself across the scene */
+  if(state.motion){
+    var trailP=clamp(p*1.35,0,1);
+    ctx.save();
+    ctx.strokeStyle=pal.accent;ctx.lineWidth=4.5*u;ctx.globalAlpha=.8;
+    ctx.setLineDash([14*u,11*u]);ctx.lineDashOffset=-state.playhead*46*u;
+    ctx.beginPath();
+    var tSteps=36;
+    for(var ti=0;ti<=tSteps*trailP;ti++){
+      var tt=ti/tSteps;
+      var tx=W*(0.06+0.88*tt), ty=H*0.815-Math.sin(tt*Math.PI*2.2+idx)*H*0.028;
+      if(ti===0)ctx.moveTo(tx,ty);else ctx.lineTo(tx,ty);
+    }
+    ctx.stroke();ctx.restore();
+  }
+
   /* main doodle character walking */
   var walk=Math.sin(state.playhead*5.2);
   var cx2=W*(0.34+0.32*p), cy2=H*0.735+Math.abs(Math.cos(state.playhead*5.2))*-6*u, s2=u;
@@ -1132,9 +1346,9 @@ function drawFrame(){
   }
   ctx.restore();
 
-  /* fade in/out (scene art only — title and subtitles stay readable) */
-  var fade=Math.min(1,info.local/0.45,(sc.duration-info.local)/0.45);
-  if(fade<1){ctx.fillStyle=pal.paper;ctx.globalAlpha=(1-clamp(fade,0,1))*0.55;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;}
+  /* crossfade in/out (scene art only — title and subtitles stay readable) */
+  var fade=Math.min(1,info.local/0.65,(sc.duration-info.local)/0.55);
+  if(fade<1){ctx.fillStyle=pal.paper;ctx.globalAlpha=(1-clamp(fade,0,1))*0.72;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;}
 
   var ou=Math.min(W,H)/540; /* overlay unit — keeps title/subtitles proportionate in 16:9 */
   /* frame border */
@@ -1156,16 +1370,37 @@ function drawFrame(){
   ctx.fillStyle=pal.accent;roundRect(W-tagW-26*ou,26*ou,tagW,42*ou,21*ou);ctx.fill();
   ctx.fillStyle="#FFF";ctx.textAlign="center";ctx.fillText(tag,W-tagW/2-26*ou,55*ou);
 
-  /* subtitles */
+  /* subtitles — word-by-word highlight follows the narration timing */
   if(state.subtitles&&sc.narration.trim()){
     ctx.font="700 "+Math.round((state.ratio==="16:9"?30:32)*ou)+"px ui-rounded, system-ui, sans-serif";
-    var lines=wrapText(sc.narration.trim(),W-120*ou);
-    var lh=42*ou, boxH=lines.length*lh+30*ou, boxY=H-boxH-40*ou;
+    var words=sc.narration.trim().split(/\s+/);
+    var maxLineW=W-120*ou, wordLines=[], curLine=[];
+    words.forEach(function(wd){
+      var test=curLine.concat([wd]).join(" ");
+      if(ctx.measureText(test).width>maxLineW&&curLine.length){wordLines.push(curLine);curLine=[wd];}
+      else curLine.push(wd);
+    });
+    if(curLine.length)wordLines.push(curLine);
+    wordLines=wordLines.slice(0,4);
+    var shownWords=wordLines.reduce(function(s,l){return s+l.length;},0);
+    var activeWord=clamp(Math.floor(p*shownWords),0,Math.max(0,shownWords-1));
+    var lh=42*ou, boxH=wordLines.length*lh+30*ou, boxY=H-boxH-40*ou;
     ctx.fillStyle="rgba(18,22,34,.88)";
     roundRect(34*ou,boxY,W-68*ou,boxH,24*ou);ctx.fill();
-    ctx.fillStyle="#FFF";ctx.textAlign="center";
-    lines.forEach(function(line,li){ctx.fillText(line,W/2,boxY+44*ou+li*lh);});
+    ctx.textAlign="left";
+    var wi=0, spaceW=ctx.measureText(" ").width;
+    wordLines.forEach(function(line,li){
+      var lineW=ctx.measureText(line.join(" ")).width;
+      var lx=W/2-lineW/2, ly=boxY+44*ou+li*lh;
+      line.forEach(function(wd){
+        ctx.fillStyle=(wi===activeWord)?"#FFD166":"#FFF";
+        ctx.fillText(wd,lx,ly);
+        lx+=ctx.measureText(wd).width+spaceW; wi++;
+      });
+    });
+    ctx.textAlign="center";
   }
+  drawWatermark(W,H);
   /* progress line */
   ctx.fillStyle="rgba(29,36,51,.18)";ctx.fillRect(0,H-9*ou,W,9*ou);
   ctx.fillStyle=pal.accent;ctx.fillRect(0,H-9*ou,W*clamp(total?state.playhead/total:0,0,1),9*ou);
@@ -1198,7 +1433,7 @@ function setPlaying(on){
   if(on&&!state.scenes.length){toast("Generate scenes first, then press play.");return;}
   if(on&&state.playhead>=totalDuration()-0.01) state.playhead=0;
   state.playing=on; state.lastTick=0;
-  if(on) startPreviewAudio(); else stopPreviewAudio();
+  if(on) startPreviewAudio(); else {stopPreviewAudio(); stopDeviceVoice(false);}
   $("play-icon").innerHTML=on?'<path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/>':'<path d="M8 5.5v13l11-6.5z"/>';
   $("btn-play").setAttribute("aria-label",on?"Pause preview":"Play preview");
 }
@@ -1265,7 +1500,7 @@ function refreshAudioUI(){
   $("audio-info").classList.toggle("show",has);
   if(has){
     $("audio-name").textContent=audio.name;
-    $("audio-meta").textContent=(audio.source==="record"?"Recorded voice":"Uploaded audio")
+    $("audio-meta").textContent=(audio.source==="record"?"Recorded voice":audio.source==="ai"?"AI generated narration":"Uploaded audio")
       +" · "+fmt(audio.duration)+" · "
       +(audio.loop?"loops if shorter than the video":"plays once")
       +", trimmed/faded at the video end";
@@ -1360,6 +1595,319 @@ $("btn-record").addEventListener("click",function(){
   });
 });
 
+/* ============================== watermark / logo ============================== */
+var watermarkImg=null, watermarkReady=false, watermarkDataUrl="", watermarkName="";
+function drawWatermark(W,H){
+  var wm=state.watermark;
+  var hasImg=watermarkReady&&watermarkImg, hasText=!!(wm.text&&wm.text.trim());
+  if(!hasImg&&!hasText) return;
+  var margin=Math.min(W,H)*0.045;
+  var logoW=hasImg?W*wm.size/100:0;
+  var logoH=hasImg?logoW*(watermarkImg.naturalHeight/Math.max(1,watermarkImg.naturalWidth)):0;
+  var fontPx=Math.max(14,Math.min(W,H)*(wm.size/100)*0.30);
+  ctx.save();
+  ctx.globalAlpha=clamp(wm.opacity,0.05,1);
+  ctx.font="700 "+Math.round(fontPx)+"px ui-rounded, system-ui, sans-serif";
+  var textW=hasText?ctx.measureText(wm.text.trim()).width:0;
+  var blockW=Math.max(logoW,textW);
+  var blockH=logoH+(hasText?fontPx*1.25:0)+(hasImg&&hasText?fontPx*0.35:0);
+  var x,y;
+  if(wm.position==="top-left"){x=margin;y=margin;}
+  else if(wm.position==="top-right"){x=W-margin-blockW;y=margin;}
+  else if(wm.position==="bottom-left"){x=margin;y=H-margin-blockH;}
+  else if(wm.position==="center"){x=(W-blockW)/2;y=(H-blockH)/2;}
+  else{x=W-margin-blockW;y=H-margin-blockH;}
+  if(hasImg){
+    ctx.shadowColor="rgba(0,0,0,.25)";ctx.shadowBlur=fontPx*0.25;ctx.shadowOffsetY=2;
+    ctx.drawImage(watermarkImg,x+(blockW-logoW)/2,y,logoW,logoH);
+    ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  }
+  if(hasText){
+    var ty=y+logoH+(hasImg?fontPx*0.35:0)+fontPx;
+    ctx.textAlign="center";
+    ctx.lineWidth=Math.max(2,fontPx*0.16);ctx.strokeStyle="rgba(18,22,34,.75)";
+    ctx.strokeText(wm.text.trim(),x+blockW/2,ty);
+    ctx.fillStyle="#FFFFFF";
+    ctx.fillText(wm.text.trim(),x+blockW/2,ty);
+  }
+  ctx.restore();
+}
+function refreshWatermarkUI(){
+  var wm=state.watermark;
+  $("watermark-text").value=wm.text||"";
+  $("watermark-position").value=wm.position;
+  $("watermark-size").value=wm.size;
+  $("wm-size-val").textContent=wm.size+"%";
+  $("watermark-opacity").value=Math.round(wm.opacity*100);
+  $("wm-opacity-val").textContent=Math.round(wm.opacity*100)+"%";
+  var hasImg=watermarkReady&&watermarkImg;
+  $("logo-preview").classList.toggle("show",!!hasImg);
+  if(hasImg){
+    $("logo-thumb").src=watermarkDataUrl;
+    $("logo-name").textContent=watermarkName||"Logo";
+    $("logo-meta").textContent=watermarkImg.naturalWidth+"×"+watermarkImg.naturalHeight
+      +(watermarkDataUrl.length<900000?" · saved in this browser":" · kept for this session only (large file)");
+  }
+  $("watermark-status").textContent=(hasImg||wm.text.trim())
+    ? "Watermark on — "+(hasImg?"logo":"")+(hasImg&&wm.text.trim()?" + ":"")+(wm.text.trim()?"text":"")
+      +" at "+wm.position.replace("-"," ")+", "+wm.size+"% size, "+Math.round(wm.opacity*100)+"% opacity. It appears in preview and export."
+    : "No watermark — upload a logo (PNG / JPG / WebP / SVG) or add text.";
+}
+function loadWatermarkImage(dataUrl,name,quiet){
+  var img=new Image();
+  img.onload=function(){
+    watermarkImg=img;watermarkReady=true;watermarkDataUrl=dataUrl;watermarkName=name||"Logo";
+    refreshWatermarkUI();saveDraft();
+    if(!quiet)toast("Logo added — it will appear in the preview and exported video.");
+  };
+  img.onerror=function(){toast("Could not load that logo image. Try PNG, JPG, WebP or SVG.");};
+  img.src=dataUrl;
+}
+$("logo-file").addEventListener("change",function(e){
+  var file=e.target.files[0];e.target.value="";if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){loadWatermarkImage(String(reader.result),file.name);};
+  reader.onerror=function(){toast("Could not read that logo file.");};
+  reader.readAsDataURL(file);
+});
+$("watermark-text").addEventListener("input",function(e){
+  state.watermark.text=e.target.value;refreshWatermarkUI();saveDraft();});
+$("watermark-position").addEventListener("change",function(e){
+  state.watermark.position=e.target.value;refreshWatermarkUI();saveDraft();});
+$("watermark-size").addEventListener("input",function(e){
+  state.watermark.size=clamp(parseFloat(e.target.value)||20,8,45);
+  $("wm-size-val").textContent=state.watermark.size+"%";refreshWatermarkUI();saveDraft();});
+$("watermark-opacity").addEventListener("input",function(e){
+  state.watermark.opacity=clamp((parseFloat(e.target.value)||85)/100,0.1,1);
+  $("wm-opacity-val").textContent=Math.round(state.watermark.opacity*100)+"%";refreshWatermarkUI();saveDraft();});
+$("btn-watermark-remove").addEventListener("click",function(){
+  watermarkImg=null;watermarkReady=false;watermarkDataUrl="";watermarkName="";
+  state.watermark.text="";refreshWatermarkUI();saveDraft();
+  toast("Watermark removed.");
+});
+document.querySelectorAll("[data-quality]").forEach(function(b){
+  b.addEventListener("click",function(){setQuality(b.dataset.quality);});
+});
+
+/* ============================== voice studio ============================== */
+/* Device voices: speechSynthesis — preview only, browsers cannot record them.
+   AI voice: OpenAI TTS with the user's own key — generated MP3 becomes the
+   normal audio track, so preview syncs and export includes the voice. */
+var LS_AI_KEY="storyVideoTool.openaiKey.v1";
+var deviceVoices=[], narrationTimers=[];
+function populateDeviceVoices(){
+  var sel=$("device-voice");
+  if(!("speechSynthesis" in window)){
+    sel.innerHTML='<option value="">Speech is not supported in this browser</option>';
+    $("device-voice-status").textContent="Device voices are not supported in this browser. Use AI Voice above, or upload / record audio.";
+    return;
+  }
+  deviceVoices=window.speechSynthesis.getVoices()||[];
+  if(!deviceVoices.length){
+    sel.innerHTML='<option value="">No device voices found on this device</option>';
+    $("device-voice-status").textContent="No device voices found — some browsers load them after a moment. AI Voice above still works for export narration.";
+    return;
+  }
+  var sorted=deviceVoices.slice().sort(function(a,b){
+    var ae=/^en/i.test(a.lang)?0:1, be=/^en/i.test(b.lang)?0:1;
+    return ae-be||a.name.localeCompare(b.name);});
+  sel.innerHTML=sorted.map(function(v){
+    return '<option value="'+esc(v.voiceURI)+'">'+esc(v.name)+" ("+esc(v.lang)+")"+(v.default?" · default":"")+"</option>";
+  }).join("");
+  if(state.voice.uri&&sorted.some(function(v){return v.voiceURI===state.voice.uri;}))
+    sel.value=state.voice.uri;
+  else{
+    var def=sorted.filter(function(v){return v.default;})[0]||sorted[0];
+    sel.value=def.voiceURI; state.voice.uri=def.voiceURI;
+  }
+  $("device-voice-status").textContent=deviceVoices.length+" device voice"+(deviceVoices.length===1?"":"s")
+    +" available for preview. Device voice cannot be recorded into the export — use AI Voice for voice inside the file.";
+}
+function selectedDeviceVoice(){
+  return deviceVoices.filter(function(v){return v.voiceURI===state.voice.uri;})[0]||null;
+}
+function speakText(text){
+  if(!("speechSynthesis" in window)||!text.trim())return false;
+  var u=new SpeechSynthesisUtterance(text.trim());
+  var v=selectedDeviceVoice();
+  if(v){u.voice=v;u.lang=v.lang;}
+  u.rate=state.voice.rate;u.pitch=state.voice.pitch;
+  window.speechSynthesis.speak(u);
+  return true;
+}
+function stopDeviceVoice(pausePreview){
+  narrationTimers.forEach(clearTimeout);narrationTimers=[];
+  if("speechSynthesis" in window)window.speechSynthesis.cancel();
+  if(pausePreview&&state.playing&&!state.exporting)setPlaying(false);
+}
+$("device-voice").addEventListener("change",function(e){
+  state.voice.uri=e.target.value;saveDraft();});
+$("voice-rate").addEventListener("input",function(e){
+  state.voice.rate=clamp(parseFloat(e.target.value)||1,0.5,1.5);
+  $("rate-val").textContent=state.voice.rate.toFixed(2)+"×";saveDraft();});
+$("voice-pitch").addEventListener("input",function(e){
+  state.voice.pitch=clamp(parseFloat(e.target.value)||1,0.5,1.5);
+  $("pitch-val").textContent=state.voice.pitch.toFixed(2);saveDraft();});
+$("btn-voice-preview").addEventListener("click",function(){
+  var text=state.scenes.length?state.scenes[0].narration
+    :($("story-text").value.trim().slice(0,220)||"Hello! This is a preview of your selected voice.");
+  stopDeviceVoice(false);
+  if(speakText(text))toast("Previewing device voice (preview only — not in the export).");
+  else toast("No device voice available in this browser.");
+});
+$("btn-voice-play").addEventListener("click",function(){
+  if(!state.scenes.length){toast("Generate scenes first, then play the narration.");return;}
+  if(!("speechSynthesis" in window)){toast("Device voices are not supported in this browser.");return;}
+  stopDeviceVoice(false);
+  state.playhead=0;$("now-scene").dataset.label="";
+  setPlaying(true);stopPreviewAudio(); /* device voice replaces the audio track for this preview */
+  state.scenes.forEach(function(sc,i){
+    var timer=setTimeout(function(){
+      if("speechSynthesis" in window)window.speechSynthesis.cancel();
+      speakText(sc.narration);
+    },sceneStart(i)*1000);
+    narrationTimers.push(timer);
+  });
+  toast("Playing device-voice narration with the preview (preview only).");
+});
+$("btn-voice-stop").addEventListener("click",function(){
+  stopDeviceVoice(true);toast("Voice stopped.");
+});
+if("speechSynthesis" in window){
+  populateDeviceVoices();
+  window.speechSynthesis.onvoiceschanged=populateDeviceVoices;
+  setTimeout(populateDeviceVoices,600);
+}
+/* --- AI voice (OpenAI TTS, user's own key) --- */
+function syncAiKeyUI(){
+  var key="";
+  try{key=localStorage.getItem(LS_AI_KEY)||"";}catch(e){}
+  $("ai-key").value=key;
+  if(key)$("ai-status").textContent="API key saved in this browser only. Pick a voice and press Generate Narration.";
+}
+$("ai-key").addEventListener("input",function(e){
+  var key=e.target.value.trim();
+  try{if(key)localStorage.setItem(LS_AI_KEY,key);else localStorage.removeItem(LS_AI_KEY);}catch(err){}
+});
+$("btn-clear-key").addEventListener("click",function(){
+  $("ai-key").value="";
+  try{localStorage.removeItem(LS_AI_KEY);}catch(e){}
+  $("ai-status").textContent="API key cleared from this browser.";
+  toast("OpenAI API key cleared.");
+});
+$("ai-voice").addEventListener("change",function(e){state.voice.aiVoice=e.target.value;saveDraft();});
+$("ai-model").addEventListener("change",function(e){state.voice.aiModel=e.target.value;saveDraft();});
+function narrationText(){
+  if(state.scenes.length)
+    return state.scenes.map(function(sc){return sc.narration.trim();}).filter(Boolean).join("\n\n");
+  return $("story-text").value.trim();
+}
+function chunkNarration(text,maxLen){
+  var chunks=[],buf="";
+  text.split(/\n\s*\n/).forEach(function(part){
+    part=part.trim();if(!part)return;
+    if(part.length>maxLen){
+      (part.match(/[^.!?…]+[.!?…]+["')\]]*\s*|[^.!?…]+$/g)||[part]).forEach(function(s){
+        s=s.trim();if(!s)return;
+        if((buf+" "+s).trim().length>maxLen&&buf){chunks.push(buf.trim());buf=s;}
+        else buf=(buf+" "+s).trim();
+      });
+    }else if((buf+"\n\n"+part).length>maxLen&&buf){chunks.push(buf.trim());buf=part;}
+    else buf=buf?buf+"\n\n"+part:part;
+  });
+  if(buf.trim())chunks.push(buf.trim());
+  return chunks;
+}
+function concatBuffers(buffers){
+  var ctxA=audioContext();
+  var channels=Math.max.apply(null,buffers.map(function(b){return b.numberOfChannels;}));
+  var length=buffers.reduce(function(s,b){return s+b.length;},0);
+  var out=ctxA.createBuffer(channels,length,buffers[0].sampleRate);
+  for(var ch=0;ch<channels;ch++){
+    var data=out.getChannelData(ch),offset=0;
+    buffers.forEach(function(b){
+      data.set(b.getChannelData(Math.min(ch,b.numberOfChannels-1)),offset);
+      offset+=b.length;
+    });
+  }
+  return out;
+}
+function decodeBuffer(arrayBuffer){
+  return new Promise(function(resolve,reject){
+    var ctxA=audioContext();
+    if(!ctxA){reject(new Error("Audio is not supported in this browser."));return;}
+    ctxA.decodeAudioData(arrayBuffer,resolve,function(){reject(new Error("Could not decode the generated audio."));});
+  });
+}
+var aiGenerating=false;
+$("btn-ai-generate").addEventListener("click",function(){
+  if(aiGenerating)return;
+  var key=$("ai-key").value.trim();
+  var text=narrationText();
+  if(!key){
+    $("ai-status").textContent="Add your OpenAI API key first — or upload / record audio above instead. Your key stays in this browser only.";
+    $("ai-key").focus();toast("Add your OpenAI API key to generate narration.");return;
+  }
+  if(!text){toast("Add a story line and generate scenes first.");return;}
+  var voice=$("ai-voice").value, model=$("ai-model").value;
+  var chunks=chunkNarration(text,3000);
+  aiGenerating=true;
+  var btn=$("btn-ai-generate");btn.disabled=true;btn.textContent="Generating…";
+  var buffers=[], firstBlob=null;
+  function finish(ok,message){
+    aiGenerating=false;btn.disabled=false;btn.textContent="Generate Narration";
+    if(message)$("ai-status").textContent=message;
+    if(!ok)toast("AI narration failed — see the Voice Studio message. Upload / record still works.");
+  }
+  function requestChunk(i){
+    if(i>=chunks.length){
+      var buffer=buffers.length===1?buffers[0]:concatBuffers(buffers);
+      audio.loop=false;$("toggle-loop").checked=false;
+      if(audio.recordedUrl)URL.revokeObjectURL(audio.recordedUrl);
+      audio.recordedUrl=firstBlob?URL.createObjectURL(firstBlob):"";
+      setAudioBuffer(buffer,"AI narration · "+voice+" · "+model,"ai");
+      var total=totalDuration();
+      finish(true,"AI narration ready: "+fmt(buffer.duration)+" of "+voice+" voice ("+model+"). "
+        +(total&&buffer.duration<total?"It is shorter than the "+fmt(total)+" video — turn on Loop if you want it to repeat, or lengthen the story."
+          :total&&buffer.duration>total?"It is longer than the "+fmt(total)+" video and will be trimmed/faded at the end — or raise the total length preset."
+          :"Press Play to hear it in sync, then export — the voice is included in the file."));
+      return;
+    }
+    $("ai-status").textContent="Generating narration with "+voice+" ("+model+")"
+      +(chunks.length>1?" — part "+(i+1)+" of "+chunks.length:"")+"…";
+    var body={model:model,voice:voice,input:chunks[i],response_format:"mp3"};
+    if(model==="gpt-4o-mini-tts"&&state.skill.voice)
+      body.instructions="Speak in this style: "+state.skill.voice;
+    fetch("https://api.openai.com/v1/audio/speech",{
+      method:"POST",
+      headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json"},
+      body:JSON.stringify(body)
+    }).then(function(res){
+      if(!res.ok){
+        return res.text().then(function(t){
+          var msg="OpenAI returned an error ("+res.status+").";
+          try{var j=JSON.parse(t);if(j.error&&j.error.message)msg=j.error.message;}catch(e){}
+          if(res.status===401)msg="Invalid API key. Check the key, or clear it and paste it again.";
+          if(res.status===429)msg="OpenAI rate limit or no credit on the key. Check your OpenAI billing, then try again.";
+          throw new Error(msg);
+        });
+      }
+      return res.blob();
+    }).then(function(blob){
+      if(i===0&&chunks.length===1)firstBlob=blob;
+      return blob.arrayBuffer();
+    }).then(decodeBuffer).then(function(buffer){
+      buffers.push(buffer);requestChunk(i+1);
+    }).catch(function(err){
+      var msg=(err&&err.message)?err.message:String(err);
+      if(/failed to fetch|network|cors/i.test(msg))
+        msg="Could not reach OpenAI from this browser (network or CORS). Check your connection and try again, or upload / record audio instead.";
+      finish(false,"AI narration failed: "+msg+" You can still upload audio or record your voice above.");
+    });
+  }
+  requestChunk(0);
+});
+
 /* ============================== export ============================== */
 $("btn-export").addEventListener("click",function(){
   var total=totalDuration();
@@ -1374,7 +1922,8 @@ $("btn-export").addEventListener("click",function(){
   var mime=mimes.filter(function(m){return !m||MediaRecorder.isTypeSupported(m);})[0];
 
   /* combine canvas video track + WebAudio track into one stream/file */
-  var videoStream=canvas.captureStream(30);
+  var q=QUALITY[state.quality]||QUALITY.high;
+  var videoStream=canvas.captureStream(q.fps);
   var tracks=videoStream.getVideoTracks().slice();
   var exportSource=null;
   if(hasAudio){
@@ -1396,7 +1945,7 @@ $("btn-export").addEventListener("click",function(){
   var stream=new MediaStream(tracks);
   window.__lastExportTracks=stream.getTracks().map(function(t){return t.kind;});
   var rec;
-  try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000,audioBitsPerSecond:160000}:undefined);}
+  try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:q.bitrate,audioBitsPerSecond:192000}:undefined);}
   catch(e){toast("Could not start recording in this browser.");return;}
   var chunks=[];
   rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
@@ -1416,14 +1965,14 @@ $("btn-export").addEventListener("click",function(){
     if(state.exportCancel){toast("Export cancelled.");return;}
     var blob=new Blob(chunks,{type:"video/webm"});
     download(safeName(state.title)+".webm",blob);
-    toast("Video exported"+(hasAudio?" with audio":" (silent)")+" — "+(blob.size/1048576).toFixed(1)+" MB WebM downloaded.");
+    toast("Video exported at "+q.label+(hasAudio?" with audio":" (silent)")+" — "+(blob.size/1048576).toFixed(1)+" MB WebM downloaded.");
   };
   rec.start(250);
   (function watch(){
     if(!state.exporting) return;
     var pct=clamp(state.playhead/total*100,0,100);
     $("export-bar").style.width=pct+"%";
-    $("export-status").textContent="Recording"+(hasAudio?" video + audio":" video (no audio)")+" in real time… "
+    $("export-status").textContent="Recording "+q.label+(hasAudio?" video + audio":" video (no audio)")+" in real time… "
       +fmt(state.playhead)+" / "+fmt(total)+" ("+Math.round(pct)+"%) — keep this tab visible.";
     if(state.exportCancel){try{rec.stop();}catch(e){}return;}
     if(state.playhead>=total-0.02||performance.now()-startedAt>(total+3)*1000){
@@ -1441,6 +1990,14 @@ function lsSet(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch
 function snapshot(){
   return {version:1,title:state.title,skillText:state.skillText,story:$("story-text").value,
     scenes:state.scenes,ratio:state.ratio,subtitles:state.subtitles,motion:state.motion,preset:state.preset,
+    quality:state.quality,
+    watermark:{text:state.watermark.text,position:state.watermark.position,
+      size:state.watermark.size,opacity:state.watermark.opacity,
+      logoDataUrl:(watermarkDataUrl&&watermarkDataUrl.length<900000)?watermarkDataUrl:"",
+      logoName:watermarkName},
+    voiceSettings:{uri:state.voice.uri,rate:state.voice.rate,pitch:state.voice.pitch,
+      aiVoice:state.voice.aiVoice,aiModel:state.voice.aiModel},
+    /* NOTE: the OpenAI API key is never included in snapshots, projects or exports. */
     audioSettings:{volume:audio.volume,muted:audio.muted,loop:audio.loop}};
 }
 function restore(data){
@@ -1466,9 +2023,37 @@ function restore(data){
     $("toggle-mute").checked=audio.muted;
     $("toggle-loop").checked=audio.loop;
   }
+  state.quality=QUALITY[data.quality]?data.quality:"high";
+  if(data.watermark){
+    state.watermark={
+      text:String(data.watermark.text||""),
+      position:["top-left","top-right","bottom-left","bottom-right","center"].indexOf(data.watermark.position)>-1
+        ?data.watermark.position:"bottom-right",
+      size:clamp(parseFloat(data.watermark.size)||20,8,45),
+      opacity:clamp(parseFloat(data.watermark.opacity)||0.85,0.1,1)};
+    if(data.watermark.logoDataUrl)
+      loadWatermarkImage(data.watermark.logoDataUrl,data.watermark.logoName||"Logo",true);
+    else{watermarkImg=null;watermarkReady=false;watermarkDataUrl="";watermarkName="";}
+  }
+  if(data.voiceSettings){
+    state.voice.uri=String(data.voiceSettings.uri||"");
+    state.voice.rate=clamp(parseFloat(data.voiceSettings.rate)||1,0.5,1.5);
+    state.voice.pitch=clamp(parseFloat(data.voiceSettings.pitch)||1,0.5,1.5);
+    state.voice.aiVoice=data.voiceSettings.aiVoice||"nova";
+    state.voice.aiModel=data.voiceSettings.aiModel||"gpt-4o-mini-tts";
+  }
+  $("ai-voice").value=state.voice.aiVoice;
+  $("ai-model").value=state.voice.aiModel;
+  $("voice-rate").value=state.voice.rate;
+  $("rate-val").textContent=state.voice.rate.toFixed(2)+"×";
+  $("voice-pitch").value=state.voice.pitch;
+  $("pitch-val").textContent=state.voice.pitch.toFixed(2);
+  populateDeviceVoices();
+  refreshWatermarkUI();
   state.playhead=0;setPlaying(false);
   applySkill(false);
   setRatio(SIZES[data.ratio]?data.ratio:"9:16",true);
+  setQuality(state.quality,true);
   renderScenes();renderPrompts();updateTotals();updateStoryCount();
   return true;
 }
@@ -1516,7 +2101,8 @@ $("import-json").addEventListener("change",function(e){
   });
 });
 $("btn-new-project").addEventListener("click",function(){
-  restore({title:"",skillText:"",story:"",scenes:[],ratio:"9:16",subtitles:true,preset:60});
+  restore({title:"",skillText:"",story:"",scenes:[],ratio:"9:16",subtitles:true,preset:60,
+    watermark:{text:"",position:"bottom-right",size:20,opacity:0.85,logoDataUrl:""}});
   $("project-name").value="";saveDraft();
   toast("New blank project. Load the sample skill and story, or add your own.");
 });
@@ -1586,12 +2172,12 @@ $("btn-download-prompts").addEventListener("click",function(){
   if(draft&&(draft.story||draft.skillText||(draft.scenes&&draft.scenes.length))){
     restore(draft);
   }else{
-    restore({title:"The Little Paper Boat",skillText:SAMPLE_SKILL,story:SAMPLE_STORY,
-             scenes:[],ratio:"9:16",subtitles:true,preset:60});
-    generateScenes(true);
+    /* Blank first open — sample skill/story load only via their explicit buttons,
+       and the preview stays blank until Generate Scenes is pressed. */
+    restore({title:"",skillText:"",story:"",scenes:[],ratio:"9:16",subtitles:true,preset:60});
   }
-  renderProjects(); refreshAudioUI();
-  window.StoryVideoTool={state:state,audio:audio,totalDuration:totalDuration};
+  renderProjects(); refreshAudioUI(); refreshWatermarkUI(); syncAiKeyUI();
+  window.StoryVideoTool={state:state,audio:audio,totalDuration:totalDuration,QUALITY:QUALITY};
   requestAnimationFrame(tick);
 })();
 </script>
