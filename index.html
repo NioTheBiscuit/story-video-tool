@@ -20,48 +20,65 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0; color:var(--ink);
+  margin:0; color:var(--ink); position:relative;
   font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  background:
-    repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 56px),
-    repeating-linear-gradient(90deg, rgba(255,255,255,.022) 0 1px, transparent 1px 56px),
-    linear-gradient(160deg,#0d1626 0%,var(--bg) 46%,#0c1422 100%);
-  background-attachment:fixed;
+  background:linear-gradient(160deg,#0d1626 0%,var(--bg) 46%,#0c1422 100%);
   min-height:100vh;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+/* subtle fluid mesh — pale, low-opacity, GPU-light (background-position only) */
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(58% 46% at 18% 12%, rgba(124,196,232,.20), transparent 70%),
+    radial-gradient(52% 42% at 84% 20%, rgba(242,165,107,.15), transparent 70%),
+    radial-gradient(60% 50% at 72% 88%, rgba(127,214,164,.11), transparent 72%),
+    radial-gradient(48% 40% at 12% 86%, rgba(90,140,220,.14), transparent 70%);
+  background-size:170% 170%;
+  animation:fluidShift 26s ease-in-out infinite alternate;
+}
+@keyframes fluidShift{
+  from{background-position:0% 0%,100% 0%,100% 100%,0% 100%}
+  to{background-position:55% 40%,45% 55%,40% 45%,60% 50%}
+}
+/* faint grid over the fluid */
+body::after{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.032) 0 1px, transparent 1px 52px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.032) 0 1px, transparent 1px 52px);
+  -webkit-mask-image:radial-gradient(120% 90% at 50% 0%, #000 55%, transparent 100%);
+          mask-image:radial-gradient(120% 90% at 50% 0%, #000 55%, transparent 100%);
 }
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--sky);outline-offset:2px}
-.wrap{max-width:1320px;margin:0 auto;padding:20px 18px 40px}
+.wrap{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:26px 18px 44px}
 
 /* ---------- header ---------- */
-header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:6px 2px 18px}
-.logo{width:52px;height:52px;flex:0 0 auto;border-radius:16px;display:grid;place-items:center;
-  background:linear-gradient(145deg,rgba(124,196,232,.35),rgba(242,165,107,.28));
-  border:1px solid var(--edge);box-shadow:var(--shadow);backdrop-filter:blur(14px)}
-.logo svg{width:28px;height:28px}
-.top h1{font-size:clamp(24px,4vw,34px);margin:0;letter-spacing:-.02em;line-height:1.05}
-.top p{margin:3px 0 0;color:var(--muted);font-size:14px}
+header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:4px 4px 22px}
+.top h1{font-size:clamp(25px,4vw,34px);margin:0;letter-spacing:-.02em;line-height:1.05;font-weight:720}
+.top p{margin:5px 0 0;color:var(--muted);font-size:14px}
 .top .spacer{flex:1}
-.badge{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 14px;border-radius:999px;
-  background:var(--glass);border:1px solid var(--edge-soft);color:var(--muted);font-size:13px;backdrop-filter:blur(12px)}
-.badge b{color:var(--ink);font-weight:650}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px rgba(127,214,164,.18)}
+.badge{display:inline-flex;align-items:center;min-height:36px;padding:6px 15px;border-radius:999px;
+  background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.05));
+  border:1px solid var(--edge-soft);color:var(--muted);font-size:13px;font-weight:600;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 
 /* ---------- layout ---------- */
-.layout{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.layout{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
 .panel{
-  background:linear-gradient(155deg,var(--glass2),var(--glass) 55%,rgba(255,255,255,.045));
-  border:1px solid var(--edge);border-radius:var(--radius);box-shadow:var(--shadow);
-  backdrop-filter:blur(20px) saturate(1.35);-webkit-backdrop-filter:blur(20px) saturate(1.35);
-  padding:20px;min-width:0;
+  background:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.055) 55%,rgba(255,255,255,.035));
+  border:1px solid var(--edge-soft);border-radius:26px;
+  box-shadow:0 14px 36px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.26), inset 0 -1px 0 rgba(255,255,255,.04);
+  backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);
+  padding:22px;min-width:0;
 }
 .panel h2{margin:0;font-size:19px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-.step{width:30px;height:30px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;
-  background:linear-gradient(145deg,rgba(124,196,232,.45),rgba(46,127,184,.35));border:1px solid var(--edge);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
-.panel .hint{color:var(--muted);font-size:13.5px;line-height:1.55;margin:9px 0 14px}
+.step{width:28px;height:28px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--sky);
+  background:rgba(124,196,232,.14);border:1px solid rgba(124,196,232,.32);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.panel .hint{color:var(--faint);font-size:13px;line-height:1.5;margin:8px 0 16px}
 .panel-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .panel-head .spacer{flex:1}
 
@@ -110,7 +127,7 @@ header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:6px 2
 .btn svg{width:17px;height:17px;flex:0 0 auto}
 .btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 label.file-btn{cursor:pointer}
-input[type=file].hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+input[type=file].hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 
 .field{margin:0 0 14px}
 .field label{display:block;font-size:13px;font-weight:650;color:var(--muted);margin:0 0 7px;letter-spacing:.01em}
@@ -132,7 +149,7 @@ textarea:focus,input:focus,select:focus{outline:none;border-color:rgba(124,196,2
   color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px rgba(0,0,0,.25)}
 
 .switch{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:14px;font-weight:600}
-.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch input{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%)}
 .switch .track{width:52px;height:32px;flex:0 0 auto;border-radius:999px;background:rgba(255,255,255,.14);
   border:1px solid var(--edge-soft);position:relative;transition:background .18s}
 .switch .track::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;
@@ -143,10 +160,10 @@ textarea:focus,input:focus,select:focus{outline:none;border-color:rgba(124,196,2
 
 /* ---------- chips / stats ---------- */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chip{display:inline-flex;gap:7px;align-items:baseline;flex:1 1 250px;max-width:100%;padding:9px 13px;border-radius:18px;
-  background:rgba(124,196,232,.12);border:1px solid rgba(124,196,232,.3);font-size:13px;line-height:1.35}
+.chip{display:inline-flex;gap:7px;align-items:baseline;flex:1 1 190px;max-width:100%;padding:7px 11px;border-radius:14px;
+  background:rgba(124,196,232,.09);border:1px solid rgba(124,196,232,.22);font-size:12.5px;line-height:1.35;color:var(--muted)}
 .chip b{color:var(--sky);font-weight:700;white-space:nowrap}
-.chip span{white-space:normal;overflow-wrap:anywhere}
+.chip span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .swatches{display:inline-flex;gap:4px;vertical-align:-3px}
 .swatches i{width:14px;height:14px;border-radius:5px;border:1px solid rgba(255,255,255,.4);display:inline-block}
 .empty-note{color:var(--faint);font-size:13.5px;margin-top:12px;line-height:1.55}
@@ -156,12 +173,18 @@ textarea:focus,input:focus,select:focus{outline:none;border-color:rgba(124,196,2
 .stat.ok b{color:var(--good)} .stat.warn b{color:var(--warn)}
 
 /* ---------- preview ---------- */
-.stage{border-radius:20px;padding:12px;background:rgba(6,12,22,.5);border:1px solid var(--edge-soft);
-  box-shadow:inset 0 2px 14px rgba(0,0,0,.4)}
+.stage{border-radius:22px;padding:12px;border:1px solid var(--edge-soft);
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 44px),
+    radial-gradient(70% 55% at 20% 8%, rgba(124,196,232,.20), transparent 70%),
+    radial-gradient(65% 50% at 88% 92%, rgba(242,165,107,.16), transparent 70%),
+    rgba(6,12,22,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 2px 14px rgba(0,0,0,.32)}
 .stage .frame{margin:0 auto;width:100%;max-width:340px;transition:max-width .25s ease}
 .stage.wide .frame{max-width:100%}
-canvas#preview{display:block;width:100%;height:auto;border-radius:14px;background:#f7f1e3;
-  box-shadow:0 12px 30px rgba(0,0,0,.45)}
+canvas#preview{display:block;width:100%;height:auto;border-radius:16px;background:#f7f1e3;
+  box-shadow:0 10px 26px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.35)}
 .transport{display:flex;align-items:center;gap:12px;margin-top:14px}
 .play-btn{width:56px;height:56px;flex:0 0 auto;border-radius:50%;border:1px solid rgba(255,255,255,.4);
   background:linear-gradient(160deg,#ffc08d,var(--peach-deep));color:#3d1e05;display:grid;place-items:center;
@@ -245,21 +268,18 @@ footer b{color:var(--muted)}
   box-shadow:0 16px 38px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.25);
   backdrop-filter:blur(16px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="logo" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#eaf5fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="#eaf5fd" stroke="none"/></svg>
-    </div>
     <div>
       <h1>Story Video Tool</h1>
-      <p>Skill File + Story Line in &rarr; animated video and Flow / Veo prompts out.</p>
+      <p>Skill File + Story Line &rarr; video + Flow / Veo prompts</p>
     </div>
     <div class="spacer"></div>
-    <span class="badge"><span class="dot"></span><b>60s minimum</b>&nbsp;· runs in your browser</span>
+    <span class="badge">60s minimum</span>
   </header>
 
   <div class="layout">
@@ -276,14 +296,9 @@ footer b{color:var(--muted)}
           </label>
           <input class="hidden" type="file" id="skill-file" accept=".md,.txt,.json,text/plain,text/markdown,application/json">
           <button class="btn small ghost" id="btn-sample-skill" type="button">Load sample skill</button>
-          <button class="btn small ghost" id="btn-download-skill" type="button">Download sample</button>
         </div>
       </div>
-      <p class="hint">Your skill file describes the look and rules of the video. Use labelled lines like
-        <span class="mono">Style:</span>, <span class="mono">Character:</span>, <span class="mono">Camera:</span>,
-        <span class="mono">Colors:</span>, <span class="mono">Subtitle:</span>, <span class="mono">Ratio:</span>,
-        <span class="mono">Voice:</span> and <span class="mono">Negative:</span> — or paste JSON with those keys.
-        You can also just type or edit it below.</p>
+      <p class="hint">Labelled lines are parsed automatically — Style, Character, Camera, Colors, Subtitle, Ratio, Voice, Negative. JSON works too.</p>
       <div class="field">
         <label for="skill-text">Skill file content</label>
         <textarea id="skill-text" class="mono" rows="9" spellcheck="false" placeholder="Style: hand-drawn doodle animation on white paper&#10;Character: a small round-headed stick figure..."></textarea>
@@ -302,7 +317,6 @@ footer b{color:var(--muted)}
           <button type="button" data-ratio="1:1" aria-pressed="false">1:1</button>
         </div>
       </div>
-      <p class="hint">Animated preview with zoom, pan and fade. Tap a scene card to jump to it.</p>
       <div class="stage" id="stage">
         <div class="frame"><canvas id="preview" width="540" height="960" aria-label="Video preview canvas"></canvas></div>
       </div>
@@ -338,7 +352,7 @@ footer b{color:var(--muted)}
           <p id="export-status">Recording…</p>
           <div class="btn-row" style="margin-top:10px"><button class="btn small ghost" id="btn-export-cancel" type="button">Cancel export</button></div>
         </div>
-        <p class="export-note" id="export-note">Export records the preview in real time, so a 60-second video takes about 60 seconds to export. Keep this tab open and visible while it records.</p>
+        <p class="export-note" id="export-note">Real-time recording — keep this tab visible while it exports.</p>
       </div>
     </aside>
 
@@ -349,8 +363,7 @@ footer b{color:var(--muted)}
         <div class="spacer"></div>
         <button class="btn small ghost" id="btn-sample-story" type="button">Load sample story</button>
       </div>
-      <p class="hint">Write the story in paragraphs or sentences. Each part becomes a scene, and the total is
-        automatically stretched to at least <b>1 minute</b>.</p>
+      <p class="hint">Each paragraph becomes a scene. The total is stretched to at least 1 minute.</p>
       <div class="field">
         <label for="title-input">Video title</label>
         <input type="text" id="title-input" placeholder="e.g. The Little Lantern" autocomplete="off">
@@ -378,8 +391,7 @@ footer b{color:var(--muted)}
           <button class="btn small" id="btn-add-scene" type="button">+ Add scene</button>
         </div>
       </div>
-      <p class="hint">Edit the narration (subtitle / voiceover) and the visual description for each scene.
-        For Flow / Veo, keep every scene at <b>8 seconds or under</b> — one AI clip per scene.</p>
+      <p class="hint">Edit narration and visuals per scene. Keep scenes at 8s or under for Flow / Veo.</p>
       <div class="stats" id="scene-stats"></div>
       <div id="scene-list"></div>
       <p class="empty-note" id="scenes-empty">No scenes yet. Add a story line above and press Generate Scenes.</p>
@@ -396,8 +408,7 @@ footer b{color:var(--muted)}
           <button class="btn small ghost" id="btn-download-prompts" type="button">Download .txt</button>
         </div>
       </div>
-      <p class="hint">One main prompt for the whole video, plus one prompt per scene. Paste a scene prompt into
-        Flow / Veo to generate that clip, then join the clips in order.</p>
+      <p class="hint">One main prompt, plus one per scene — paste into Flow / Veo, then join the clips in order.</p>
       <div class="prompt-box" id="main-prompt">Generate scenes first — your main prompt will appear here.</div>
       <div id="scene-prompts"></div>
     </section>
@@ -414,7 +425,7 @@ footer b{color:var(--muted)}
           <input class="hidden" type="file" id="import-json" accept=".json,application/json">
         </div>
       </div>
-      <p class="hint">Projects are saved in this browser only (localStorage). Export JSON to move a project to another device.</p>
+      <p class="hint">Saved in this browser. Export JSON to move a project to another device.</p>
       <div class="field">
         <label for="project-name">Project name</label>
         <input type="text" id="project-name" placeholder="Defaults to your video title" autocomplete="off">
@@ -428,8 +439,7 @@ footer b{color:var(--muted)}
   </div>
 
   <footer>
-    <b>Private by design:</b> your Skill File, story, scenes and projects stay in this browser — nothing is uploaded to a server and no API key is needed.<br>
-    Story Video Tool · Animated WebM export + Flow / Veo prompts · Minimum video length 60 seconds
+    Runs entirely in your browser · Minimum video length 60 seconds
   </footer>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -528,7 +538,7 @@ function skillHexes(){
 function renderSkillChips(){
   var box=$("skill-chips"), keys=FIELDS.filter(function(f){return state.skill[f.key];});
   if(!keys.length){
-    box.innerHTML='<p class="empty-note">No labelled fields detected yet. Add lines like <span class="mono">Style: …</span> or load the sample skill — the tool still works with free text, and your full skill text is included in the prompts.</p>';
+    box.innerHTML='<p class="empty-note">No labelled fields yet — add <span class="mono">Style: …</span> lines or load the sample skill.</p>';
     return;
   }
   var hexes=skillHexes();
@@ -719,9 +729,7 @@ function updateTotals(){
   ["btn-export","btn-copy-main","btn-copy-all","btn-download-prompts"].forEach(function(id){
     $(id).disabled=under||!n||state.exporting;
   });
-  $("export-note").textContent = total>90
-    ? "Heads up: export records in real time, so this "+fmt(total)+" video will take about "+fmt(total)+" to export and the file will be large. Keep this tab open and visible while it records."
-    : "Export records the preview in real time, so this "+(total?fmt(total):"60-second")+" video takes about "+(total?fmt(total):"60 seconds")+" to export. Keep this tab open and visible while it records.";
+  $("export-note").textContent = "Real-time recording — a "+(total?fmt(total):"1:00")+" video takes about "+(total?fmt(total):"1:00")+" to export. Keep this tab visible.";
   document.querySelectorAll("[data-preset]").forEach(function(b){
     b.setAttribute("aria-pressed", String(+b.dataset.preset===state.preset && Math.abs(total-state.preset)<0.6));
   });
@@ -858,15 +866,37 @@ function roundRect(x,y,w,h,r){
   ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
   ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
 }
+/* Subtle fluid mesh + faint grid — same backdrop in preview and exported WebM.
+   Pale, low-opacity, slow drift; drawn every frame so export matches preview. */
+function drawFluidBackdrop(W,H,pal){
+  var base=ctx.createLinearGradient(0,0,W,H);
+  base.addColorStop(0,pal.paper);base.addColorStop(0.55,"#f3efe4");base.addColorStop(1,"#eef2ee");
+  ctx.fillStyle=base;ctx.fillRect(0,0,W,H);
+  var t=performance.now()/1000, R=Math.max(W,H)*0.62;
+  var blobs=[
+    [0.18+0.07*Math.sin(t*0.11),      0.14+0.06*Math.cos(t*0.09),      "rgba(124,196,232,0.30)"],
+    [0.86+0.06*Math.cos(t*0.08+1.7),  0.20+0.07*Math.sin(t*0.10+0.6),  "rgba(242,165,107,0.26)"],
+    [0.74+0.07*Math.sin(t*0.07+3.1),  0.88+0.05*Math.cos(t*0.09+2.2),  "rgba(127,214,164,0.20)"],
+    [0.12+0.05*Math.cos(t*0.09+4.4),  0.84+0.06*Math.sin(t*0.08+1.2),  "rgba(90,140,220,0.20)"]
+  ];
+  blobs.forEach(function(b){
+    var g=ctx.createRadialGradient(b[0]*W,b[1]*H,0,b[0]*W,b[1]*H,R);
+    g.addColorStop(0,b[2]);g.addColorStop(1,"rgba(255,255,255,0)");
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  });
+  /* faint grid */
+  var step=Math.max(36,Math.round(Math.min(W,H)/12));
+  ctx.strokeStyle="rgba(29,36,51,0.055)";ctx.lineWidth=1;ctx.beginPath();
+  for(var gx=step;gx<W;gx+=step){ctx.moveTo(gx+0.5,0);ctx.lineTo(gx+0.5,H);}
+  for(var gy=step;gy<H;gy+=step){ctx.moveTo(0,gy+0.5);ctx.lineTo(W,gy+0.5);}
+  ctx.stroke();
+}
 function drawFrame(){
   var W=canvas.width,H=canvas.height,pal=palette();
   var total=totalDuration();
   var info=state.scenes.length?sceneAt(Math.min(state.playhead,Math.max(0,total-0.001))):null;
   ctx.save();
-  ctx.fillStyle=pal.paper;ctx.fillRect(0,0,W,H);
-  /* paper dots */
-  ctx.fillStyle="rgba(29,36,51,.10)";
-  for(var gx=28;gx<W;gx+=44)for(var gy=28;gy<H;gy+=44){ctx.beginPath();ctx.arc(gx,gy,2,0,7);ctx.fill();}
+  drawFluidBackdrop(W,H,pal);
 
   if(!info){
     ctx.fillStyle=pal.ink;ctx.textAlign="center";
@@ -1237,10 +1267,6 @@ $("skill-file").addEventListener("change",function(e){
 });
 $("btn-sample-skill").addEventListener("click",function(){
   $("skill-text").value=SAMPLE_SKILL;applySkill(true);toast("Sample POV doodle skill loaded.");
-});
-$("btn-download-skill").addEventListener("click",function(){
-  download("pov-doodle-skill.md",SAMPLE_SKILL,"text/markdown;charset=utf-8");
-  toast("Sample skill file downloaded.");
 });
 $("btn-sample-story").addEventListener("click",function(){
   $("story-text").value=SAMPLE_STORY;
